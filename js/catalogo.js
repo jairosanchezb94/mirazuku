@@ -17,7 +17,7 @@ const coleccion = [
           [ 'studio-robot', 'Lapicero blanco con visor negro y dos antenas rojas' ],
           [ '~ig-robot', 'Lapicero robot impreso en blanco, rojo y turquesa' ],
           [ 'studio-robot-bis', 'Lapicero robot con lápices de colores' ],
-          [ 'studio-lapiceros', 'Robot, cactus y monstruo juntos' ]
+          [ 'studio-lapiceros', 'Robot, cactus y monstruo juntos', false ]
         ]
       },
       {
@@ -26,7 +26,7 @@ const coleccion = [
           [ 'studio-cactus', 'Cactus verde con una flor en el borde' ],
           [ '~ig-cactus', 'Lapicero de cactus impreso en verde con flor roja' ],
           [ 'studio-cactus-bis', 'Lapicero cactus con lápices de colores' ],
-          [ 'studio-lapiceros', 'Robot, cactus y monstruo juntos' ]
+          [ 'studio-lapiceros', 'Robot, cactus y monstruo juntos', false ]
         ]
       },
       {
@@ -35,7 +35,7 @@ const coleccion = [
           [ 'studio-monstruo', 'Monstruo rojo con cuernos de rayas' ],
           [ '~ig-monstruo', 'Lapicero de monstruo impreso en rojo con cuernos a rayas' ],
           [ 'studio-monstruo-bis', 'Lapicero monstruo con lápices de colores' ],
-          [ 'studio-lapiceros', 'Robot, cactus y monstruo juntos' ]
+          [ 'studio-lapiceros', 'Robot, cactus y monstruo juntos', false ]
         ]
       }
     ],
@@ -56,7 +56,7 @@ const coleccion = [
         note: '15 cm de alto. Cuerpo en forma de gota y boca estrecha.',
         images: [
           [ 'studio-alba', 'Jarrón Alba en coral' ],
-          [ 'studio-jarrones', 'Brisa, Luna y Alba en turquesa, arena y coral' ]
+          [ 'studio-jarrones', 'Brisa, Luna y Alba en turquesa, arena y coral', false ]
         ]
       },
       {
@@ -65,7 +65,7 @@ const coleccion = [
         images: [
           [ 'studio-luna', 'Jarrón Luna en color arena' ],
           [ '~ig-luna', 'Jarrón Luna impreso en color arena' ],
-          [ 'studio-jarrones', 'Brisa, Luna y Alba en turquesa, arena y coral' ]
+          [ 'studio-jarrones', 'Brisa, Luna y Alba en turquesa, arena y coral', false ]
         ]
       },
       {
@@ -73,7 +73,7 @@ const coleccion = [
         note: '24 cm de alto. Cuello largo para una flor o unas ramas.',
         images: [
           [ 'studio-brisa', 'Jarrón Brisa en turquesa' ],
-          [ 'studio-jarrones', 'Brisa, Luna y Alba en turquesa, arena y coral' ]
+          [ 'studio-jarrones', 'Brisa, Luna y Alba en turquesa, arena y coral', false ]
         ]
       }
     ],
@@ -91,7 +91,7 @@ const coleccion = [
     images: [
       [ 'studio-pareja', 'Dos patitos que encajan al juntarlos' ],
       [ '~ig-pareja', 'Pareja de patitos impresos con sus anillas' ],
-      [ 'studio-fantasmas', 'Pareja de fantasmas en rosa y violeta' ]
+      [ 'studio-fantasmas', 'Pareja de fantasmas en rosa y violeta', false ]
     ],
     illustration: true,
     cover: 'studio-pareja'
@@ -112,7 +112,6 @@ const coleccion = [
         images: [
           [ 'studio-te', 'Casa de té Torii alta con los sobres colocados' ],
           [ '~ig-torii', 'Casa de té alta impresa en negro, rojo y blanco' ],
-          [ '~te-dentro', 'Casa de té abierta, con las cuatro divisiones a la vista' ],
           [ 'studio-te-interior', 'Cuatro compartimentos de la casa alta sin el tejado' ]
         ]
       },
@@ -145,8 +144,9 @@ const coleccion = [
         wall: 'placa-resenas-google-nfc---qr-personalizada-1318914548',
         note: '13 × 14 cm. Se mantiene de pie sobre el mostrador.',
         images: [
-          [ 'studio-placa-m', 'Placa M con marcador NFC y código QR de muestra' ],
-          [ 'studio-placa-m-bis', 'Perfil de la placa M con su pie' ]
+          [ 'studio-placa-m', 'Placa M con marcador NFC y código QR de muestra', false ],
+          [ '~placa-perfil', 'Placa M impresa vista de lado, con su pie', 'studio-placa-m-bis' ],
+          [ 'studio-placa-m-bis', 'Perfil de la placa M con su pie', '~placa-perfil' ]
         ]
       },
       {
@@ -173,8 +173,9 @@ const coleccion = [
         wall: 'soporte-portatil-vertical-macbook-diseno-arcos-1319736697',
         images: [
           [ 'studio-arcos', 'Soporte Arcos en verde agua' ],
+          [ '~arcos', 'Soporte Arcos impreso en verde agua translúcido' ],
           [ 'studio-arcos-bis', 'Ranura del soporte Arcos' ],
-          [ 'studio-soportes', 'Arcos, Ola y Perlas juntos' ]
+          [ 'studio-soportes', 'Arcos, Ola y Perlas juntos', false ]
         ]
       },
       {
@@ -184,7 +185,7 @@ const coleccion = [
           [ 'studio-ola', 'Soporte Ola en naranja' ],
           [ '~ola', 'Vista frontal de las ondas' ],
           [ 'studio-ola-bis', 'Ranura del soporte Ola' ],
-          [ 'studio-soportes', 'Arcos, Ola y Perlas juntos' ]
+          [ 'studio-soportes', 'Arcos, Ola y Perlas juntos', false ]
         ]
       },
       {
@@ -193,7 +194,7 @@ const coleccion = [
         images: [
           [ 'studio-perlas', 'Soporte Perlas en lila' ],
           [ 'studio-perlas-bis', 'Ranura del soporte Perlas' ],
-          [ 'studio-soportes', 'Arcos, Ola y Perlas juntos' ]
+          [ 'studio-soportes', 'Arcos, Ola y Perlas juntos', false ]
         ]
       }
     ],
@@ -228,7 +229,6 @@ const coleccion = [
     images: [
       [ 'studio-domino', 'Dominó de estrellas y dominó de sandía con sus cajas' ],
       [ '~ig-domino', 'Cajas verde y azul del dominó' ],
-      [ '~domino-duo', 'Dominós de cielo nocturno y sandía en sus cajas' ],
       [ 'studio-domino-bis', 'Detalle de la caja y las fichas del dominó de estrellas' ]
     ],
     illustration: true,
@@ -244,10 +244,10 @@ const coleccion = [
     wall: 'llaveros-personalizados-impresion-3d-1319371697',
     reel: 'DgnoExhxTuH',
     images: [
-      [ 'studio-llaveros', 'Dos llaveros con forma de perro de globo' ],
-      [ '~llaveros-clasicos', 'Llaveros Daruma, Kitsune y Maneki impresos en color' ],
-      [ '~maneki', 'Llavero de gato japonés con su anilla' ],
-      [ 'studio-cerezas', 'Llavero con dos cerezas y una hoja' ]
+      [ 'studio-llaveros', 'Dos llaveros con forma de perro de globo', false ],
+      [ '~llaveros-clasicos', 'Llaveros Daruma, Kitsune y Maneki impresos en color', false ],
+      [ '~maneki', 'Llavero de gato japonés con su anilla', false ],
+      [ 'studio-cerezas', 'Llavero con dos cerezas y una hoja', false ]
     ],
     illustration: true,
     cover: 'studio-llaveros'
@@ -317,8 +317,8 @@ const coleccion = [
         images: [
           [ 'studio-torre', 'Frontal Atardecer en la referencia para dos mandos' ],
           [ '~ig-mandos', 'Soporte doble con mandos y frontal Atardecer' ],
-          [ '~torre-perfil', 'Torre doble vista de lado' ],
-          [ 'studio-torre-bis', 'Vista lateral de la referencia doble' ],
+          [ '~torre-perfil', 'Torre doble vista de lado', 'studio-torre-bis' ],
+          [ 'studio-torre-bis', 'Vista lateral de la referencia doble', '~torre-perfil' ],
           [ 'studio-frontal', 'Detalle de las palmeras y el sol de colores' ]
         ]
       }
@@ -441,8 +441,8 @@ const coleccion = [
     images: [
       [ 'studio-pastillero', 'Pastilleros blancos con cápsulas de colores en la tapa' ],
       [ '~07_pastillero', 'Pastilleros blancos con cápsulas impresas en la tapa' ],
-      [ '~pastillero-abierto', 'Interior del pastillero con divisiones' ],
-      [ 'studio-pastillero-bis', 'Interior y compartimentos del pastillero' ]
+      [ '~pastillero-abierto', 'Interior del pastillero con divisiones', 'studio-pastillero-bis' ],
+      [ 'studio-pastillero-bis', 'Interior y compartimentos del pastillero', '~pastillero-abierto' ]
     ],
     illustration: true,
     cover: 'studio-pastillero'
@@ -456,18 +456,18 @@ const coleccion = [
     description: 'El relieve de estas figuras imita los puntos de un jersey. Elige una para la estantería o combina varios personajes para montar tu escena de Navidad.',
     wall: 'figura-navidena-con-efecto-punto-1324000908',
     images: [
-      [ 'studio-navidad', 'Abeto y gnomo con textura de punto' ],
-      [ 'studio-gnomo', 'Gnomo con gorro rojo y barba blanca' ],
-      [ '~gnomo', 'Gnomo con gorro rojo' ],
-      [ 'studio-arbol', 'Abeto con bolas de colores y estrella' ],
-      [ '~arbol', 'Árbol decorado con bolas de colores' ],
-      [ 'studio-pinguino', 'Pingüino con bufanda y gorro rojo' ],
-      [ '~pinguino', 'Pingüino con bufanda' ],
-      [ 'studio-oso', 'Osito con gorro y bufanda azules' ],
-      [ '~oso', 'Oso con bufanda azul' ],
-      [ 'studio-noel', 'Papá Noel con traje rojo y barba blanca' ],
-      [ '~noel', 'Papá Noel con textura de punto' ],
-      [ '~navidad', 'Figuras de Navidad en una bandeja de madera' ]
+      [ 'studio-navidad', 'Abeto y gnomo con textura de punto', '~navidad' ],
+      [ 'studio-gnomo', 'Gnomo con gorro rojo y barba blanca', '~gnomo' ],
+      [ '~gnomo', 'Gnomo con gorro rojo', 'studio-gnomo' ],
+      [ 'studio-arbol', 'Abeto con bolas de colores y estrella', '~arbol' ],
+      [ '~arbol', 'Árbol decorado con bolas de colores', 'studio-arbol' ],
+      [ 'studio-pinguino', 'Pingüino con bufanda y gorro rojo', '~pinguino' ],
+      [ '~pinguino', 'Pingüino con bufanda', 'studio-pinguino' ],
+      [ 'studio-oso', 'Osito con gorro y bufanda azules', '~oso' ],
+      [ '~oso', 'Oso con bufanda azul', 'studio-oso' ],
+      [ 'studio-noel', 'Papá Noel con traje rojo y barba blanca', '~noel' ],
+      [ '~noel', 'Papá Noel con textura de punto', 'studio-noel' ],
+      [ '~navidad', 'Figuras de Navidad en una bandeja de madera', 'studio-navidad' ]
     ],
     illustration: true,
     cover: 'studio-navidad'
@@ -545,12 +545,12 @@ const coleccion = [
     wall: 'colgador-de-puerta-navideno-impresion-3d-1321187222',
     reel: 'DgUyA5pqa76',
     images: [
-      [ 'studio-llave', 'Colgador navideño con su lazo y llave dorada' ],
-      [ '~llave-noel', 'Modelo Papá Noel' ],
-      [ '~llave-reyes', 'Modelo Reyes Magos' ],
-      [ '~llave-ayudante', 'Modelo Ayudante oficial' ],
-      [ 'studio-llave-bis', 'Colgador para los Reyes Magos con llave dorada' ],
-      [ 'studio-ayudante', 'Colgador Ayudante Oficial con su llave' ]
+      [ 'studio-llave', 'Colgador navideño con su lazo y llave dorada', '~llave-noel' ],
+      [ '~llave-noel', 'Modelo Papá Noel', 'studio-llave' ],
+      [ '~llave-reyes', 'Modelo Reyes Magos', 'studio-llave-bis' ],
+      [ '~llave-ayudante', 'Modelo Ayudante oficial', 'studio-ayudante' ],
+      [ 'studio-llave-bis', 'Colgador para los Reyes Magos con llave dorada', '~llave-reyes' ],
+      [ 'studio-ayudante', 'Colgador Ayudante Oficial con su llave', '~llave-ayudante' ]
     ],
     illustration: true,
     cover: 'studio-llave'

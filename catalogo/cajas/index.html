@@ -25,10 +25,10 @@
   <link rel="manifest" href="../../site.webmanifest">
   <link rel="preload" href="../../assets/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../css/styles.css">
-  <link rel="stylesheet" href="../../css/fotografias.css">
-  <script src="../../js/catalogo.js" defer></script>
-  <script src="../../js/main.js" defer></script>
+  <link rel="stylesheet" href="../../css/styles.css?v=15fa1f38f0">
+  <link rel="stylesheet" href="../../css/fotografias.css?v=71a0049c04">
+  <script src="../../js/catalogo.js?v=e344d4d96d" defer></script>
+  <script src="../../js/main.js?v=5702eb6714" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"Mirazuku","url":"https://mirazuku.es/","logo":"https://mirazuku.es/assets/icons/icon-512.png","email":"ventas@mirazuku.es","description":"Estudio de diseño e impresión 3D por encargo en Málaga.","sameAs":["https://www.instagram.com/mirazuku.es/"]}
   </script>
@@ -52,6 +52,8 @@
     <symbol id="i-copy" viewBox="0 0 24 24"><path d="m9 15 6-6m-5.8-.2 3.3-3.3a4.25 4.25 0 1 1 6 6l-3.3 3.3M8.8 9.2l-3.3 3.3a4.25 4.25 0 1 0 6 6l3.3-3.3"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
     <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 6.5h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.25"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10"/></symbol>
     <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
     <symbol id="i-spin" viewBox="0 0 24 24"><path d="M9 17c-4-.5-7-2.2-7-5 0-3.2 5-5 10-5s10 1.8 10 5c0 2.8-3 4.5-7 5m-8-3 3 3-3 3"/></symbol>
@@ -79,7 +81,8 @@
           <button class="icon-btn left" aria-label="Foto anterior"><svg class="back"><use href="#i-arrow"/></svg></button>
           <button class="icon-btn right" aria-label="Foto siguiente"><svg><use href="#i-arrow"/></svg></button>
           <button class="icon-btn expand" type="button" aria-label="Ampliar imagen" aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg></button>
-          <span id="source"></span>
+          <span id="source" role="status"></span>
+          <button type="button" id="compare" aria-controls="detail" hidden></button>
           <label id="rotation" hidden><svg><use href="#i-spin"/></svg><input type="range" min="0" max="31" value="0" aria-label="Girar la casa de té"><span>360°</span></label>
         </div>
         <div id="thumbs" role="group" aria-label="Imágenes del producto"></div>

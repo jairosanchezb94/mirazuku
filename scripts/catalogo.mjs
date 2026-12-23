@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { strict as assert } from 'node:assert';
+import { createHash } from 'node:crypto';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = file => readFileSync(file, 'utf8');
@@ -14,7 +15,11 @@ const asset = key => 'assets/' + (key.startsWith('~') ? 'fotografias/' + key.sli
 const href = p => 'catalogo/' + p.id + '/';
 const listings = new Set();
 const slugSet = new Set();
-const site = read('index.html');
+const photoStyles = read('css/fotografias.css');
+const site = read('index.html').replace(/(href|src)="((?:css|js)\/[\w-]+\.(?:css|js))(?:\?v=[a-f0-9]+)?"/g, (_, attr, url) => {
+  const version = createHash('sha256').update(read(url)).digest('hex').slice(0, 10);
+  return attr + '="' + url + '?v=' + version + '"';
+});
 for (const p of products) {
   assert(/^[a-z0-9-]+$/.test(p.id) && !slugSet.has(p.id), p.id);
   slugSet.add(p.id);
@@ -24,8 +29,11 @@ for (const p of products) {
       assert(!listings.has(v.wall), 'Anuncio duplicado ' + v.wall);
       listings.add(v.wall);
     }
-    for (const [file, alt] of v.images || []) {
+    if (v.images) assert(v.images[0]?.[0].startsWith('studio-'), 'La portada debe ser una vista 3D de ' + p.id);
+    for (const [file, alt, pair] of v.images || []) {
       assert(alt && existsSync(asset(file)), 'Revisar imagen ' + file);
+      if (file.startsWith('~')) assert(photoStyles.includes('/' + file.slice(1) + '.webp"'), 'Falta el marco para ' + file);
+      if (pair) assert(v.images.some(([other]) => other === pair && file.startsWith('~') !== pair.startsWith('~')), 'Revisar comparación de ' + file);
     }
   }
   assert(existsSync('assets/mini/' + p.id + '.webp'), 'Falta miniatura ' + p.id);

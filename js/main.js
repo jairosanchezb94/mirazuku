@@ -34,9 +34,13 @@ function swipe(area, onChange) {
     if (!start) return;
     const dx = event.changedTouches[0].clientX - start.clientX;
     const dy = event.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) onChange(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (event.cancelable) event.preventDefault();
+      onChange(dx < 0 ? 1 : -1);
+    }
     start = null;
-  });
+  }, {passive: false});
+  area.addEventListener('touchcancel', () => { start = null; });
 }
 
 // Navegación y escaparate. El visitante controla cuándo cambia la pieza.
@@ -203,6 +207,7 @@ listProducts();
 const product = $('#product');
 const detail = $('#detail');
 const thumbs = $('#thumbs');
+const compare = $('#compare');
 let active;
 let modelIndex = 0;
 let gallery = [];
@@ -231,6 +236,12 @@ function turnOn() {
     return img;
   });
 }
+function comparisonIndex() {
+  const [file, , pair] = gallery[imageIndex];
+  if (file === '360' || pair === false) return -1;
+  if (pair) return gallery.findIndex(([key]) => key === pair);
+  return file.startsWith('~') ? 0 : gallery.findIndex(([key]) => key.startsWith('~'));
+}
 function displayPhoto(n) {
   imageIndex = (n + gallery.length) % gallery.length;
   const [file, alt] = gallery[imageIndex];
@@ -238,6 +249,10 @@ function displayPhoto(n) {
   $('.photo').classList.remove('spin');
   $('#rotation').hidden = true;
   $('.expand').hidden = file === '360';
+  compare.hidden = comparisonIndex() === -1;
+  if (!compare.hidden) {
+    compare.innerHTML = file.startsWith('~') ? icon('cube') + 'Ver en 3D' : icon('camera') + 'Ver foto real';
+  }
   if (file === '360') turnOn();
   else {
     detail.src = photoURL(file);
@@ -260,7 +275,7 @@ function setModel(index, updateURL = true) {
   setFavoriteButton($('.bookmark'), active, favorites.get(active.id) === index);
   for (const [i, el] of [...$('#models').children].entries()) el.setAttribute('aria-pressed', i === index);
   gallery = [...(model?.images || []), ...(active.images || [])];
-  if (active.id === 'torii' && index === 0) gallery.splice(1, 0, ['360', 'Vista giratoria de 360 grados']);
+  if (active.id === 'torii' && index === 0) gallery.splice(2, 0, ['360', 'Vista giratoria de 360 grados']);
   const hasMore = gallery.length > 1;
   thumbs.replaceChildren();
   thumbs.hidden = !hasMore;
@@ -337,7 +352,8 @@ if (!standalone) $('#product .close').onclick = closeProduct;
 $('.bookmark').onclick = () => toggleFavorite(active, modelIndex);
 $('.photo .left').onclick = () => displayPhoto(imageIndex - 1);
 $('.photo .right').onclick = () => displayPhoto(imageIndex + 1);
-swipe(detail, step => { if (!spin) displayPhoto(imageIndex + step); });
+compare.onclick = () => displayPhoto(comparisonIndex());
+swipe($('.photo'), step => { if (!spin) displayPhoto(imageIndex + step); });
 product.onkeydown = event => {
   if (event.target.matches('input') || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
