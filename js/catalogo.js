@@ -53,7 +53,8 @@ const coleccion = [
         images: [
           [ 'studio-alba', 'Jarrón Alba en coral' ],
           [ 'studio-jarrones', 'Brisa, Luna y Alba en turquesa, arena y coral', false ]
-        ]
+        ],
+        giro: 'alba'
       },
       {
         name: 'Luna',
@@ -62,7 +63,8 @@ const coleccion = [
           [ 'studio-luna', 'Jarrón Luna en color arena' ],
           [ '~ig-luna', 'Jarrón Luna impreso en color arena' ],
           [ 'studio-jarrones', 'Brisa, Luna y Alba en turquesa, arena y coral', false ]
-        ]
+        ],
+        giro: 'luna'
       },
       {
         name: 'Brisa',
@@ -70,7 +72,8 @@ const coleccion = [
         images: [
           [ 'studio-brisa', 'Jarrón Brisa en turquesa' ],
           [ 'studio-jarrones', 'Brisa, Luna y Alba en turquesa, arena y coral', false ]
-        ]
+        ],
+        giro: 'brisa'
       }
     ],
     cover: 'studio-jarrones'
@@ -115,7 +118,8 @@ const coleccion = [
         name: 'Baja',
         wall: 'organizador-te-giratorio-japones-version-pequena-1321211564',
         note: '18,6 × 18,6 × 13,4 cm. Unas 20 bolsitas por sección, de hasta 7 × 7 cm.',
-        images: [ [ 'studio-te-baja', 'Casa de té Torii de menor altura' ] ]
+        images: [ [ 'studio-te-baja', 'Casa de té Torii de menor altura' ] ],
+        giro: 'te-baja'
       }
     ],
     cover: 'studio-te'
@@ -133,7 +137,8 @@ const coleccion = [
         name: 'S',
         wall: 'placa-resenas-google-nfc-y-qr-pequena-mostrador-1319171509',
         note: '8 × 11,5 cm. Para la caja o un mostrador pequeño.',
-        images: [ [ 'studio-placa-s', 'Placa S con cinco estrellas y código QR de muestra' ] ]
+        images: [ [ 'studio-placa-s', 'Placa S con cinco estrellas y código QR de muestra' ] ],
+        giro: 'placa-s'
       },
       {
         name: 'M',
@@ -143,13 +148,15 @@ const coleccion = [
           [ 'studio-placa-m', 'Placa M con marcador NFC y código QR de muestra', false ],
           [ '~placa-perfil', 'Placa M impresa vista de lado, con su pie', 'studio-placa-m-bis' ],
           [ 'studio-placa-m-bis', 'Perfil de la placa M con su pie', '~placa-perfil' ]
-        ]
+        ],
+        giro: 'placa-m'
       },
       {
         name: 'L',
         wall: 'placa-resenas-google-nfc-y-qr-grande-escaparate-1319172189',
         note: '17 × 18 cm. Para la entrada, la barra o el escaparate.',
-        images: [ [ 'studio-placa-l', 'Placa L con marcador NFC y código QR de muestra' ] ]
+        images: [ [ 'studio-placa-l', 'Placa L con marcador NFC y código QR de muestra' ] ],
+        giro: 'placa-l'
       }
     ],
     defaultModel: 1,
@@ -172,7 +179,8 @@ const coleccion = [
           [ '~arcos', 'Soporte Arcos impreso en verde agua translúcido' ],
           [ 'studio-arcos-bis', 'Ranura del soporte Arcos' ],
           [ 'studio-soportes', 'Arcos, Ola y Perlas juntos', false ]
-        ]
+        ],
+        giro: 'arcos'
       },
       {
         name: 'Ola',
@@ -182,7 +190,8 @@ const coleccion = [
           [ '~ola', 'Vista frontal de las ondas' ],
           [ 'studio-ola-bis', 'Ranura del soporte Ola' ],
           [ 'studio-soportes', 'Arcos, Ola y Perlas juntos', false ]
-        ]
+        ],
+        giro: 'ola'
       },
       {
         name: 'Perlas',
@@ -191,7 +200,8 @@ const coleccion = [
           [ 'studio-perlas', 'Soporte Perlas en lila' ],
           [ 'studio-perlas-bis', 'Ranura del soporte Perlas' ],
           [ 'studio-soportes', 'Arcos, Ola y Perlas juntos', false ]
-        ]
+        ],
+        giro: 'perlas'
       }
     ],
     cover: 'studio-soportes'
@@ -256,7 +266,8 @@ const coleccion = [
         images: [
           [ 'studio-cable-s', 'Enrollador pequeño en negro' ],
           [ 'studio-cable-s-bis', 'Ejemplo de uso con cable USB-C' ]
-        ]
+        ],
+        giro: 'cable-s'
       },
       {
         name: 'M',
@@ -265,7 +276,8 @@ const coleccion = [
         images: [
           [ 'studio-cable-m', 'Enrollador mediano en naranja' ],
           [ 'studio-cable-m-bis', 'Ejemplo de uso con cable USB-C' ]
-        ]
+        ],
+        giro: 'cable-m'
       },
       {
         name: 'L',
@@ -274,7 +286,8 @@ const coleccion = [
         images: [
           [ 'studio-cable-l', 'Enrollador grande en violeta' ],
           [ 'studio-cable-l-bis', 'Ejemplo de uso con cable USB-C' ]
-        ]
+        ],
+        giro: 'cable-l'
       }
     ],
     defaultModel: 1,
@@ -298,7 +311,8 @@ const coleccion = [
           [ '~mando', 'Mando azul sobre la base individual con frontal retro' ],
           [ 'studio-mando-bis', 'Vista lateral de la referencia individual' ],
           [ 'studio-frontal', 'Detalle de las palmeras y el sol de colores' ]
-        ]
+        ],
+        giro: 'mando'
       },
       {
         name: 'Dos mandos',
@@ -309,7 +323,8 @@ const coleccion = [
           [ '~torre-perfil', 'Torre doble vista de lado', 'studio-torre-bis' ],
           [ 'studio-torre-bis', 'Vista lateral de la referencia doble', '~torre-perfil' ],
           [ 'studio-frontal', 'Detalle de las palmeras y el sol de colores' ]
-        ]
+        ],
+        giro: 'torre'
       }
     ],
     cover: 'studio-torre'
@@ -326,7 +341,8 @@ const coleccion = [
       [ 'studio-mesa', 'Soporte para servilletas y cubiertos con dos códigos de muestra' ],
       [ 'studio-mesa-bis', 'Parte posterior y huecos del soporte de mesa' ]
     ],
-    cover: 'studio-mesa'
+    cover: 'studio-mesa',
+    giro: 'mesa'
   },
   {
     id: 'cajas',
@@ -393,7 +409,8 @@ const coleccion = [
       [ '~ig-tarjeta', 'Anverso de la tarjeta impresa de Mirazuku' ],
       [ 'studio-tarjetas-bis', 'Dorso de la tarjeta con QR y usuario de Instagram' ]
     ],
-    cover: 'studio-tarjetas'
+    cover: 'studio-tarjetas',
+    giro: 'tarjetas'
   },
   {
     id: 'expositor',
