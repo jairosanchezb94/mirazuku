@@ -214,8 +214,9 @@ let gallery = [];
 let imageIndex = 0;
 let trigger = null;
 let spin = false;
-let turns = [];
-const spinFile = n => prefix + 'assets/giro/' + String(n).padStart(2, '0') + '.webp';
+let spinKey = '';
+const turns = new Map();
+const spinFile = n => prefix + 'assets/giro/' + spinKey + '/' + String(n).padStart(2, '0') + '.webp';
 
 function rotate(n) {
   const angle = (n + 32) % 32;
@@ -228,13 +229,13 @@ function turnOn() {
   $('.photo').classList.add('spin');
   $('#rotation').hidden = false;
   $('#source').textContent = 'Vista 3D';
-  detail.alt = 'Casa de té Torii en vista giratoria. Desliza para girarla.';
+  detail.alt = variantName(active, modelIndex) + ' en vista giratoria. Desliza para girar la pieza.';
   rotate(0);
-  if (!turns.length) turns = Array.from({length: 32}, (_, i) => {
+  if (!turns.has(spinKey)) turns.set(spinKey, Array.from({length: 32}, (_, i) => {
     const img = new Image();
     img.src = spinFile(i);
     return img;
-  });
+  }));
 }
 function comparisonIndex() {
   const [file, , pair] = gallery[imageIndex];
@@ -275,7 +276,8 @@ function setModel(index, updateURL = true) {
   setFavoriteButton($('.bookmark'), active, favorites.get(active.id) === index);
   for (const [i, el] of [...$('#models').children].entries()) el.setAttribute('aria-pressed', i === index);
   gallery = [...(model?.images || []), ...(active.images || [])];
-  if (active.id === 'torii' && index === 0) gallery.splice(2, 0, ['360', 'Vista giratoria de 360 grados']);
+  spinKey = model?.giro || active.giro || '';
+  if (spinKey) gallery.splice(gallery[1]?.[0].startsWith('~') ? 2 : 1, 0, ['360', 'Vista giratoria de 360 grados']);
   const hasMore = gallery.length > 1;
   thumbs.replaceChildren();
   thumbs.hidden = !hasMore;
@@ -552,16 +554,13 @@ form.onsubmit = async event => {
   submit.disabled = true;
   note.textContent = 'Enviando…';
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 150000);
-  const reminder = setTimeout(() => {
-    note.textContent = 'Estamos entregando tu consulta. Puede tardar un par de minutos. No cierres la página hasta que te lo confirmemos.';
-  }, 5000);
+  const timeout = setTimeout(() => controller.abort(), 20000);
   try {
-    const response = await fetch('https://formsubmit.co/ajax/ventas@mirazuku.es', {
+    const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: {Accept: 'application/json'}, body: data, signal: controller.signal
     });
     const answer = await response.json();
-    if (!response.ok || String(answer.success) !== 'true' || /activat/i.test(answer.message)) throw Error();
+    if (!response.ok || String(answer.success) !== 'true') throw Error();
     // Si se ha comenzado otra consulta durante la espera, se conserva el nuevo borrador.
     if (requested() === data.get('tipo') && ['nombre', 'email', 'idea'].every(key => form.elements[key].value === data.get(key))) {
       form.reset();
@@ -572,7 +571,6 @@ form.onsubmit = async event => {
     note.textContent = 'No hemos podido confirmar el envío. Conservamos el mensaje en esta página para que puedas usar tu correo.';
   } finally {
     clearTimeout(timeout);
-    clearTimeout(reminder);
     form.removeAttribute('aria-busy');
     submit.disabled = false;
   }

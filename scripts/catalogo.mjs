@@ -28,6 +28,9 @@ for (const p of products) {
       assert(!listings.has(v.wall), 'Anuncio duplicado ' + v.wall);
       listings.add(v.wall);
     }
+    if (v.giro) for (let i = 0; i < 32; i++) {
+      assert(existsSync('assets/giro/' + v.giro + '/' + String(i).padStart(2, '0') + '.webp'), 'Falta un ángulo de ' + v.giro);
+    }
     for (const [file, alt, pair] of v.images || []) {
       assert(alt && existsSync(asset(file)), 'Revisar imagen ' + file);
       if (pair) assert(v.images.some(([other]) => other === pair && file.startsWith('~') !== pair.startsWith('~')), 'Revisar comparación de ' + file);

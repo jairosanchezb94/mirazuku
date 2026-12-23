@@ -108,7 +108,8 @@ const coleccion = [
           [ 'studio-te', 'Casa de té Torii alta con los sobres colocados' ],
           [ '~ig-torii', 'Casa de té alta impresa en negro, rojo y blanco' ],
           [ 'studio-te-interior', 'Cuatro compartimentos de la casa alta sin el tejado' ]
-        ]
+        ],
+        giro: 'te'
       },
       {
         name: 'Baja',
