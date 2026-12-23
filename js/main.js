@@ -298,6 +298,8 @@ function setModel(index, updateURL = true) {
   else $('#wallapop').removeAttribute('href');
   $('#model-note').textContent = model?.note || active.note || '';
   $('#share-note').textContent = '';
+  $('#whatsapp').href = 'https://wa.me/34675504692?text=' + encodeURIComponent('Hola, me interesa esta pieza: ' + variantName(active, index) +
+    '\nhttps://mirazuku.es/' + pageURL(active, index));
   setFavoriteButton($('.bookmark'), active, favorites.get(active.id) === index);
   for (const [i, el] of [...$('#models').children].entries()) el.setAttribute('aria-pressed', i === index);
   gallery = [...(model?.images || []), ...(active.images || [])];
@@ -505,6 +507,9 @@ for (const dialog of document.querySelectorAll('dialog')) {
     }
   });
 }
+
+// El botón flotante se retira cuando ya se ven las vías de contacto.
+new IntersectionObserver(([entry]) => $('#chat').classList.toggle('away', entry.isIntersecting), {rootMargin: '0px 0px -80px'}).observe($('#contacto'));
 
 // Consulta de una pieza concreta o de la selección de guardados.
 const form = $('#form');

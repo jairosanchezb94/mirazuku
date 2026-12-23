@@ -54,7 +54,11 @@ function renderGrid(source, heading = 'h3', list = products) {
     '<div id="products">\n' + list.map(p => card(p, heading)).join('\n') + '\n      </div>\n      <p class="sr" id="resultados"')
     .replace(/<sup id="total">\d*<\/sup>/, '<sup id="total">' + list.length + '</sup>');
 }
-const index = renderGrid(site);
+// El aviso legal sale en cuanto scripts/titular.json tiene los tres datos.
+const titular = JSON.parse(read('scripts/titular.json'));
+const legal = ['nombre', 'nif', 'domicilio'].every(key => titular[key].trim());
+const index = renderGrid(site).replace(/<span id="legal">[\s\S]*?<\/span>/,
+  '<span id="legal">' + (legal ? ' · <a href="legal/">Aviso legal y privacidad</a>' : '') + '</span>');
 assert(index.includes('class="open-card"'));
 write('index.html', index);
 const dialog = index.match(/<dialog id="product"[\s\S]*?<\/dialog>/)[0];
@@ -101,7 +105,7 @@ for (const p of products) {
     .replace(dialog, '')
     .replace(hero, bread)
     .replace('class="logo" href="#inicio"', 'class="logo" href="../../"')
-    .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/|negocios\/)/g, '$1="../../$2');
+    .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/|negocios\/|legal\/)/g, '$1="../../$2');
   mkdirSync(href(p),{recursive:true});
   write(href(p) + 'index.html', '<!-- Generado por scripts/catalogo.mjs -->\n' + html);
 }
@@ -121,7 +125,7 @@ const listing = renderGrid(index,'h2')
   .replace('https://mirazuku.es/assets/portada/estudio.jpg', catalog + 'portada.jpg')
   .replace('</head>', '  <script type="application/ld+json">' + JSON.stringify(itemList).replaceAll('<','\\u003c') + '</script>\n</head>')
   .replace('class="logo" href="#inicio"', 'class="logo" href="../"')
-  .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/|negocios\/)/g, '$1="../$2');
+  .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/|negocios\/|legal\/)/g, '$1="../$2');
 write('catalogo/index.html', '<!-- Generado por scripts/catalogo.mjs -->\n' + listing);
 // Página para enviar a comercios: solo lo que les sirve, con su propio texto.
 const trade = products.filter(p => p.category === 'Negocios');
@@ -158,9 +162,45 @@ const tradePage = renderGrid(index, 'h3', trade)
   .replace(/<meta property="og:description"[^>]*>/, '<meta property="og:description" content="' + tradeText + '">')
   .replace('https://mirazuku.es/assets/portada/estudio.jpg', origin + 'catalogo/resenas/portada.jpg')
   .replace('class="logo" href="#inicio"', 'class="logo" href="../"')
-  .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/|negocios\/)/g, '$1="../$2');
+  .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/|negocios\/|legal\/)/g, '$1="../$2');
 mkdirSync('negocios', {recursive: true});
 write('negocios/index.html', '<!-- Generado por scripts/catalogo.mjs -->\n' + tradePage);
-const urls = ['', 'catalogo/', 'negocios/', ...products.map(href)];
+if (legal) {
+  const mail = index.match(/mailto:([^"?]+)/)[1];
+  const main = `<main id="contenido" class="wrap legal">
+    <h1>Aviso legal y privacidad</h1>
+    <h2>Quién está detrás de esta web</h2>
+    <dl><dt>Titular</dt><dd>${esc(titular.nombre)}</dd><dt>Nombre comercial</dt><dd>Mirazuku</dd><dt>NIF</dt><dd>${esc(titular.nif)}</dd><dt>Domicilio</dt><dd>${esc(titular.domicilio)}</dd><dt>Correo</dt><dd><a href="mailto:${mail}">${mail}</a></dd><dt>Teléfono</dt><dd>675 50 46 92</dd></dl>
+    <h2>Qué encontrarás aquí</h2>
+    <p>Esta web muestra piezas que diseñamos y fabricamos por encargo. No se compra en ella: pides presupuesto y acordamos contigo el diseño, el precio, el plazo y la entrega antes de empezar.</p>
+    <p>Las vistas 3D son orientativas. El color y el acabado de la pieza impresa pueden variar un poco.</p>
+    <h2>Textos, diseños e imágenes</h2>
+    <p>Los contenidos propios de esta web pertenecen a su titular y no pueden usarse con fines comerciales sin permiso. Las marcas de terceros pertenecen a sus dueños.</p>
+    <h2>Tus datos</h2>
+    <p>El responsable de tus datos es el titular indicado arriba. Los usamos solo para responder a tu consulta y, si haces un encargo, para gestionarlo. Lo hacemos porque nos lo pides al escribirnos.</p>
+    <ul>
+      <li><strong>Formulario.</strong> Recogemos tu nombre, tu correo y tu mensaje. Web3Forms tramita el envío y guarda una copia unos 7 días. Puede tratar los datos fuera del Espacio Económico Europeo. <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Su política de privacidad</a>.</li>
+      <li><strong>Correo.</strong> Hostinger aloja nuestro buzón.</li>
+      <li><strong>WhatsApp e Instagram.</strong> Si nos escribes por ahí, se aplican también las condiciones de esos servicios.</li>
+    </ul>
+    <p>Conservamos la consulta mientras la gestionamos. Si hay encargo, guardamos lo necesario durante los plazos que marca la ley. No vendemos tus datos ni te enviamos publicidad sin tu permiso.</p>
+    <p>Puedes pedir acceder a tus datos, corregirlos, borrarlos, limitar u oponerte a su uso, o llevártelos, escribiendo a <a href="mailto:${mail}">${mail}</a>. Si no quedas conforme, puedes reclamar ante la <a href="https://www.aepd.es/" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+    <h2>Cookies</h2>
+    <p>No usamos cookies de publicidad ni de analítica. Si guardas piezas con el corazón, la lista se queda en tu navegador y no nos llega. GitHub Pages aloja la web y puede registrar datos técnicos de la visita, como la dirección IP, por seguridad.</p>
+  </main>`;
+  const page = index
+    .replace(/<main id="contenido">[\s\S]*?<\/main>/, main)
+    .replace(/\n  <dialog[\s\S]*?<\/dialog>(?=\n  <div id="toast")/, '')
+    .replace(/\n  <script src="js[^\n]*/g, '')
+    .replace(/<nav id="nav"[\s\S]*?<\/nav>/, '').replace(/<button class="icon-btn (favorites|menu)"[\s\S]*?<\/button>/g, '')
+    .replaceAll('href="#contacto"', 'href="../#contacto"').replaceAll('href="#inicio"', 'href="../"')
+    .replace(/<a class="text-link" href="..\/">Volver arriba[\s\S]*?<\/a>/, '')
+    .replace('<title>Mirazuku · Diseño e impresión 3D en Málaga</title>', '<title>Aviso legal y privacidad · Mirazuku</title>')
+    .replace('<link rel="canonical" href="' + origin + '">', '<link rel="canonical" href="' + origin + 'legal/">')
+    .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/|negocios\/|legal\/)/g, '$1="../$2');
+  mkdirSync('legal', {recursive: true});
+  write('legal/index.html', '<!-- Generado por scripts/catalogo.mjs -->\n' + page);
+}
+const urls = ['', 'catalogo/', 'negocios/', ...(legal ? ['legal/'] : []), ...products.map(href)];
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(url => '  <url><loc>' + origin + url + '</loc></url>').join('\n') + '\n</urlset>\n');
 console.log(products.length + ' fichas · ' + listings.size + ' anuncios únicos · ' + urls.length + ' URL');

@@ -531,3 +531,26 @@ nav a[aria-current] { color: var(--teal) }
   .trade .lead { margin: 14px 0 20px }
   .steps ol { grid-template-columns: 1fr; margin-top: 22px; gap: 22px }
 }
+
+/* WhatsApp */
+#chat { position: fixed; z-index: 9; right: max(18px, env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: #25d366; color: #0d2116; box-shadow: 0 4px 18px #0c2b1a38; transition: transform .25s var(--curve), opacity .2s, visibility .2s }
+#chat svg { width: 30px; height: 30px }
+#chat.away { opacity: 0; visibility: hidden; transform: translateY(14px) }
+#whatsapp { padding-inline: 20px; gap: 9px }
+@media (hover: hover) { #chat:hover { transform: scale(1.06) } }
+@media (max-width: 970px) {
+  .product-cta { display: grid; grid-template-columns: 1fr auto }
+  #whatsapp { grid-row: 2; grid-column: 1/-1; min-height: 48px }
+}
+
+/* Aviso legal */
+.legal { max-width: 74ch; padding-block: 24px 80px }
+.legal h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); margin-bottom: 26px }
+.legal h2 { font-size: 1.45rem; letter-spacing: -.03em; margin: 38px 0 10px }
+.legal :is(p, li) { color: #3f4748; margin-bottom: 10px }
+.legal ul { padding-left: 20px }
+.legal a { text-decoration: underline; text-underline-offset: 4px }
+.legal dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 22px; margin: 0 }
+.legal dt { color: var(--muted) }
+.legal dd { margin: 0; overflow-wrap: anywhere }
+#legal a { text-decoration: underline; text-underline-offset: 4px }
