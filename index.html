@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mirazuku · Estudio de diseño e impresión 3D</title>
+  <meta name="description" content="Mirazuku diseña e imprime piezas en 3D por encargo: figuras, regalos personalizados, repuestos y prototipos. Fabricar el futuro, capa a capa.">
+  <meta name="theme-color" content="#EFEAE3">
+
+  <link rel="canonical" href="https://mirazuku.es/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Mirazuku">
+  <meta property="og:title" content="Mirazuku · Fabricar el futuro">
+  <meta property="og:description" content="Diseño e impresión 3D por encargo. Cuéntanos tu idea y la fabricamos capa a capa.">
+  <meta property="og:url" content="https://mirazuku.es/">
+  <meta property="og:image" content="https://mirazuku.es/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Mirazuku",
+    "slogan": "Fabricar el futuro",
+    "description": "Estudio de diseño e impresión 3D por encargo.",
+    "url": "https://mirazuku.es/",
+    "logo": "https://mirazuku.es/assets/icons/icon-512.png"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#inicio" aria-label="Mirazuku, inicio">
+        <img src="assets/img/lockup-horizontal-color.svg" alt="Mirazuku 3D Creative Studio" width="178" height="38">
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#nombre">El estudio</a>
+        <a class="btn btn-small" href="#contacto">Pedir presupuesto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="showcase wrap" id="inicio">
+      <div>
+        <p class="eyebrow">Diseño e impresión 3D · Málaga</p>
+        <h1>Tu idea, <br>capa a <em>capa.</em></h1>
+        <p class="lead">Creamos piezas a medida para tu casa, tu negocio o para regalar. Elige un diseño o cuéntanos qué necesitas.</p>
+        <div class="cta-row"><a href="#catalogo" class="btn">Ver catálogo ↓</a><a href="#contacto" class="custom">Tengo una idea ↗</a></div>
+      </div>
+      <figure><img fetchpriority="high" src="assets/img/figura-mirazuku-1000.webp" alt="Figura de sobremesa con el robot de Mirazuku">
+        <figcaption><a href="#figura">Figura Mirazuku ↗</a><span>12,4 × 12,3 cm</span></figcaption>
+      </figure>
+    </section>
+    <section id="catalogo" class="section section-alt">
+      <div class="wrap">
+        <p class="eyebrow">Hecho por encargo</p>
+        <h2>Catálogo</h2>
+        <div id="filters" role="group" aria-label="Filtrar por categoría"></div>
+        <div id="products"></div>
+        <noscript>Escríbenos a ventas@mirazuku.es para consultar los modelos.</noscript>
+      </div>
+    </section>
+    <dialog aria-labelledby="productTitle">
+      <button id="close" aria-label="Cerrar">×</button>
+      <img alt="" id="detail">
+      <div><h2 id="productTitle"></h2><p id="description"></p><a class="btn" id="ask" href="#contacto">Pedir presupuesto</a></div>
+    </dialog>
+    <section class="section section-alt" id="figura" aria-labelledby="figura-titulo">
+      <div class="wrap figure-grid">
+        <div class="figure-copy">
+          <p class="eyebrow">Hecho en el estudio</p>
+          <h2 id="figura-titulo">Nuestro logo, en tres dimensiones</h2>
+          <p>La primera figura de la casa: el robot de Mirazuku en relieve, con su estela y su estrella, sobre una peana con el nombre. Sale de la impresora en cuatro colores a la vez, sin soportes, y sus dos piezas encajan a presión, sin pegamento.</p>
+          <dl class="specs">
+            <div><dt>Tamaño</dt><dd>12,4 cm de ancho y 12,3 cm de alto</dd></div>
+            <div><dt>Colores</dt><dd>Crema, tinta, turquesa y aqua</dd></div>
+            <div><dt>Impresión</dt><dd>Unas 10 horas y media, capa a capa</dd></div>
+            <div><dt>Montaje</dt><dd>Dos piezas que encajan a presión</dd></div>
+          </dl>
+          <p>¿Quieres una figura así con tu logo, tu marca o tu personaje?</p>
+          <div class="cta-row">
+            <a class="btn" href="#contacto">Pide tu figura</a>
+          </div>
+        </div>
+        <div class="figure-gallery">
+          <img class="figure-main" src="assets/img/figura-mirazuku-1000.webp"
+               srcset="assets/img/figura-mirazuku-600.webp 600w, assets/img/figura-mirazuku-1000.webp 1000w, assets/img/figura-mirazuku-1400.webp 1400w"
+               sizes="(max-width: 820px) calc(100vw - 40px), 420px"
+               width="1400" height="1400" loading="lazy" decoding="async"
+               alt="Figura Mirazuku: un medallón crema con el robot del logo en relieve negro, la estela turquesa y la estrella aqua, sobre una peana negra con MIRAZUKU en letras crema">
+          <img src="assets/img/figura-mirazuku-detalle-480.webp"
+               srcset="assets/img/figura-mirazuku-detalle-480.webp 480w, assets/img/figura-mirazuku-detalle-800.webp 800w"
+               sizes="(max-width: 820px) calc(50vw - 27px), 210px"
+               width="800" height="800" loading="lazy" decoding="async"
+               alt="Detalle del visor negro con los ojos aqua, en relieve sobre el fondo crema">
+          <img src="assets/img/figura-mirazuku-placa-480.webp"
+               srcset="assets/img/figura-mirazuku-placa-480.webp 480w, assets/img/figura-mirazuku-placa-800.webp 800w"
+               sizes="(max-width: 820px) calc(50vw - 27px), 210px"
+               width="800" height="800" loading="lazy" decoding="async"
+               alt="Las dos piezas en la placa de impresión: el medallón tumbado boca arriba y la peana de pie">
+          <p class="figure-note">Imágenes del modelo 3D: la figura montada, el detalle del visor y las dos piezas en la placa de impresión.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESO -->
+    <section class="section" id="proceso" aria-labelledby="proceso-titulo">
+      <div class="wrap">
+        <p class="eyebrow">Cómo trabajamos</p>
+        <h2 id="proceso-titulo">De la idea a tu puerta</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-n">1</span>
+            <h3>Nos cuentas tu idea</h3>
+            <p>Una foto, un boceto, unas medidas o solo una descripción. Con eso empezamos.</p>
+          </li>
+          <li class="step">
+            <span class="step-n">2</span>
+            <h3>La diseñamos en 3D</h3>
+            <p>Convertimos la idea en un modelo digital y lo ajustamos contigo antes de imprimir.</p>
+          </li>
+          <li class="step">
+            <span class="step-n">3</span>
+            <h3>La imprimimos capa a capa</h3>
+            <p>La impresora levanta la pieza en capas finas, de décimas de milímetro, hasta completar el objeto.</p>
+          </li>
+          <li class="step">
+            <span class="step-n">4</span>
+            <h3>La enviamos a tu casa</h3>
+            <p>Revisamos el acabado, la empaquetamos con cuidado y sale hacia ti.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ENVÍO -->
+    <section class="name" id="nombre" aria-labelledby="nombre-titulo">
+      <div class="wrap">
+        <p class="eyebrow eyebrow-light">El nombre</p>
+        <h2 id="nombre-titulo" class="sr-only">Qué significa Mirazuku</h2>
+        <div class="equation">
+          <div class="term">
+            <span class="kanji" lang="ja">未来</span>
+            <span class="romaji">mirai</span>
+            <span class="gloss">futuro</span>
+          </div>
+          <span class="op" aria-hidden="true">+</span>
+          <div class="term">
+            <span class="kanji" lang="ja">作る</span>
+            <span class="romaji">tsukuru</span>
+            <span class="gloss">fabricar</span>
+          </div>
+          <span class="op op-eq" aria-hidden="true">=</span>
+          <div class="term result">
+            <span class="word">MIRAZUKU</span>
+            <span class="gloss">fabricar el futuro</span>
+          </div>
+        </div>
+        <p class="name-note">Cada pieza empieza como una idea y termina como un objeto que puedes tocar. Por eso el nombre une las dos palabras: lo que todavía no existe y el acto de hacerlo existir.</p>
+      </div>
+    </section>
+    <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow eyebrow-light">Contacto</p>
+          <h2 id="contacto-titulo">¿Qué quieres fabricar?</h2>
+          <p class="contact-lead">Escríbenos con tu idea y te respondemos con propuesta y presupuesto.</p>
+          <ul class="contact-list">
+            <li><span>Email</span> <a data-contact="email" href="#">correo</a></li>
+            <li><span>Instagram</span> <a data-contact="instagram" href="#" target="_blank" rel="noopener">instagram</a></li>
+          </ul>
+        </div>
+        <form class="form" id="form" method="post" action="https://formsubmit.co/ventas@mirazuku.es">
+          <div class="field">
+            <label for="f-nombre">Tu nombre</label>
+            <input id="f-nombre" name="nombre" autocomplete="name" maxlength="80" pattern=".*\S.*" required>
+          </div>
+          <div class="field">
+            <label for="email">Tu correo</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="180" required>
+          </div>
+          <div class="field">
+            <label for="f-tipo">¿Qué necesitas?</label>
+            <select id="f-tipo" name="tipo">
+              <option>Diseño a medida</option>
+              <option>Figura o personaje</option>
+              <option>Regalo personalizado</option>
+              <option>Pieza o repuesto</option>
+              <option>Prototipo</option>
+              <option>Otra cosa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-idea">Cuéntanos tu idea</label>
+            <textarea id="f-idea" name="idea" rows="4" maxlength="3000" required placeholder="Qué es, tamaño aproximado, colores, para cuándo lo necesitas…"></textarea>
+          </div>
+          <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+          <input type="hidden" name="_subject" value="Nueva consulta web de Mirazuku">
+          <details class="form-note"><summary>Cómo usamos tus datos</summary>En Mirazuku usamos tu nombre, correo y mensaje para responder a tu solicitud de presupuesto. FormSubmit tramita el envío. Conservamos la consulta mientras la gestionamos. Puedes solicitar acceso, rectificación o supresión en ventas@mirazuku.es. <a href="https://formsubmit.co/privacy.pdf">Privacidad de FormSubmit</a></details>
+          <button class="btn btn-light" type="submit">Enviar consulta ↗</button>
+          <p class="form-note" id="form-note" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <img src="assets/img/lockup-horizontal-dark.svg" alt="Mirazuku 3D Creative Studio" width="210" height="45">
+      <p class="footer-tag">Fabricar el futuro · <span lang="ja">未来</span> + <span lang="ja">作る</span></p>
+      <img class="footer-seal" src="assets/img/sello-dark.svg" alt="" width="88" height="88">
+      <p class="footer-copy">© <span id="year">2026</span> Mirazuku</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
