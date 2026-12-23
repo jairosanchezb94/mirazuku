@@ -1,4 +1,4 @@
-// Cada ficha agrupa las variantes de sus anuncios. El prefijo ~ identifica fotos reales.
+// Cada ficha agrupa las variantes de sus anuncios. El prefijo ~ identifica fotos de piezas impresas.
 // Después de editar, genera las páginas con node scripts/catalogo.mjs.
 const coleccion = [
   {
@@ -14,33 +14,29 @@ const coleccion = [
       {
         name: 'Robot',
         images: [
-          [ 'studio-robot', 'Lapicero blanco con visor negro y dos antenas rojas' ],
-          [ '~ig-robot', 'Lapicero robot impreso en blanco, rojo y turquesa' ],
-          [ 'studio-robot-bis', 'Lapicero robot con lápices de colores' ],
-          [ 'studio-lapiceros', 'Robot, cactus y monstruo juntos', false ]
+          [ '~ig-robot', 'Lapicero robot impreso en blanco, rojo y turquesa', false ],
+          [ '~lapicero-robot', 'Lapicero robot impreso lleno de lápices de colores', false ],
+          [ '~trio-lapiceros', 'Cactus, robot y monstruo impresos, uno junto a otro', false ]
         ]
       },
       {
         name: 'Cactus',
         images: [
-          [ 'studio-cactus', 'Cactus verde con una flor en el borde' ],
-          [ '~ig-cactus', 'Lapicero de cactus impreso en verde con flor roja' ],
-          [ 'studio-cactus-bis', 'Lapicero cactus con lápices de colores' ],
-          [ 'studio-lapiceros', 'Robot, cactus y monstruo juntos', false ]
+          [ '~ig-cactus', 'Lapicero de cactus impreso en verde con flor roja', false ],
+          [ '~lapicero-cactus', 'Lapicero de cactus impreso lleno de lápices de colores', false ],
+          [ '~trio-lapiceros', 'Cactus, robot y monstruo impresos, uno junto a otro', false ]
         ]
       },
       {
         name: 'Monstruo',
         images: [
-          [ 'studio-monstruo', 'Monstruo rojo con cuernos de rayas' ],
-          [ '~ig-monstruo', 'Lapicero de monstruo impreso en rojo con cuernos a rayas' ],
-          [ 'studio-monstruo-bis', 'Lapicero monstruo con lápices de colores' ],
-          [ 'studio-lapiceros', 'Robot, cactus y monstruo juntos', false ]
+          [ '~ig-monstruo', 'Lapicero de monstruo impreso en rojo con cuernos a rayas', false ],
+          [ '~trio-lapiceros', 'Cactus, robot y monstruo impresos, uno junto a otro', false ]
         ]
       }
     ],
     illustration: true,
-    cover: 'studio-robot'
+    cover: '~trio-lapiceros'
   },
   {
     id: 'jarrones',
@@ -89,12 +85,11 @@ const coleccion = [
     wall: 'set-de-2-llaveros-a-juego-1326990962',
     reel: 'DgYVuJzqGOH',
     images: [
-      [ 'studio-pareja', 'Dos patitos que encajan al juntarlos' ],
-      [ '~ig-pareja', 'Pareja de patitos impresos con sus anillas' ],
-      [ 'studio-fantasmas', 'Pareja de fantasmas en rosa y violeta', false ]
+      [ '~ig-pareja', 'Pareja de patitos impresos con sus anillas', false ],
+      [ '~helados', 'Pareja de helados en rosa y azul que encajan entre sí', false ]
     ],
     illustration: true,
-    cover: 'studio-pareja'
+    cover: '~ig-pareja'
   },
   {
     id: 'torii',
@@ -209,13 +204,9 @@ const coleccion = [
     description: 'Convertimos cada nombre en el tallo de una flor o una mariposa. Dinos el motivo, los colores y el número de invitados para tu mesa.',
     wall: 'marcasitios-personalizados-1327049757',
     reel: 'DgafGlgKA-b',
-    images: [
-      [ 'studio-tallo', 'Dos nombres con una rosa y una cala en el tallo' ],
-      [ '~marca-flor', 'Rosa roja y cala blanca con nombres en el tallo' ],
-      [ 'studio-tallo-bis', 'Detalle de la rosa con el nombre en relieve' ]
-    ],
+    images: [ [ '~marca-flor', 'Rosa roja y cala blanca con nombres en el tallo', false ] ],
     illustration: true,
-    cover: 'studio-tallo'
+    cover: '~marca-flor'
   },
   {
     id: 'domino',
@@ -227,12 +218,11 @@ const coleccion = [
     wall: 'juego-de-domino-tematico-1324329233',
     reel: 'DgQCaNHKIMn',
     images: [
-      [ 'studio-domino', 'Dominó de estrellas y dominó de sandía con sus cajas' ],
-      [ '~ig-domino', 'Cajas verde y azul del dominó' ],
-      [ 'studio-domino-bis', 'Detalle de la caja y las fichas del dominó de estrellas' ]
+      [ '~ig-domino', 'Cajas verde y azul del dominó', false ],
+      [ '~domino-duo', 'Dominós de cielo nocturno y sandía en sus cajas', false ]
     ],
     illustration: true,
-    cover: 'studio-domino'
+    cover: '~ig-domino'
   },
   {
     id: 'llaveros',
@@ -244,13 +234,11 @@ const coleccion = [
     wall: 'llaveros-personalizados-impresion-3d-1319371697',
     reel: 'DgnoExhxTuH',
     images: [
-      [ 'studio-llaveros', 'Dos llaveros con forma de perro de globo', false ],
       [ '~llaveros-clasicos', 'Llaveros Daruma, Kitsune y Maneki impresos en color', false ],
-      [ '~maneki', 'Llavero de gato japonés con su anilla', false ],
-      [ 'studio-cerezas', 'Llavero con dos cerezas y una hoja', false ]
+      [ '~maneki', 'Llavero de gato japonés con su anilla', false ]
     ],
     illustration: true,
-    cover: 'studio-llaveros'
+    cover: '~llaveros-clasicos'
   },
   {
     id: 'cables',
@@ -348,13 +336,9 @@ const coleccion = [
     description: 'Elegimos contigo el diseño de la caja y lo que lleva dentro. Puede ser un cubo infinito, un giroscopio, un clicker o un llavero articulado.',
     wall: 'caja-regalo-tematica-1334218474',
     reel: 'Dg0ahdRKklW',
-    images: [
-      [ 'studio-cajas', 'Cajitas de regalo con asa y cierre superior' ],
-      [ '~ig-cajas', 'Cajitas de regalo impresas en amarillo y verde' ],
-      [ 'studio-cajas-bis', 'Detalle de la caja con el motivo en relieve' ]
-    ],
+    images: [ [ '~ig-cajas', 'Cajitas de regalo impresas en amarillo y verde', false ] ],
     illustration: true,
-    cover: 'studio-cajas'
+    cover: '~ig-cajas'
   },
   {
     id: 'boda',
@@ -364,13 +348,9 @@ const coleccion = [
     tags: 'novios dedicatoria regalo mariposas ceremonia bodas',
     description: 'Una dedicatoria, una fecha o un mensaje para la ceremonia. Componemos el texto junto con el motivo que elijas y te enseñamos el diseño antes de imprimirlo.',
     wall: 'cartel-de-boda-personalizable-impresion-3d-1320882224',
-    images: [
-      [ 'studio-boda', 'Cartel de boda con mariposas en color' ],
-      [ '~08_cartel', 'Cartel de boda impreso con mariposas y una dedicatoria' ],
-      [ 'studio-boda-bis', 'Detalle lateral de las mariposas' ]
-    ],
+    images: [ [ '~08_cartel', 'Cartel de boda impreso con mariposas y una dedicatoria', false ] ],
     illustration: true,
-    cover: 'studio-boda'
+    cover: '~08_cartel'
   },
   {
     id: 'tarta',
@@ -423,12 +403,11 @@ const coleccion = [
     description: 'Organizamos las tarjetas regalo por tipo o importe para que se vean desde el otro lado del mostrador. Adaptamos los huecos al tamaño de tus tarjetas.',
     reel: 'DhK-5AUR9aO',
     images: [
-      [ 'studio-expositor', 'Expositor de sobremesa con tarjetas de regalo' ],
-      [ '~ig-expositor', 'Expositor impreso con cuatro tarjetas de muestra' ],
-      [ 'studio-expositor-bis', 'Expositor vacío con filas a dos alturas' ]
+      [ '~ig-expositor', 'Expositor impreso con cuatro tarjetas de muestra', false ],
+      [ 'studio-expositor-bis', 'Expositor vacío con filas a dos alturas', false ]
     ],
     illustration: true,
-    cover: 'studio-expositor'
+    cover: '~ig-expositor'
   },
   {
     id: 'pastillero',
@@ -439,13 +418,11 @@ const coleccion = [
     description: 'Una caja compacta con separadores y tapa abatible. Elige las cápsulas de colores de la imagen o pídenos un motivo distinto para reconocerla fácilmente.',
     wall: 'pastillero-de-bolsillo-impresion-3d-personalizados-1320490940',
     images: [
-      [ 'studio-pastillero', 'Pastilleros blancos con cápsulas de colores en la tapa' ],
-      [ '~07_pastillero', 'Pastilleros blancos con cápsulas impresas en la tapa' ],
-      [ '~pastillero-abierto', 'Interior del pastillero con divisiones', 'studio-pastillero-bis' ],
-      [ 'studio-pastillero-bis', 'Interior y compartimentos del pastillero', '~pastillero-abierto' ]
+      [ '~07_pastillero', 'Pastilleros blancos con cápsulas impresas en la tapa', false ],
+      [ '~pastillero-abierto', 'Interior del pastillero con divisiones', false ]
     ],
     illustration: true,
-    cover: 'studio-pastillero'
+    cover: '~07_pastillero'
   },
   {
     id: 'navidad',
@@ -456,21 +433,16 @@ const coleccion = [
     description: 'El relieve de estas figuras imita los puntos de un jersey. Elige una para la estantería o combina varios personajes para montar tu escena de Navidad.',
     wall: 'figura-navidena-con-efecto-punto-1324000908',
     images: [
-      [ 'studio-navidad', 'Abeto y gnomo con textura de punto', '~navidad' ],
-      [ 'studio-gnomo', 'Gnomo con gorro rojo y barba blanca', '~gnomo' ],
-      [ '~gnomo', 'Gnomo con gorro rojo', 'studio-gnomo' ],
-      [ 'studio-arbol', 'Abeto con bolas de colores y estrella', '~arbol' ],
-      [ '~arbol', 'Árbol decorado con bolas de colores', 'studio-arbol' ],
-      [ 'studio-pinguino', 'Pingüino con bufanda y gorro rojo', '~pinguino' ],
-      [ '~pinguino', 'Pingüino con bufanda', 'studio-pinguino' ],
-      [ 'studio-oso', 'Osito con gorro y bufanda azules', '~oso' ],
-      [ '~oso', 'Oso con bufanda azul', 'studio-oso' ],
-      [ 'studio-noel', 'Papá Noel con traje rojo y barba blanca', '~noel' ],
-      [ '~noel', 'Papá Noel con textura de punto', 'studio-noel' ],
-      [ '~navidad', 'Figuras de Navidad en una bandeja de madera', 'studio-navidad' ]
+      [ '~trio-navidad', 'Gnomo, abeto y pingüino impresos con textura de punto', false ],
+      [ '~gnomo', 'Gnomo con gorro rojo', false ],
+      [ '~arbol', 'Árbol decorado con bolas de colores', false ],
+      [ '~pinguino', 'Pingüino con bufanda', false ],
+      [ '~oso', 'Oso con bufanda azul', false ],
+      [ '~noel', 'Papá Noel con textura de punto', false ],
+      [ '~navidad', 'Figuras de Navidad en una bandeja de madera', false ]
     ],
     illustration: true,
-    cover: 'studio-navidad'
+    cover: '~trio-navidad'
   },
   {
     id: 'uvas',
@@ -484,22 +456,20 @@ const coleccion = [
       {
         name: 'Racimo',
         images: [
-          [ 'studio-racimo', 'Bandeja de doce uvas en forma de racimo' ],
-          [ '~ig-racimo', 'Bandeja roja con doce uvas en forma de racimo' ],
-          [ 'studio-racimo-bis', 'Bandeja en forma de racimo sin las uvas' ]
+          [ '~ig-racimo', 'Bandeja roja con doce uvas en forma de racimo', false ],
+          [ 'studio-racimo-bis', 'Bandeja en forma de racimo sin las uvas', false ]
         ]
       },
       {
         name: 'Redonda',
         images: [
-          [ 'studio-redonda', 'Bandeja circular con doce huecos y el nombre en el centro' ],
-          [ '~ig-uvas-redondo', 'Bandeja redonda con nombre en el centro' ],
-          [ 'studio-redonda-bis', 'Bandeja circular con uvas' ]
+          [ '~ig-uvas-redondo', 'Bandeja redonda con nombre en el centro', false ],
+          [ 'studio-redonda-bis', 'Bandeja circular con uvas', false ]
         ]
       }
     ],
     illustration: true,
-    cover: 'studio-racimo'
+    cover: '~ig-racimo'
   },
   {
     id: 'sobres',
@@ -510,13 +480,9 @@ const coleccion = [
     description: 'Para regalar un billete o una nota escrita a mano. Hay ocho motivos navideños, desde una campana hasta una taza, y cada sobre se cierra con su lazo.',
     wall: 'tarjetas-regalo-navidenas-1331168548',
     reel: 'Dgp9pq4K6W5',
-    images: [
-      [ 'studio-sobres', 'Sobres de regalo con lazos y motivos de Navidad' ],
-      [ '~tarjetas-navidad', 'Sobres rojo y verde con lazos de colores' ],
-      [ 'studio-sobres-bis', 'Sobre con lazo y adorno navideño' ]
-    ],
+    images: [ [ '~tarjetas-navidad', 'Sobres rojo y verde con lazos de colores', false ] ],
     illustration: true,
-    cover: 'studio-sobres'
+    cover: '~tarjetas-navidad'
   },
   {
     id: 'servilleteros',
@@ -528,12 +494,11 @@ const coleccion = [
     wall: 'servilleteros-navidenos-3d-1320368834',
     reel: 'DgUrpFJK5l0',
     images: [
-      [ 'studio-servilleteros', 'Servilleteros con forma de reno y galleta de jengibre' ],
-      [ '~servilletas', 'Las dos figuras con servilletas colocadas' ],
-      [ 'studio-servilleteros-bis', 'Figuras con las servilletas colocadas' ]
+      [ '~servilletas', 'Las dos figuras con servilletas colocadas', false ],
+      [ 'studio-servilleteros', 'Servilleteros con forma de reno y galleta de jengibre', false ]
     ],
     illustration: true,
-    cover: 'studio-servilleteros'
+    cover: '~servilletas'
   },
   {
     id: 'llave',
@@ -545,14 +510,12 @@ const coleccion = [
     wall: 'colgador-de-puerta-navideno-impresion-3d-1321187222',
     reel: 'DgUyA5pqa76',
     images: [
-      [ 'studio-llave', 'Colgador navideño con su lazo y llave dorada', '~llave-noel' ],
-      [ '~llave-noel', 'Modelo Papá Noel', 'studio-llave' ],
-      [ '~llave-reyes', 'Modelo Reyes Magos', 'studio-llave-bis' ],
-      [ '~llave-ayudante', 'Modelo Ayudante oficial', 'studio-ayudante' ],
-      [ 'studio-llave-bis', 'Colgador para los Reyes Magos con llave dorada', '~llave-reyes' ],
-      [ 'studio-ayudante', 'Colgador Ayudante Oficial con su llave', '~llave-ayudante' ]
+      [ '~trio-llaves', 'Colgadores de Papá Noel, Reyes Magos y Ayudante Oficial con sus llaves', false ],
+      [ '~llave-noel', 'Modelo Papá Noel', false ],
+      [ '~llave-reyes', 'Modelo Reyes Magos', false ],
+      [ '~llave-ayudante', 'Modelo Ayudante oficial', false ]
     ],
     illustration: true,
-    cover: 'studio-llave'
+    cover: '~trio-llaves'
   }
 ];

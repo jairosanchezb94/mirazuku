@@ -490,10 +490,11 @@ dialog .close:hover { background: var(--cream) }
 .photo .icon-btn, #source, #rotation { z-index: 1 }
 #video { object-fit: contain }
 #thumbs button.escena { position: relative; flex-shrink: 0 }
-#thumbs button.escena:has(> img[src*="/fotografias/"]) { background: #e9e3da url("../assets/portada/fondo.webp") center/cover no-repeat }
 #zoom-view.magnified img { cursor: zoom-out }
 
 .clip { background-color: #18262a }
 .clip img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain }
 .clip::after { background: linear-gradient(180deg, #18262a00 43%, #18262a33 60%, #18262a 80%) }
 @media (max-width: 1150px) { .clip::after { background: linear-gradient(180deg, #18262a00 35%, #18262a22 48%, #18262a 67%) } }
+
+.escena { position: relative; overflow: hidden; isolation: isolate }

@@ -5,7 +5,7 @@ const icon = (id, css = '') => '<svg aria-hidden="true" class="' + css + '"><use
 const standalone = document.body.dataset.piece;
 const fullCatalog = document.body.hasAttribute('data-listing');
 const prefix = standalone ? '../../' : fullCatalog ? '../' : '';
-const photoURL = id => prefix + (id.startsWith('~') ? 'assets/fotografias/' + id.slice(1) + '.webp' : 'assets/piezas/' + id + '.webp');
+const photoURL = id => prefix + (id.startsWith('~') ? 'assets/reales/' + id.slice(1) + '.webp' : 'assets/piezas/' + id + '.webp');
 const instagramURL = id => 'https://www.instagram.com/mirazuku.es/reel/' + id + '/';
 const fold = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const byId = new Map(coleccion.map(item => [item.id, item]));
@@ -431,7 +431,7 @@ const clips = [
   ['pareja', 'Dos piezas que encajan', 'DgYVuJzqGOH', 'Abrimos la caja para juntar cada pareja de llaveros.'],
   ['jarrones', 'Tres formas en espiral', 'Dghi_BsKsLg', 'Alba, Luna y Brisa ya impresos, junto a dos ciervos a juego.']
 ];
-const clipCovers = {taller: 'portada/figura', te: 'mini/torii', pareja: 'piezas/studio-fantasmas', jarrones: 'mini/jarrones'};
+const clipCovers = {taller: 'portada/figura', te: 'mini/torii', pareja: 'reales/ig-pareja', jarrones: 'mini/jarrones'};
 for (const [file, title, post, summary] of clips) {
   const button = document.createElement('button');
   button.className = 'clip';
@@ -535,6 +535,8 @@ $('#mail').onclick = () => {
     '&body=' + encodeURIComponent(details.filter(Boolean).join('\n\n'));
 };
 form.addEventListener('input', () => { if (!form.hasAttribute('aria-busy')) note.textContent = ''; });
+// Si se cierra la página a medias, la consulta puede llegar vacía.
+window.addEventListener('beforeunload', event => { if (form.hasAttribute('aria-busy')) event.preventDefault(); });
 form.onsubmit = async event => {
   event.preventDefault();
   if (form.hasAttribute('aria-busy')) return;
@@ -552,7 +554,7 @@ form.onsubmit = async event => {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 150000);
   const reminder = setTimeout(() => {
-    note.textContent = 'Esperamos la confirmación. Puede tardar un par de minutos. Mantén esta página abierta.';
+    note.textContent = 'Estamos entregando tu consulta. Puede tardar un par de minutos. No cierres la página hasta que te lo confirmemos.';
   }, 5000);
   try {
     const response = await fetch('https://formsubmit.co/ajax/ventas@mirazuku.es', {

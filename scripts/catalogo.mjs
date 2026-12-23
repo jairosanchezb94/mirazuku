@@ -11,11 +11,10 @@ const write = (file, data) => writeFileSync(file, data.replace(/[ \t]+$/gm, ''))
 const products = runInNewContext(read('js/catalogo.js') + ';coleccion');
 const origin = 'https://mirazuku.es/';
 const esc = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const asset = key => 'assets/' + (key.startsWith('~') ? 'fotografias/' + key.slice(1) : 'piezas/' + key) + '.webp';
+const asset = key => 'assets/' + (key.startsWith('~') ? 'reales/' + key.slice(1) : 'piezas/' + key) + '.webp';
 const href = p => 'catalogo/' + p.id + '/';
 const listings = new Set();
 const slugSet = new Set();
-const photoStyles = read('css/fotografias.css');
 const site = read('index.html').replace(/(href|src)="((?:css|js)\/[\w-]+\.(?:css|js))(?:\?v=[a-f0-9]+)?"/g, (_, attr, url) => {
   const version = createHash('sha256').update(read(url)).digest('hex').slice(0, 10);
   return attr + '="' + url + '?v=' + version + '"';
@@ -29,10 +28,8 @@ for (const p of products) {
       assert(!listings.has(v.wall), 'Anuncio duplicado ' + v.wall);
       listings.add(v.wall);
     }
-    if (v.images) assert(v.images[0]?.[0].startsWith('studio-'), 'La portada debe ser una vista 3D de ' + p.id);
     for (const [file, alt, pair] of v.images || []) {
       assert(alt && existsSync(asset(file)), 'Revisar imagen ' + file);
-      if (file.startsWith('~')) assert(photoStyles.includes('/' + file.slice(1) + '.webp"'), 'Falta el marco para ' + file);
       if (pair) assert(v.images.some(([other]) => other === pair && file.startsWith('~') !== pair.startsWith('~')), 'Revisar comparación de ' + file);
     }
   }
