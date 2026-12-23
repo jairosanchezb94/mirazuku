@@ -1,122 +1,561 @@
-// Mirazuku · landing
-// Datos de contacto: cámbialos aquí antes de publicar (se usan en toda la página).
-const CONTACT = {
-  email: "ventas@mirazuku.es",
-  instagram: "mirazuku.es",                       // Vacío = no se muestra. Pon el usuario sin @ cuando exista la cuenta
-};
+'use strict';
 
-// Hide the Instagram row until there is an account
-if (!CONTACT.instagram) {
-  document.querySelectorAll('[data-contact="instagram"]').forEach((a) => a.closest("li")?.remove());
+const $ = selector => document.querySelector(selector);
+const icon = (id, css = '') => '<svg aria-hidden="true" class="' + css + '"><use href="#i-' + id + '"/></svg>';
+const standalone = document.body.dataset.piece;
+const fullCatalog = document.body.hasAttribute('data-listing');
+const prefix = standalone ? '../../' : fullCatalog ? '../' : '';
+const photoURL = id => prefix + (id.startsWith('~') ? 'assets/fotografias/' + id.slice(1) + '.webp' : 'assets/piezas/' + id + '.webp');
+const instagramURL = id => 'https://www.instagram.com/mirazuku.es/reel/' + id + '/';
+const fold = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const byId = new Map(coleccion.map(item => [item.id, item]));
+const variantName = (item, index) => item.name + (item.models ? ' · ' + item.models[index].name : '');
+const address = (item, index) => '#pieza/' + item.id + (item.models ? '/' + (index + 1) : '');
+function pageURL(item, index) {
+  const hasOption = item.models && index !== (item.defaultModel || 0);
+  return 'catalogo/' + item.id + '/' + (hasOption ? '?modelo=' + (index + 1) : '');
+}
+const storageKey = 'mirazuku.guardados.v1';
+const favorites = new Map();
+try {
+  for (const [id, index] of JSON.parse(localStorage.getItem(storageKey) || '[]')) {
+    if (byId.has(id) && Number.isInteger(index) && index >= 0 && index < (byId.get(id).models?.length || 1)) {
+      favorites.set(id, index);
+    }
+  }
+} catch { /* La selección sigue disponible en memoria si no hay almacenamiento. */ }
+
+function swipe(area, onChange) {
+  let start;
+  area.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive: true});
+  area.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) onChange(dx < 0 ? 1 : -1);
+    start = null;
+  });
 }
 
-// Contact links
-document.querySelectorAll('[data-contact="email"]').forEach((a) => {
-  a.href = `mailto:${CONTACT.email}`;
-  a.textContent = CONTACT.email;
+// Navegación y escaparate. El visitante controla cuándo cambia la pieza.
+$('#year').textContent = new Date().getFullYear();
+function menu(open) {
+  $('#cabecera').classList.toggle('open', open);
+  $('.menu').setAttribute('aria-expanded', open);
+  $('.menu').setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  $('.menu').innerHTML = icon(open ? 'close' : 'menu');
+}
+$('.menu').onclick = () => menu(!$('#cabecera').classList.contains('open'));
+document.addEventListener('click', event => {
+  if (!event.composedPath().includes($('.menu')) && $('#cabecera').classList.contains('open')) menu(false);
 });
-document.querySelectorAll('[data-contact="instagram"]').forEach((a) => {
-  a.href = `https://instagram.com/${CONTACT.instagram}`;
-  a.textContent = `@${CONTACT.instagram}`;
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && $('#cabecera').classList.contains('open')) {
+    menu(false);
+    $('.menu').focus();
+  }
+});
+$('#cabecera').addEventListener('focusout', event => {
+  if (!$('#cabecera').contains(event.relatedTarget) && event.relatedTarget) menu(false);
 });
 
-// Header border once the page scrolls
-const header = document.querySelector(".site-header");
-const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
-onScroll();
-window.addEventListener("scroll", onScroll, { passive: true });
-
-// Year in footer
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const items = [
-  ["01_placa","Placa de reseñas","Negocios","Adaptamos la placa a tu marca. Con QR y NFC, tus clientes pueden abrir el enlace a tus reseñas desde el móvil."],
-  ["02_soporte","Soporte de portátil","Escritorio","Guarda el portátil en vertical y libera espacio en la mesa. Indícanos el grosor del equipo cerrado."],
-  ["03_te","Organizador de té","Hogar","Una pequeña casa giratoria para ordenar las infusiones. Podemos adaptar la altura a tus bolsitas."],
-  ["daruma","Llavero Daruma","Regalos","Un amuleto japonés en formato de bolsillo. Cuéntanos qué colores te gustan."],
-  ["kitsune","Llavero Kitsune","Regalos","Un zorro japonés para llevar en las llaves o colgar en la mochila."],
-  ["maneki","Llavero Maneki","Regalos","El gato de la suerte en miniatura. También preparamos varias unidades para regalar."],
-  ["04_servilleteros","Servilleteros de Navidad","Hogar","Viste la mesa con un reno y una galleta de jengibre. Dinos cuántos necesitas."],
-  ["05_colgador","Colgador personalizado","Regalos","Elige el nombre, la frase y los colores para tu colgador."],
-  ["08_cartel","Cartel para boda","Regalos","Una dedicatoria en relieve para el día de la boda. Envíanos el texto que quieres incluir."],
-  ["07_pastillero","Pastillero de bolsillo","Regalos","Una caja compacta con un motivo en color en la tapa. Consúltanos las medidas."],
-  ["alba-150-v2","Jarrón Alba","Hogar","Diseño digital de la colección de jarrones. Consulta tamaño y acabado para flores secas."],
-  ["luna-210-v2","Jarrón Luna","Hogar","Diseño digital de cuerpo redondeado y relieve en espiral para decorar una mesa o estantería."],
-  ["brisa-240-v2","Jarrón Brisa","Hogar","Diseño digital de silueta estilizada para ramas y flores secas."]
+const scenes = [
+  ['jarrones', 'jarrones', 'Jarrones en espiral', 'Vista digital de los jarrones Brisa, Luna y Alba en turquesa, arena y coral'],
+  ['soportes', 'soportes', 'Soportes de portátil', 'Vista digital de los soportes Arcos, Ola y Perlas'],
+  ['te', 'torii', 'Casa de té Torii', 'Vista digital de la casa de té giratoria con sobres de infusiones']
 ];
-const select = document.querySelector('#f-tipo');
-const modal = document.querySelector('dialog');
-const products = document.querySelector('#products');
-for (const [file,title,category,description] of items) {
-  select.add(new Option(title,title));
-  const card = document.createElement('button');
-  card.dataset.category = category;
-  card.innerHTML = '<img loading="lazy" alt="" src="assets/catalogo/'+file+'.webp"><small>'+category+(file.endsWith('-v2')?' · Diseño digital':'')+'</small><strong>'+title+' ↗</strong>';
-  card.onclick = () => {
-    document.querySelector('#detail').src = card.querySelector('img').src;
-    document.querySelector('#productTitle').textContent = title;
-    document.querySelector('#description').textContent = description;
-    document.querySelector('#ask').onclick = () => {
-      select.value = title;
-      modal.close();
-    };
-    modal.showModal();
-  };
-  products.append(card);
+let currentScene = 0;
+function changeScene(step) {
+  currentScene = (currentScene + scenes.length + step) % scenes.length;
+  const [file, id, label, alt] = scenes[currentScene];
+  const base = 'assets/portada/' + file;
+  const img = $('#scene');
+  img.alt = alt;
+  img.srcset = base + '-1440.webp 1440w, ' + base + '-2400.webp 2400w';
+  img.src = base + '-1440.webp';
+  $('#featured').href = '#pieza/' + id;
+  $('#featured span').textContent = label;
 }
-document.querySelector('#close').onclick = () => modal.close();
-document.querySelector('#figura a[href="#contacto"]').onclick = () => select.value='Figura o personaje';
-const filters = document.querySelector('#filters');
-for (const label of ['Todo',...new Set(items.map(item => item[2]))]) {
+if ($('#scene')) {
+  $('#prev').onclick = () => changeScene(-1);
+  $('#next').onclick = () => changeScene(1);
+  swipe($('.hero-art'), changeScene);
+}
+
+// Catálogo y guardados.
+const grid = $('#products');
+const search = $('#buscar');
+const categories = ['Todo', 'Hogar', 'Regalos', 'Escritorio', 'Negocios', 'Celebraciones'];
+let category = 'Todo';
+let savedOnly = false;
+let expanded = false;
+let toastTimer;
+const firstPage = fullCatalog ? Infinity : 8;
+const searchTerms = new Map();
+const cards = new Map();
+for (const item of coleccion) {
+  searchTerms.set(item.id, fold([item.name, item.category, item.sub, item.tags, item.description,
+    ...(item.models || []).map(model => model.name + ' ' + (model.note || ''))].join(' ')));
+  const card = grid.querySelector('[data-id="' + item.id + '"]');
+  card.querySelector('.save').onclick = () => toggleFavorite(item, favorites.get(item.id) ?? item.defaultModel ?? 0);
+  cards.set(item.id, card);
+}
+for (const label of categories) {
   const button = document.createElement('button');
   button.textContent = label;
-  button.setAttribute('aria-pressed',label==='Todo');
   button.onclick = () => {
-    for(const b of filters.children) b.setAttribute('aria-pressed',b===button);
-    for(const card of products.children) card.hidden = label!=='Todo' && card.dataset.category!==label;
+    category = label;
+    expanded = false;
+    savedOnly = false;
+    listProducts();
   };
-  filters.append(button);
+  $('.filters').append(button);
 }
-const form = document.querySelector('#form');
-const alternative = document.createElement('a');
-alternative.textContent='Enviar desde mi correo';
-alternative.style.cssText='font-size:1rem;text-underline-offset:4px';
-alternative.href='mailto:ventas@mirazuku.es';
-alternative.onclick=()=>{
-  const subject = 'Consulta · '+select.value;
-  const body = form.elements.idea.value+'\n\n'+form.elements.nombre.value+'\n'+form.elements.email.value;
-  alternative.href='mailto:ventas@mirazuku.es?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+function setFavoriteButton(button, item, selected) {
+  button.setAttribute('aria-pressed', selected);
+  const label = (selected ? 'Quitar de guardados · ' : 'Guardar · ') + item.name;
+  button.setAttribute('aria-label', label);
+  button.title = label;
+}
+function listProducts() {
+  const words = fold(search.value.trim()).split(/\s+/);
+  const pageLimit = expanded || savedOnly || category !== 'Todo' || search.value.trim() ? Infinity : firstPage;
+  let count = 0;
+  let visible = 0;
+  for (const [id, card] of cards) {
+    const item = byId.get(id);
+    const saved = favorites.has(id);
+    const show = (!savedOnly || saved) && (category === 'Todo' || item.category === category) &&
+      words.every(word => searchTerms.get(id).includes(word));
+    card.hidden = !show || count >= pageLimit;
+    if (show) count++;
+    if (!card.hidden) visible++;
+    const index = favorites.get(id) ?? item.defaultModel ?? 0;
+    card.querySelector('a').href = prefix + pageURL(item, index);
+    card.querySelector('a').dataset.route = address(item, index);
+    card.querySelector('p').textContent = savedOnly && item.models ? item.models[index].name : item.sub;
+    setFavoriteButton(card.querySelector('.save'), item, saved);
+  }
+  for (const btn of $('.filters').children) btn.setAttribute('aria-pressed', !savedOnly && btn.textContent === category);
+  $('#seleccion').hidden = !savedOnly;
+  $('#quote-saved').hidden = !favorites.size;
+  $('.favorites').setAttribute('aria-pressed', savedOnly);
+  $('.favorites').setAttribute('aria-label', savedOnly ? 'Volver al catálogo' : 'Ver guardados (' + favorites.size + ')');
+  $('#saved-count').textContent = favorites.size;
+  $('#saved-count').hidden = !favorites.size;
+  $('#total').textContent = count;
+  $('#empty').hidden = count !== 0;
+  const emptyList = savedOnly && !favorites.size;
+  $('#empty h3').textContent = emptyList ? 'Aún no has guardado ninguna pieza' : 'No encontramos esa pieza';
+  $('#empty p').textContent = emptyList ? 'Pulsa el corazón de una pieza para guardarla aquí.' : 'Prueba otro nombre o cuéntanos qué te gustaría fabricar.';
+  $('#more').hidden = visible === count;
+  $('#more').innerHTML = 'Ver catálogo completo (' + count + ') ' + icon('plus');
+  $('#resultados').textContent = visible + ' de ' + count + ' resultados.';
+}
+function toggleFavorite(item, index) {
+  const selected = favorites.get(item.id) !== index;
+  if (selected) favorites.set(item.id, index);
+  else favorites.delete(item.id);
+  let persistent = true;
+  try { localStorage.setItem(storageKey, JSON.stringify([...favorites])); } catch { persistent = false; }
+  listProducts();
+  if (type.value === savedOption.value) syncSelection();
+  const msg = selected ? (persistent ? 'Pieza guardada' : 'Guardada solo durante esta visita') : 'Pieza eliminada de guardados';
+  if (product.open || (standalone && active?.id === item.id)) {
+    setFavoriteButton($('.bookmark'), item, favorites.get(item.id) === modelIndex);
+    $('#share-note').textContent = msg;
+  } else {
+    clearTimeout(toastTimer);
+    $('#toast').textContent = msg;
+    toastTimer = setTimeout(() => { $('#toast').textContent = ''; }, 2000);
+  }
+}
+function resetList(onlySaved = false, showAll = false) {
+  category = 'Todo';
+  expanded = showAll;
+  search.value = '';
+  savedOnly = onlySaved;
+  listProducts();
+}
+function toCatalog(saved) {
+  resetList(saved);
+  $('#catalogo').scrollIntoView();
+  history.replaceState(null, '', '#catalogo');
+  $('#titulo-catalogo').focus({preventScroll: true});
+}
+$('#titulo-catalogo').tabIndex = -1;
+$('.favorites').onclick = () => toCatalog(!savedOnly);
+$('#reset').onclick = $('#leave-saved').onclick = () => toCatalog(false);
+document.querySelectorAll('a[href="#catalogo"]').forEach(link => link.addEventListener('click', () => resetList(false, true)));
+search.oninput = () => listProducts();
+$('#more').onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  expanded = true;
+  listProducts();
+  grid.children[firstPage].querySelector('a').focus({preventScroll: true});
 };
-form.append(alternative);
-const note = document.querySelector('#form-note');
+listProducts();
+
+// Fichas y galería. Cada modelo tiene una dirección que se puede compartir.
+const product = $('#product');
+const detail = $('#detail');
+const thumbs = $('#thumbs');
+let active;
+let modelIndex = 0;
+let gallery = [];
+let imageIndex = 0;
+let trigger = null;
+let spin = false;
+let turns = [];
+const spinFile = n => prefix + 'assets/giro/' + String(n).padStart(2, '0') + '.webp';
+
+function rotate(n) {
+  const angle = (n + 32) % 32;
+  $('#rotation input').value = angle;
+  $('#rotation input').setAttribute('aria-valuetext', Math.round(angle * 360 / 32) + ' grados');
+  detail.src = spinFile(angle);
+}
+function turnOn() {
+  spin = true;
+  $('.photo').classList.add('spin');
+  $('#rotation').hidden = false;
+  $('#source').textContent = 'Vista 3D';
+  detail.alt = 'Casa de té Torii en vista giratoria. Desliza para girarla.';
+  rotate(0);
+  if (!turns.length) turns = Array.from({length: 32}, (_, i) => {
+    const img = new Image();
+    img.src = spinFile(i);
+    return img;
+  });
+}
+function displayPhoto(n) {
+  imageIndex = (n + gallery.length) % gallery.length;
+  const [file, alt] = gallery[imageIndex];
+  spin = false;
+  $('.photo').classList.remove('spin');
+  $('#rotation').hidden = true;
+  $('.expand').hidden = file === '360';
+  if (file === '360') turnOn();
+  else {
+    detail.src = photoURL(file);
+    detail.alt = alt;
+    $('#source').textContent = file.startsWith('~') ? 'Foto real' : (active.illustration ? 'Recreación 3D' : 'Vista 3D');
+  }
+  for (const [i, el] of [...thumbs.children].entries()) el.setAttribute('aria-pressed', i === imageIndex);
+  const current = thumbs.children[imageIndex];
+  if (current) thumbs.scrollLeft = current.offsetLeft - thumbs.offsetLeft - (thumbs.clientWidth - current.offsetWidth) / 2;
+}
+function setModel(index, updateURL = true) {
+  modelIndex = index;
+  const model = active.models?.[index];
+  const slug = model?.wall || active.wall;
+  $('#wallapop').hidden = !slug;
+  if (slug) $('#wallapop').href = 'https://es.wallapop.com/item/' + slug;
+  else $('#wallapop').removeAttribute('href');
+  $('#model-note').textContent = model?.note || '';
+  $('#share-note').textContent = '';
+  setFavoriteButton($('.bookmark'), active, favorites.get(active.id) === index);
+  for (const [i, el] of [...$('#models').children].entries()) el.setAttribute('aria-pressed', i === index);
+  gallery = [...(model?.images || []), ...(active.images || [])];
+  if (active.id === 'torii' && index === 0) gallery.splice(1, 0, ['360', 'Vista giratoria de 360 grados']);
+  const hasMore = gallery.length > 1;
+  thumbs.replaceChildren();
+  thumbs.hidden = !hasMore;
+  $('.photo .left').hidden = $('.photo .right').hidden = !hasMore;
+  if (hasMore) for (const [i, [file, alt]] of gallery.entries()) {
+    const button = document.createElement('button');
+    button.className = 'escena';
+    button.setAttribute('aria-label', (file.startsWith('~') ? 'Foto real · ' : '') + alt);
+    button.innerHTML = file === '360' ? icon('spin') + '360°' : '<img src="' + photoURL(file) + '" alt="" loading="lazy">';
+    button.onclick = () => displayPhoto(i);
+    thumbs.append(button);
+  }
+  displayPhoto(0);
+  if (updateURL) {
+    const url = standalone ? (location.pathname + '?modelo=' + (index + 1)) : address(active, index);
+    history.replaceState(history.state, '', url);
+  }
+}
+function openProduct(item, index) {
+  active = item;
+  $('#productTitle').textContent = item.name;
+  $('#category').textContent = item.category;
+  $('#description').textContent = item.description;
+  $('#instagram').hidden = !item.reel;
+  if (item.reel) $('#instagram').href = instagramURL(item.reel);
+  else $('#instagram').removeAttribute('href');
+  $('#models').replaceChildren();
+  for (const [i, model] of (item.models || []).entries()) {
+    const button = document.createElement('button');
+    button.textContent = model.name;
+    button.onclick = () => setModel(i);
+    $('#models').append(button);
+  }
+  setModel(index, false);
+  if (!standalone && !product.open) product.showModal();
+  product.scrollTop = 0;
+  $('.product-layout').scrollTop = 0;
+  $('.product-info').scrollTop = 0;
+  thumbs.scrollLeft = 0;
+}
+function route() {
+  if ($('#zoom').open) $('#zoom').close();
+  if (standalone) return;
+  const [, id, num] = location.hash.match(/^#pieza\/([a-z0-9-]+)(?:\/(\d+))?$/) || [];
+  const item = byId.get(id);
+  if (!item) {
+    if (product.open) product.close();
+    if (trigger && !trigger.closest('[hidden]')) trigger.focus({preventScroll: true});
+    trigger = null;
+    return;
+  }
+  const index = num && item.models?.[Number(num) - 1] ? Number(num) - 1 : item.defaultModel || 0;
+  openProduct(item, index);
+}
+function closeProduct() {
+  if (history.state?.fromSite) history.back();
+  else {
+    product.close();
+    toCatalog(false);
+  }
+}
+document.addEventListener('click', event => {
+  if (standalone) return;
+  const link = event.target.closest('a[data-route], a[href^="#pieza/"]');
+  if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  trigger = link;
+  history.pushState({fromSite: true}, '', link.dataset.route || link.hash);
+  route();
+});
+window.addEventListener('hashchange', route);
+product.oncancel = event => { event.preventDefault(); closeProduct(); };
+if (!standalone) $('#product .close').onclick = closeProduct;
+$('.bookmark').onclick = () => toggleFavorite(active, modelIndex);
+$('.photo .left').onclick = () => displayPhoto(imageIndex - 1);
+$('.photo .right').onclick = () => displayPhoto(imageIndex + 1);
+swipe(detail, step => { if (!spin) displayPhoto(imageIndex + step); });
+product.onkeydown = event => {
+  if (event.target.matches('input') || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  const step = event.key === 'ArrowLeft' ? -1 : 1;
+  if (spin) rotate(Number($('#rotation input').value) + step);
+  else displayPhoto(imageIndex + step);
+};
+$('#rotation input').oninput = event => rotate(Number(event.target.value));
+let drag = null;
+detail.onpointerdown = event => {
+  if (!spin) return;
+  detail.setPointerCapture(event.pointerId);
+  drag = {x: event.clientX, start: Number($('#rotation input').value)};
+};
+detail.onpointermove = event => {
+  if (!drag || !spin) return;
+  const delta = Math.round((event.clientX - drag.x) / detail.clientWidth * 32);
+  rotate((drag.start - delta) % 32);
+};
+detail.onlostpointercapture = () => { drag = null; };
+$('#share').onclick = async () => {
+  const link = 'https://mirazuku.es/' + pageURL(active, modelIndex);
+  try {
+    await navigator.clipboard.writeText(link);
+    $('#share-note').textContent = 'Enlace copiado';
+  } catch { $('#share-note').textContent = link; }
+};
+if (standalone) {
+  const item = byId.get(standalone);
+  const model = Number(new URLSearchParams(location.search).get('modelo')) - 1;
+  openProduct(item, item.models?.[model] ? model : item.defaultModel || 0);
+} else {
+  route();
+}
+
+// Ampliación independiente de la vista giratoria. Al cerrar se conserva la foto seleccionada.
+const zoom = $('#zoom');
+const zoomView = $('#zoom-view');
+const zoomImage = $('#zoom-image');
+function enlarge(toggle, x = .5, y = .5) {
+  zoomView.classList.toggle('magnified', toggle);
+  $('#magnify').innerHTML = icon(toggle ? 'minus' : 'plus');
+  $('#magnify').setAttribute('aria-label', toggle ? 'Ajustar imagen' : 'Ver detalle');
+  zoomView.scrollTo(zoomView.scrollWidth * x - zoomView.clientWidth / 2,
+    zoomView.scrollHeight * y - zoomView.clientHeight / 2);
+}
+function openZoom() {
+  if (spin || zoom.open) return;
+  zoomImage.src = detail.src;
+  zoomImage.alt = detail.alt;
+  zoom.showModal();
+  enlarge(false);
+}
+$('.expand').onclick = openZoom;
+detail.onclick = openZoom;
+$('#zoom .close').onclick = () => zoom.close();
+$('#magnify').onclick = () => enlarge(!zoomView.classList.contains('magnified'));
+zoomImage.onclick = event => {
+  const box = zoomImage.getBoundingClientRect();
+  enlarge(!zoomView.classList.contains('magnified'), (event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height);
+};
+zoomView.onkeydown = event => {
+  if (['Enter', ' '].includes(event.key)) {
+    event.preventDefault();
+    $('#magnify').click();
+  }
+};
+
+// El vídeo se carga únicamente cuando se abre el reproductor.
+const player = $('#player');
+const video = $('#video');
+const clips = [
+  ['taller', 'Detrás de una figura', 'Dg5TRcnKlLr', 'Probamos el encaje de una figura, corregimos el modelo y montamos su caja.'],
+  ['te', 'La casa de té por dentro', 'DgUoJoqKXVF', 'Giramos la base, retiramos el tejado y rellenamos los cuatro compartimentos.'],
+  ['pareja', 'Dos piezas que encajan', 'DgYVuJzqGOH', 'Abrimos la caja para juntar cada pareja de llaveros.'],
+  ['jarrones', 'Tres formas en espiral', 'Dghi_BsKsLg', 'Alba, Luna y Brisa ya impresos, junto a dos ciervos a juego.']
+];
+const clipCovers = {taller: 'portada/figura', te: 'mini/torii', pareja: 'piezas/studio-fantasmas', jarrones: 'mini/jarrones'};
+for (const [file, title, post, summary] of clips) {
+  const button = document.createElement('button');
+  button.className = 'clip';
+  button.setAttribute('aria-label', 'Reproducir · ' + title);
+  const base = prefix + 'assets/taller/' + file;
+  const poster = prefix + 'assets/' + clipCovers[file] + '.webp';
+  button.innerHTML = '<img loading="lazy" src="' + poster + '" width="640" height="640" alt=""><span>' +
+    icon('play') + '</span><strong>' + title + '</strong>';
+  button.onclick = () => {
+    $('#video-title').textContent = title;
+    $('#video-summary').textContent = summary;
+    $('#original').href = instagramURL(post);
+    video.poster = poster;
+    video.src = base + '.mp4';
+    player.showModal();
+    video.play().catch(() => { /* Los controles nativos permiten iniciarlo a mano. */ });
+  };
+  $('#reels').append(button);
+}
+$('#player .close').onclick = () => player.close();
+player.onclose = () => {
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+};
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
+      if (dialog === product) closeProduct();
+      else player.close();
+    }
+  });
+}
+
+// Consulta de una pieza concreta o de la selección de guardados.
+const form = $('#form');
+const type = $('#f-tipo');
+const note = $('#form-note');
+const selection = $('#selection-list');
+const savedOption = new Option('Mis piezas guardadas');
+savedOption.hidden = true;
+type.add(savedOption);
+for (const categoryName of categories.slice(1)) {
+  const group = document.createElement('optgroup');
+  group.label = categoryName;
+  for (const item of coleccion.filter(item => item.category === categoryName)) {
+    if (item.models) {
+      item.models.forEach((model, i) => group.append(new Option(variantName(item, i))));
+    } else group.append(new Option(item.name));
+  }
+  type.append(group);
+}
+function showSummary() {
+  selection.hidden = type.value !== savedOption.value;
+  if (selection.hidden) savedOption.hidden = true;
+}
+type.onchange = showSummary;
+function visitForm() {
+  note.textContent = '';
+  showSummary();
+  if (product.open) {
+    product.close();
+    trigger = null;
+    history.replaceState(null, '', '#contacto');
+  } else if (location.hash !== '#contacto') location.hash = 'contacto';
+  $('#contacto').scrollIntoView();
+  $('#f-nombre').focus({preventScroll: true});
+}
+$('#ask').onclick = () => {
+  type.value = variantName(active, modelIndex);
+  visitForm();
+};
+function syncSelection() {
+  selection.replaceChildren();
+  if (!favorites.size) {
+    type.selectedIndex = 0;
+    showSummary();
+    return;
+  }
+  for (const [id, index] of favorites) {
+    const line = document.createElement('li');
+    line.textContent = variantName(byId.get(id), index);
+    selection.append(line);
+  }
+  savedOption.hidden = false;
+  type.value = savedOption.value;
+}
+$('#quote-saved').onclick = () => {
+  syncSelection();
+  visitForm();
+};
+function requested() {
+  if (type.value !== savedOption.value) return type.value;
+  return [...selection.children].map(line => line.textContent).join('\n');
+}
+$('#mail').onclick = () => {
+  const details = [requested(), form.elements.idea.value, form.elements.nombre.value, form.elements.email.value];
+  $('#mail').href = 'mailto:ventas@mirazuku.es?subject=' + encodeURIComponent('Consulta · ' + type.value) +
+    '&body=' + encodeURIComponent(details.filter(Boolean).join('\n\n'));
+};
+form.addEventListener('input', () => { if (!form.hasAttribute('aria-busy')) note.textContent = ''; });
 form.onsubmit = async event => {
   event.preventDefault();
-  const idea = form.elements.idea;
-  if (!idea.value.trim()) { idea.focus(); note.textContent='Cuéntanos qué necesitas.'; return; }
-  const submit = form.querySelector('button');
+  if (form.hasAttribute('aria-busy')) return;
+  if (!form.elements.idea.value.trim()) {
+    form.elements.idea.focus();
+    note.textContent = 'Cuéntanos qué necesitas.';
+    return;
+  }
+  const submit = form.querySelector('button[type="submit"]');
+  const data = new FormData(form);
+  data.set('tipo', requested());
+  form.setAttribute('aria-busy', 'true');
   submit.disabled = true;
-  note.textContent='Enviando…';
-  form.setAttribute('aria-busy','true');
+  note.textContent = 'Enviando…';
   const controller = new AbortController();
-  const timeout = setTimeout(()=>controller.abort(), 150000);
-  const reminder = setTimeout(()=>{
-    note.textContent='Esperamos la confirmación del envío. Puede tardar hasta dos minutos. Mantén esta página abierta.';
-  },5000);
+  const timeout = setTimeout(() => controller.abort(), 150000);
+  const reminder = setTimeout(() => {
+    note.textContent = 'Esperamos la confirmación. Puede tardar un par de minutos. Mantén esta página abierta.';
+  }, 5000);
   try {
-    const response = await fetch('https://formsubmit.co/ajax/ventas@mirazuku.es',{
-      method:'POST', headers:{Accept:'application/json'}, body:new FormData(form),
-      signal:controller.signal
+    const response = await fetch('https://formsubmit.co/ajax/ventas@mirazuku.es', {
+      method: 'POST', headers: {Accept: 'application/json'}, body: data, signal: controller.signal
     });
-    const data = await response.json();
-    if (!response.ok || String(data.success)!=='true' || /activat/i.test(data.message)) throw Error();
-    form.reset();
-    note.textContent='Consulta enviada. Te responderemos por correo.';
+    const answer = await response.json();
+    if (!response.ok || String(answer.success) !== 'true' || /activat/i.test(answer.message)) throw Error();
+    // Si se ha comenzado otra consulta durante la espera, se conserva el nuevo borrador.
+    if (requested() === data.get('tipo') && ['nombre', 'email', 'idea'].every(key => form.elements[key].value === data.get(key))) {
+      form.reset();
+      showSummary();
+    }
+    note.textContent = 'Consulta enviada. Te responderemos por correo.';
   } catch {
-    note.textContent='No hemos podido confirmar el envío. Puedes escribirnos a ventas@mirazuku.es.';
+    note.textContent = 'No hemos podido confirmar el envío. Conservamos el mensaje en esta página para que puedas usar tu correo.';
   } finally {
     clearTimeout(timeout);
     clearTimeout(reminder);
     form.removeAttribute('aria-busy');
-    submit.disabled=false;
+    submit.disabled = false;
   }
 };

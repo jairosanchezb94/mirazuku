@@ -3,235 +3,419 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mirazuku · Estudio de diseño e impresión 3D</title>
-  <meta name="description" content="Mirazuku diseña e imprime piezas en 3D por encargo: figuras, regalos personalizados, repuestos y prototipos. Fabricar el futuro, capa a capa.">
-  <meta name="theme-color" content="#EFEAE3">
-
+  <title>Mirazuku · Diseño e impresión 3D en Málaga</title>
+  <meta name="description" content="Diseñamos e imprimimos en 3D regalos personalizados, decoración y piezas para tu negocio en Málaga. Explora el catálogo y pide presupuesto.">
+  <meta name="theme-color" content="#fcfbf8">
   <link rel="canonical" href="https://mirazuku.es/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="Mirazuku">
-  <meta property="og:title" content="Mirazuku · Fabricar el futuro">
-  <meta property="og:description" content="Diseño e impresión 3D por encargo. Cuéntanos tu idea y la fabricamos capa a capa.">
+  <meta property="og:title" content="Mirazuku · Tu idea, capa a capa">
+  <meta property="og:description" content="Regalos, decoración y piezas para tu negocio. Diseñamos e imprimimos en 3D por encargo en Málaga.">
   <meta property="og:url" content="https://mirazuku.es/">
-  <meta property="og:image" content="https://mirazuku.es/assets/img/og-image.png">
+  <meta property="og:image" content="https://mirazuku.es/assets/portada/estudio.jpg">
+  <meta property="og:image:alt" content="Mirazuku y la colección de jarrones en espiral">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-
   <link rel="preload" href="assets/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
-
+  <link rel="stylesheet" href="css/fotografias.css">
+  <script src="js/catalogo.js" defer></script>
+  <script src="js/main.js" defer></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Mirazuku",
-    "slogan": "Fabricar el futuro",
-    "description": "Estudio de diseño e impresión 3D por encargo.",
-    "url": "https://mirazuku.es/",
-    "logo": "https://mirazuku.es/assets/icons/icon-512.png"
-  }
+    {"@context":"https://schema.org","@type":"Organization","name":"Mirazuku","url":"https://mirazuku.es/","logo":"https://mirazuku.es/assets/icons/icon-512.png","email":"ventas@mirazuku.es","description":"Estudio de diseño e impresión 3D por encargo en Málaga.","sameAs":["https://www.instagram.com/mirazuku.es/"]}
   </script>
+  <noscript><style>
+    .favorites, .menu, .hero-control, .filters, .search, .save, .photo button, .product-cta, #share, #taller { display: none !important }
+    .catalog-header { display: block }
+    .product-links { margin-top: 16px }
+  </style></noscript>
 </head>
 <body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.7 4 13C-2 7.1 6.7.2 12 6.5 17.3.2 26 7.1 20 13Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 4c0-1.1 1-1.5 2-1l13 8c.8.5.8 1.5 0 2l-13 8c-1 .6-2 .1-2-1Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="m9 15 6-6m-5.8-.2 3.3-3.3a4.25 4.25 0 1 1 6 6l-3.3 3.3M8.8 9.2l-3.3 3.3a4.25 4.25 0 1 0 6 6l3.3-3.3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7m-3.5-3.5v7"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-spin" viewBox="0 0 24 24"><path d="M9 17c-4-.5-7-2.2-7-5 0-3.2 5-5 10-5s10 1.8 10 5c0 2.8-3 4.5-7 5m-8-3 3 3-3 3"/></symbol>
+  </svg>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="#inicio" aria-label="Mirazuku, inicio">
-        <img src="assets/img/lockup-horizontal-color.svg" alt="Mirazuku 3D Creative Studio" width="178" height="38">
-      </a>
-      <nav class="nav" aria-label="Principal">
-        <a href="#catalogo">Catálogo</a>
-        <a href="#proceso">Cómo trabajamos</a>
-        <a href="#nombre">El estudio</a>
-        <a class="btn btn-small" href="#contacto">Pedir presupuesto</a>
+  <header id="cabecera">
+    <div class="wrap bar">
+      <a class="logo" href="#inicio" aria-label="Mirazuku, inicio"><img src="assets/img/lockup-horizontal-color.svg" width="183" height="52" alt="Mirazuku"></a>
+      <nav id="nav" aria-label="Principal">
+        <a href="#catalogo">Catálogo</a><a href="#taller">En el taller</a><a href="#estudio">El estudio</a>
       </nav>
+      <div class="tools">
+        <button class="icon-btn favorites" aria-label="Ver guardados" aria-pressed="false" title="Guardados"><svg><use href="#i-heart"/></svg><span id="saved-count" hidden></span></button>
+        <a class="btn small" href="#contacto"><span>Pedir presupuesto</span><svg><use href="#i-out"/></svg></a>
+        <button class="icon-btn menu" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><svg><use href="#i-menu"/></svg></button>
+      </div>
     </div>
   </header>
-
   <main id="contenido">
-    <!-- HERO -->
-    <section class="showcase wrap" id="inicio">
-      <div>
-        <p class="eyebrow">Diseño e impresión 3D · Málaga</p>
-        <h1>Tu idea, <br>capa a <em>capa.</em></h1>
-        <p class="lead">Creamos piezas a medida para tu casa, tu negocio o para regalar. Elige un diseño o cuéntanos qué necesitas.</p>
-        <div class="cta-row"><a href="#catalogo" class="btn">Ver catálogo ↓</a><a href="#contacto" class="custom">Tengo una idea ↗</a></div>
+    <section class="hero" id="inicio" aria-labelledby="titular">
+      <div class="hero-art" id="escaparate">
+        <img id="scene" src="assets/portada/jarrones-1440.webp" srcset="assets/portada/jarrones-1440.webp 1440w, assets/portada/jarrones-2400.webp 2400w" sizes="(max-width: 720px) 174vw, 95vw" width="1440" height="600" alt="Vista digital de los jarrones Brisa, Luna y Alba en turquesa, arena y coral" fetchpriority="high">
       </div>
-      <figure><img fetchpriority="high" src="assets/img/figura-mirazuku-1000.webp" alt="Figura de sobremesa con el robot de Mirazuku">
-        <figcaption><a href="#figura">Figura Mirazuku ↗</a><span>12,4 × 12,3 cm</span></figcaption>
-      </figure>
-    </section>
-    <section id="catalogo" class="section section-alt">
-      <div class="wrap">
-        <p class="eyebrow">Hecho por encargo</p>
-        <h2>Catálogo</h2>
-        <div id="filters" role="group" aria-label="Filtrar por categoría"></div>
-        <div id="products"></div>
-        <noscript>Escríbenos a ventas@mirazuku.es para consultar los modelos.</noscript>
+      <div class="intro">
+        <p class="eyebrow"><svg><use href="#i-layers"/></svg>Impresión 3D en Málaga</p>
+        <h1 id="titular">Tu idea,<br><em>capa a capa.</em></h1>
+        <p class="lead">Diseñamos y fabricamos por encargo regalos, objetos para casa y piezas para tu negocio.</p>
+        <div class="intro-cta">
+          <a href="#catalogo" class="btn">Ver catálogo <svg class="down"><use href="#i-arrow"/></svg></a>
+          <a href="#contacto" class="text-link">Tengo una idea <svg><use href="#i-out"/></svg></a>
+        </div>
       </div>
-    </section>
-    <dialog aria-labelledby="productTitle">
-      <button id="close" aria-label="Cerrar">×</button>
-      <img alt="" id="detail">
-      <div><h2 id="productTitle"></h2><p id="description"></p><a class="btn" id="ask" href="#contacto">Pedir presupuesto</a></div>
-    </dialog>
-    <section class="section section-alt" id="figura" aria-labelledby="figura-titulo">
-      <div class="wrap figure-grid">
-        <div class="figure-copy">
-          <p class="eyebrow">Hecho en el estudio</p>
-          <h2 id="figura-titulo">Nuestro logo, en tres dimensiones</h2>
-          <p>La primera figura de la casa: el robot de Mirazuku en relieve, con su estela y su estrella, sobre una peana con el nombre. Sale de la impresora en cuatro colores a la vez, sin soportes, y sus dos piezas encajan a presión, sin pegamento.</p>
-          <dl class="specs">
-            <div><dt>Tamaño</dt><dd>12,4 cm de ancho y 12,3 cm de alto</dd></div>
-            <div><dt>Colores</dt><dd>Crema, tinta, turquesa y aqua</dd></div>
-            <div><dt>Impresión</dt><dd>Unas 10 horas y media, capa a capa</dd></div>
-            <div><dt>Montaje</dt><dd>Dos piezas que encajan a presión</dd></div>
-          </dl>
-          <p>¿Quieres una figura así con tu logo, tu marca o tu personaje?</p>
-          <div class="cta-row">
-            <a class="btn" href="#contacto">Pide tu figura</a>
-          </div>
-        </div>
-        <div class="figure-gallery">
-          <img class="figure-main" src="assets/img/figura-mirazuku-1000.webp"
-               srcset="assets/img/figura-mirazuku-600.webp 600w, assets/img/figura-mirazuku-1000.webp 1000w, assets/img/figura-mirazuku-1400.webp 1400w"
-               sizes="(max-width: 820px) calc(100vw - 40px), 420px"
-               width="1400" height="1400" loading="lazy" decoding="async"
-               alt="Figura Mirazuku: un medallón crema con el robot del logo en relieve negro, la estela turquesa y la estrella aqua, sobre una peana negra con MIRAZUKU en letras crema">
-          <img src="assets/img/figura-mirazuku-detalle-480.webp"
-               srcset="assets/img/figura-mirazuku-detalle-480.webp 480w, assets/img/figura-mirazuku-detalle-800.webp 800w"
-               sizes="(max-width: 820px) calc(50vw - 27px), 210px"
-               width="800" height="800" loading="lazy" decoding="async"
-               alt="Detalle del visor negro con los ojos aqua, en relieve sobre el fondo crema">
-          <img src="assets/img/figura-mirazuku-placa-480.webp"
-               srcset="assets/img/figura-mirazuku-placa-480.webp 480w, assets/img/figura-mirazuku-placa-800.webp 800w"
-               sizes="(max-width: 820px) calc(50vw - 27px), 210px"
-               width="800" height="800" loading="lazy" decoding="async"
-               alt="Las dos piezas en la placa de impresión: el medallón tumbado boca arriba y la peana de pie">
-          <p class="figure-note">Imágenes del modelo 3D: la figura montada, el detalle del visor y las dos piezas en la placa de impresión.</p>
-        </div>
+      <div class="hero-control" role="group" aria-label="Piezas destacadas">
+        <button id="prev" class="icon-btn" aria-label="Destacado anterior"><svg class="back"><use href="#i-arrow"/></svg></button>
+        <a href="#pieza/jarrones" id="featured" aria-live="polite"><span>Jarrones en espiral</span><svg><use href="#i-out"/></svg></a>
+        <button id="next" class="icon-btn" aria-label="Destacado siguiente"><svg><use href="#i-arrow"/></svg></button>
       </div>
     </section>
 
-    <!-- PROCESO -->
-    <section class="section" id="proceso" aria-labelledby="proceso-titulo">
-      <div class="wrap">
-        <p class="eyebrow">Cómo trabajamos</p>
-        <h2 id="proceso-titulo">De la idea a tu puerta</h2>
-        <ol class="steps">
-          <li class="step">
-            <span class="step-n">1</span>
-            <h3>Nos cuentas tu idea</h3>
-            <p>Una foto, un boceto, unas medidas o solo una descripción. Con eso empezamos.</p>
-          </li>
-          <li class="step">
-            <span class="step-n">2</span>
-            <h3>La diseñamos en 3D</h3>
-            <p>Convertimos la idea en un modelo digital y lo ajustamos contigo antes de imprimir.</p>
-          </li>
-          <li class="step">
-            <span class="step-n">3</span>
-            <h3>La imprimimos capa a capa</h3>
-            <p>La impresora levanta la pieza en capas finas, de décimas de milímetro, hasta completar el objeto.</p>
-          </li>
-          <li class="step">
-            <span class="step-n">4</span>
-            <h3>La enviamos a tu casa</h3>
-            <p>Revisamos el acabado, la empaquetamos con cuidado y sale hacia ti.</p>
-          </li>
-        </ol>
+    <section class="wrap section" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="catalog-header">
+        <h2 id="titulo-catalogo">Catálogo<sup id="total">24</sup></h2>
+        <div class="filters" role="group" aria-label="Categorías"></div>
+        <label class="search"><svg><use href="#i-search"/></svg><input id="buscar" type="search" aria-label="Buscar en el catálogo" placeholder="Buscar piezas" maxlength="80" autocomplete="off"></label>
+      </div>
+      <div id="seleccion" hidden>
+        <div><strong>Tus guardados</strong><span>Se conservan en este navegador.</span></div>
+        <button type="button" class="text-link" id="quote-saved">Consultar selección <svg><use href="#i-arrow"/></svg></button>
+        <button type="button" class="icon-btn" id="leave-saved" aria-label="Volver a todo el catálogo"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div id="products">
+        <article class="card" data-id="lapiceros">
+          <a class="open-card" href="catalogo/lapiceros/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/lapiceros.webp"></div>
+            <div class="card-title"><h3>Lapiceros de escritorio</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Robot, cactus o monstruo</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Lapiceros de escritorio"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="jarrones">
+          <a class="open-card" href="catalogo/jarrones/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/jarrones.webp"></div>
+            <div class="card-title"><h3>Jarrones en espiral</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Alba, Luna y Brisa</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Jarrones en espiral"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="pareja">
+          <a class="open-card" href="catalogo/pareja/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/pareja.webp"></div>
+            <div class="card-title"><h3>Llaveros a juego</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Dos piezas en una caja</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Llaveros a juego"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="torii">
+          <a class="open-card" href="catalogo/torii/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/torii.webp"></div>
+            <div class="card-title"><h3>Casa de té Torii</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Giratoria · Dos alturas</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Casa de té Torii"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="resenas">
+          <a class="open-card" href="catalogo/resenas/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/resenas.webp"></div>
+            <div class="card-title"><h3>Placas de reseñas</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>QR y NFC · Tres tamaños</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Placas de reseñas"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="soportes">
+          <a class="open-card" href="catalogo/soportes/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/soportes.webp"></div>
+            <div class="card-title"><h3>Soportes de portátil</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Arcos, Ola o Perlas</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Soportes de portátil"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="tallo">
+          <a class="open-card" href="catalogo/tallo/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/tallo.webp"></div>
+            <div class="card-title"><h3>Marcasitios Tallo</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Un nombre para cada invitado</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Marcasitios Tallo"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="domino">
+          <a class="open-card" href="catalogo/domino/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/domino.webp"></div>
+            <div class="card-title"><h3>Dominó temático</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>28 fichas y caja deslizante</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Dominó temático"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="llaveros">
+          <a class="open-card" href="catalogo/llaveros/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/llaveros.webp"></div>
+            <div class="card-title"><h3>Llaveros personalizados</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Nombres, dibujos o logotipos</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Llaveros personalizados"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="cables">
+          <a class="open-card" href="catalogo/cables/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/cables.webp"></div>
+            <div class="card-title"><h3>Enrolladores de cables</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>De bolsillo, mediano y grande</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Enrolladores de cables"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="mandos">
+          <a class="open-card" href="catalogo/mandos/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/mandos.webp"></div>
+            <div class="card-title"><h3>Soportes para mandos</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Frontal retro intercambiable</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Soportes para mandos"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="mesa">
+          <a class="open-card" href="catalogo/mesa/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/mesa.webp"></div>
+            <div class="card-title"><h3>Carta de mesa con QR</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Servilletas, cubiertos y NFC</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Carta de mesa con QR"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="cajas">
+          <a class="open-card" href="catalogo/cajas/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/cajas.webp"></div>
+            <div class="card-title"><h3>Cajitas temáticas</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Con sorpresa en el interior</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Cajitas temáticas"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="boda">
+          <a class="open-card" href="catalogo/boda/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/boda.webp"></div>
+            <div class="card-title"><h3>Cartel de boda</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Texto y motivos en relieve</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Cartel de boda"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="tarta">
+          <a class="open-card" href="catalogo/tarta/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/tarta.webp"></div>
+            <div class="card-title"><h3>Toppers para tarta</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Nombres, frases y edades</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Toppers para tarta"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="lapiz">
+          <a class="open-card" href="catalogo/lapiz/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/lapiz.webp"></div>
+            <div class="card-title"><h3>Toppers para lápiz</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Con nombre o figura</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Toppers para lápiz"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="tarjetas">
+          <a class="open-card" href="catalogo/tarjetas/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/tarjetas.webp"></div>
+            <div class="card-title"><h3>Tarjetas de visita</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Acceso con QR y NFC</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Tarjetas de visita"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="expositor">
+          <a class="open-card" href="catalogo/expositor/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/expositor.webp"></div>
+            <div class="card-title"><h3>Expositor de tarjetas</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Cuatro huecos para el mostrador</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Expositor de tarjetas"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="pastillero">
+          <a class="open-card" href="catalogo/pastillero/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/pastillero.webp"></div>
+            <div class="card-title"><h3>Pastillero de bolsillo</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Tapa abatible personalizable</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Pastillero de bolsillo"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="navidad">
+          <a class="open-card" href="catalogo/navidad/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/navidad.webp"></div>
+            <div class="card-title"><h3>Figuras con efecto punto</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Colección de Navidad</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Figuras con efecto punto"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="uvas">
+          <a class="open-card" href="catalogo/uvas/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/uvas.webp"></div>
+            <div class="card-title"><h3>Bandeja de las doce uvas</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Personalizada con nombre</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Bandeja de las doce uvas"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="sobres">
+          <a class="open-card" href="catalogo/sobres/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/sobres.webp"></div>
+            <div class="card-title"><h3>Sobres de Navidad</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Ocho diseños con lazo</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Sobres de Navidad"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="servilleteros">
+          <a class="open-card" href="catalogo/servilleteros/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/servilleteros.webp"></div>
+            <div class="card-title"><h3>Servilleteros de Navidad</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Reno y galleta de jengibre</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Servilleteros de Navidad"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card" data-id="llave">
+          <a class="open-card" href="catalogo/llave/">
+            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/llave.webp"></div>
+            <div class="card-title"><h3>Colgador con llave mágica</h3><svg aria-hidden="true"><use href="#i-out"/></svg></div>
+            <p>Para Papá Noel y los Reyes</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Colgador con llave mágica"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+      </div>
+      <p class="sr" id="resultados" role="status"></p>
+      <div id="empty" hidden><h3></h3><p></p><button class="btn small" id="reset">Ver todo el catálogo</button></div>
+      <div class="end-grid">
+        <a class="btn more" href="catalogo/" id="more" hidden></a>
+        <a class="text-link" href="#contacto">Quiero una pieza a medida <svg><use href="#i-out"/></svg></a>
       </div>
     </section>
 
-    <!-- ENVÍO -->
-    <section class="name" id="nombre" aria-labelledby="nombre-titulo">
+    <section id="taller" class="section" aria-labelledby="titulo-taller">
       <div class="wrap">
-        <p class="eyebrow eyebrow-light">El nombre</p>
-        <h2 id="nombre-titulo" class="sr-only">Qué significa Mirazuku</h2>
-        <div class="equation">
-          <div class="term">
-            <span class="kanji" lang="ja">未来</span>
-            <span class="romaji">mirai</span>
-            <span class="gloss">futuro</span>
-          </div>
-          <span class="op" aria-hidden="true">+</span>
-          <div class="term">
-            <span class="kanji" lang="ja">作る</span>
-            <span class="romaji">tsukuru</span>
-            <span class="gloss">fabricar</span>
-          </div>
-          <span class="op op-eq" aria-hidden="true">=</span>
-          <div class="term result">
-            <span class="word">MIRAZUKU</span>
-            <span class="gloss">fabricar el futuro</span>
-          </div>
+        <div class="section-head"><div><p class="eyebrow">De cerca</p><h2 id="titulo-taller">En el taller</h2></div>
+          <a class="text-link" href="https://www.instagram.com/mirazuku.es/reels/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@mirazuku.es <svg><use href="#i-out"/></svg></a>
         </div>
-        <p class="name-note">Cada pieza empieza como una idea y termina como un objeto que puedes tocar. Por eso el nombre une las dos palabras: lo que todavía no existe y el acto de hacerlo existir.</p>
+        <div id="reels" aria-label="Vídeos del taller"></div>
       </div>
     </section>
-    <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
-      <div class="wrap contact-grid">
+
+    <section id="estudio" class="wrap section studio" aria-labelledby="titulo-estudio">
+      <div class="studio-art" id="figura"><img loading="lazy" src="assets/portada/marca.webp" alt="Diseño del robot de Mirazuku sobre su peana" width="1344" height="1344"></div>
+      <div class="studio-copy" id="nombre">
+        <p class="eyebrow">El estudio</p>
+        <h2 id="titulo-estudio">Hecho en Málaga</h2>
+        <p>En Mirazuku juntamos dos palabras japonesas, <i lang="ja">mirai</i> (futuro) y <i lang="ja">tsukuru</i> (fabricar). Trabajamos pieza a pieza, desde el primer boceto hasta el último ajuste.</p>
+        <div id="proceso">
+          <details open><summary>¿Cómo pido una pieza?<svg><use href="#i-plus"/></svg></summary><p>Elige una pieza o cuéntanos tu idea. Envíanos las medidas, los colores y la cantidad. Te respondemos con una propuesta y un presupuesto.</p></details>
+          <details><summary>¿Podéis adaptar el diseño?<svg><use href="#i-plus"/></svg></summary><p>Sí. Ajustamos el modelo contigo antes de imprimir. Podemos cambiar el tamaño y los colores o incorporar tu nombre y el logo de tu negocio.</p></details>
+          <details><summary>¿Cómo es el acabado?<svg><use href="#i-plus"/></svg></summary><p>Mostramos los diseños en 3D y señalamos con «Foto real» las imágenes de las piezas impresas. También puedes ver las capas y la textura en los vídeos del taller. Acordamos contigo el color y los detalles antes de imprimir.</p></details>
+          <details><summary>¿Cuándo estará lista?<svg><use href="#i-plus"/></svg></summary><p>Depende de la pieza y del número de unidades. Si tienes una fecha en mente, indícanosla al pedir presupuesto. Confirmaremos el plazo antes de empezar.</p></details>
+          <details><summary>¿Hacéis envíos?<svg><use href="#i-plus"/></svg></summary><p>Enviamos a toda España. Revisamos el acabado y protegemos cada pieza antes de empaquetarla. También puedes consultarnos la entrega en Málaga.</p></details>
+        </div>
+      </div>
+    </section>
+    <section id="contacto" class="contact" aria-labelledby="titulo-contacto">
+      <div class="wrap section contact-layout">
         <div>
-          <p class="eyebrow eyebrow-light">Contacto</p>
-          <h2 id="contacto-titulo">¿Qué quieres fabricar?</h2>
-          <p class="contact-lead">Escríbenos con tu idea y te respondemos con propuesta y presupuesto.</p>
-          <ul class="contact-list">
-            <li><span>Email</span> <a data-contact="email" href="#">correo</a></li>
-            <li><span>Instagram</span> <a data-contact="instagram" href="#" target="_blank" rel="noopener">instagram</a></li>
-          </ul>
+          <p class="eyebrow">Pide presupuesto</p>
+          <h2 id="titulo-contacto">¿Qué tienes <br>en mente?</h2>
+          <p class="lead">Cuéntanos qué necesitas y te escribimos con una propuesta para hacerlo realidad.</p>
+          <div class="contact-links">
+            <a class="text-link" href="mailto:ventas@mirazuku.es">ventas@mirazuku.es <svg><use href="#i-out"/></svg></a>
+            <a class="text-link" href="https://www.instagram.com/mirazuku.es/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg> @mirazuku.es</a>
+          </div>
         </div>
-        <form class="form" id="form" method="post" action="https://formsubmit.co/ventas@mirazuku.es">
-          <div class="field">
-            <label for="f-nombre">Tu nombre</label>
-            <input id="f-nombre" name="nombre" autocomplete="name" maxlength="80" pattern=".*\S.*" required>
+        <form id="form" method="post" action="https://formsubmit.co/ventas@mirazuku.es">
+          <div class="field-pair">
+            <label>Tu nombre<input id="f-nombre" name="nombre" autocomplete="name" maxlength="80" pattern=".*\S.*" required></label>
+            <label>Tu correo<input id="email" name="email" type="email" autocomplete="email" maxlength="180" required></label>
           </div>
-          <div class="field">
-            <label for="email">Tu correo</label>
-            <input id="email" name="email" type="email" autocomplete="email" maxlength="180" required>
-          </div>
-          <div class="field">
-            <label for="f-tipo">¿Qué necesitas?</label>
+          <label>¿Qué te interesa?
             <select id="f-tipo" name="tipo">
               <option>Diseño a medida</option>
-              <option>Figura o personaje</option>
-              <option>Regalo personalizado</option>
+              <option>Figura personalizada</option>
               <option>Pieza o repuesto</option>
               <option>Prototipo</option>
-              <option>Otra cosa</option>
+              <option>Otra consulta</option>
             </select>
-          </div>
-          <div class="field">
-            <label for="f-idea">Cuéntanos tu idea</label>
-            <textarea id="f-idea" name="idea" rows="4" maxlength="3000" required placeholder="Qué es, tamaño aproximado, colores, para cuándo lo necesitas…"></textarea>
-          </div>
+          </label>
+          <ul id="selection-list" hidden aria-label="Piezas para presupuestar"></ul>
+          <label>Cuéntanos tu idea<textarea id="f-idea" name="idea" rows="4" maxlength="3000" required placeholder="Cantidad, medidas, colores, fecha y cualquier detalle que quieras añadir…"></textarea></label>
           <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
           <input type="hidden" name="_subject" value="Nueva consulta web de Mirazuku">
-          <details class="form-note"><summary>Cómo usamos tus datos</summary>En Mirazuku usamos tu nombre, correo y mensaje para responder a tu solicitud de presupuesto. FormSubmit tramita el envío. Conservamos la consulta mientras la gestionamos. Puedes solicitar acceso, rectificación o supresión en ventas@mirazuku.es. <a href="https://formsubmit.co/privacy.pdf">Privacidad de FormSubmit</a></details>
-          <button class="btn btn-light" type="submit">Enviar consulta ↗</button>
-          <p class="form-note" id="form-note" role="status"></p>
+          <details class="privacy"><summary>Cómo usamos tus datos</summary><p>Usamos tu nombre, correo y mensaje para responder a tu consulta. FormSubmit tramita el envío. Conservamos la consulta mientras la gestionamos. Puedes solicitar el acceso, la rectificación o la supresión de tus datos en ventas@mirazuku.es. <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">Privacidad de FormSubmit</a>.</p></details>
+          <div class="submit-row"><button class="btn" type="submit">Enviar consulta <svg><use href="#i-arrow"/></svg></button><a id="mail" href="mailto:ventas@mirazuku.es">Usar mi correo</a></div>
+          <p id="form-note" role="status"></p>
         </form>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <img src="assets/img/lockup-horizontal-dark.svg" alt="Mirazuku 3D Creative Studio" width="210" height="45">
-      <p class="footer-tag">Fabricar el futuro · <span lang="ja">未来</span> + <span lang="ja">作る</span></p>
-      <img class="footer-seal" src="assets/img/sello-dark.svg" alt="" width="88" height="88">
-      <p class="footer-copy">© <span id="year">2026</span> Mirazuku</p>
+  <footer>
+    <div class="wrap">
+      <a href="#inicio"><img alt="Mirazuku" src="assets/img/lockup-horizontal-dark.svg" width="164" height="47" loading="lazy"></a>
+      <small>© <span id="year">2026</span> Mirazuku · Málaga</small>
+      <a class="text-link" href="#inicio">Volver arriba <svg class="up"><use href="#i-arrow"/></svg></a>
     </div>
   </footer>
 
-  <script src="js/main.js" defer></script>
+  <dialog id="product" aria-labelledby="productTitle">
+    <button class="icon-btn close" type="button" aria-label="Cerrar ficha" autofocus><svg><use href="#i-close"/></svg></button>
+    <div class="product-layout">
+      <div class="gallery">
+        <div class="photo escena">
+          <img alt="" id="detail" draggable="false">
+          <button class="icon-btn left" aria-label="Foto anterior"><svg class="back"><use href="#i-arrow"/></svg></button>
+          <button class="icon-btn right" aria-label="Foto siguiente"><svg><use href="#i-arrow"/></svg></button>
+          <button class="icon-btn expand" type="button" aria-label="Ampliar imagen" aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg></button>
+          <span id="source"></span>
+          <label id="rotation" hidden><svg><use href="#i-spin"/></svg><input type="range" min="0" max="31" value="0" aria-label="Girar la casa de té"><span>360°</span></label>
+        </div>
+        <div id="thumbs" role="group" aria-label="Imágenes del producto"></div>
+      </div>
+      <div class="product-info">
+        <p id="category" class="eyebrow"></p>
+        <h2 id="productTitle"></h2>
+        <p id="description"></p>
+        <div id="models" role="group" aria-label="Selecciona modelo"></div>
+        <p id="model-note"></p>
+        <div class="product-cta">
+          <button class="btn" id="ask">Pedir presupuesto <svg><use href="#i-arrow"/></svg></button>
+          <button class="icon-btn bookmark" aria-label="Guardar pieza"><svg><use href="#i-heart"/></svg></button>
+        </div>
+        <div class="product-links">
+          <a id="wallapop" class="text-link" target="_blank" rel="noopener">Ver en Wallapop <svg><use href="#i-out"/></svg></a>
+          <a id="instagram" class="text-link" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Ver reel</a>
+          <button class="text-link" id="share"><svg><use href="#i-copy"/></svg>Copiar enlace</button>
+        </div>
+        <p id="share-note" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="zoom" aria-label="Imagen ampliada">
+    <button class="icon-btn close" type="button" aria-label="Cerrar ampliación" autofocus><svg><use href="#i-close"/></svg></button>
+    <button class="icon-btn" type="button" id="magnify" aria-label="Ver detalle"><svg><use href="#i-plus"/></svg></button>
+    <div id="zoom-view" tabindex="0" role="region" aria-label="Detalle de la pieza"><div class="escena zoom-stage"><img id="zoom-image" alt="" draggable="false"></div></div>
+  </dialog>
+  <dialog id="player" aria-labelledby="video-title">
+    <button class="icon-btn close" type="button" aria-label="Cerrar vídeo" autofocus><svg><use href="#i-close"/></svg></button>
+    <video id="video" playsinline controls muted preload="none" aria-describedby="video-summary"></video>
+    <div class="video-info">
+      <h2 id="video-title"></h2><p id="video-summary"></p>
+      <a class="text-link" id="original" target="_blank" rel="noopener">Reel completo en Instagram <svg><use href="#i-out"/></svg></a>
+    </div>
+  </dialog>
+  <div id="toast" role="status" class="toast"></div>
 </body>
 </html>
