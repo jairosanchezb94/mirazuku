@@ -96,10 +96,16 @@ form.onsubmit = async event => {
   const submit = form.querySelector('button');
   submit.disabled = true;
   note.textContent='Enviando…';
+  form.setAttribute('aria-busy','true');
+  const controller = new AbortController();
+  const timeout = setTimeout(()=>controller.abort(), 150000);
+  const reminder = setTimeout(()=>{
+    note.textContent='Esperamos la confirmación del envío. Puede tardar hasta dos minutos. Mantén esta página abierta.';
+  },5000);
   try {
     const response = await fetch('https://formsubmit.co/ajax/ventas@mirazuku.es',{
       method:'POST', headers:{Accept:'application/json'}, body:new FormData(form),
-      signal:AbortSignal.timeout(18000)
+      signal:controller.signal
     });
     const data = await response.json();
     if (!response.ok || String(data.success)!=='true' || /activat/i.test(data.message)) throw Error();
@@ -107,5 +113,10 @@ form.onsubmit = async event => {
     note.textContent='Consulta enviada. Te responderemos por correo.';
   } catch {
     note.textContent='No hemos podido confirmar el envío. Puedes escribirnos a ventas@mirazuku.es.';
-  } finally { submit.disabled=false; }
+  } finally {
+    clearTimeout(timeout);
+    clearTimeout(reminder);
+    form.removeAttribute('aria-busy');
+    submit.disabled=false;
+  }
 };
