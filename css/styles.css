@@ -25,6 +25,11 @@
   --pad: clamp(24px, 5vw, 82px);
   --header: 86px;
   --gap: clamp(15px, 1.65vw, 26px);
+  /* Radio exterior = radio del botón interior + su separación del borde. */
+  --r-card: 30px;
+  --r-hero: 38px;
+  --r-photo: 31px;
+  --r-sheet: 41px;
 }
 * { box-sizing: border-box }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 10px); scrollbar-gutter: stable }
@@ -59,6 +64,7 @@ p { text-wrap: pretty }
 .btn, .icon-btn, .text-link { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 10px; transition: background .2s, color .2s, transform .2s var(--curve), border-color .2s }
 .btn, .icon-btn { border-radius: 100px }
 .btn { min-height: 53px; padding: 12px 25px; background: var(--ink); color: white; font-weight: 600; line-height: 1.25; gap: 16px }
+.btn.second { background: #eae5dc; color: var(--ink) }
 .btn.small { min-height: 44px; padding: 10px 20px; gap: 12px; font-size: .94rem }
 .btn.small svg { width: 17px; height: 17px }
 .text-link { font-weight: 600; line-height: 1.25; gap: 8px; min-height: 44px }
@@ -68,7 +74,7 @@ p { text-wrap: pretty }
 .icon-btn[aria-pressed="true"] { color: var(--teal) }
 .icon-btn[aria-pressed="true"] svg { fill: currentColor }
 @media (hover: hover) {
-  .btn:hover { background: var(--teal) }
+  .btn:hover, .btn.second:hover { background: var(--teal); color: white }
   .text-link:hover, nav a:hover { color: var(--teal) }
   .icon-btn:hover { background: #17191c0d }
 }
@@ -90,7 +96,7 @@ nav a { font-size: 1rem; font-weight: 530; padding: 14px 0 }
 .hero {
   position: relative; margin-inline: auto; overflow: hidden; isolation: isolate;
   width: min(calc(100% - 4.5vw), 1470px); aspect-ratio: 2.4; min-height: 455px;
-  display: flex; align-items: center; border-radius: clamp(20px, 2.1vw, 34px);
+  display: flex; align-items: center; border-radius: var(--r-hero);
   background: #e6ddd3;
 }
 .hero-art, .hero-art::after { position: absolute; inset: 0; z-index: -1 }
@@ -102,8 +108,10 @@ nav a { font-size: 1rem; font-weight: 530; padding: 14px 0 }
 .intro h1 em { font-style: normal; color: var(--teal); white-space: nowrap }
 .intro .eyebrow { color: #155d68; margin-bottom: clamp(18px, 1.6vw, 29px); font-size: clamp(.67rem, .82vw, .81rem) }
 .intro .lead { color: #3c4141; margin: clamp(19px, 1.8vw, 30px) 0 clamp(22px, 2vw, 34px); max-width: min(39ch, 94%) }
-.intro-cta { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(18px, 2.1vw, 36px) }
-.hero-control { position: absolute; right: 2.1%; bottom: 4.4%; display: flex; align-items: center; border-radius: 40px; background: #fffcf4ec; backdrop-filter: blur(16px); box-shadow: 0 3px 14px #2c201012 }
+.intro-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
+.intro-cta .btn { min-width: 184px }
+.intro-cta .second { background: #fffdf8 }
+.hero-control { position: absolute; right: 16px; bottom: 16px; display: flex; align-items: center; border-radius: 40px; background: #fffcf4ec; backdrop-filter: blur(16px); box-shadow: 0 3px 14px #2c201012 }
 #featured { display: flex; align-items: center; gap: 7px; padding: 0 8px; font-size: .88rem; font-weight: 600; min-height: 44px }
 #featured svg { width: 15px; height: 15px }
 #featured:hover { color: var(--teal) }
@@ -125,35 +133,40 @@ nav a { font-size: 1rem; font-weight: 530; padding: 14px 0 }
 #total { font: 560 .98rem/1.4 var(--body); letter-spacing: -.025em; color: var(--teal); margin-top: .18em; font-variant-numeric: tabular-nums }
 .filters, #models { display: flex; align-items: center; gap: 5px }
 .filters button, #models button { min-height: 42px; padding: 9px 16px; border-radius: 35px; font-size: .95rem; font-weight: 520; transition: background .18s, color .18s }
-.filters button { color: var(--muted) }
-.filters button:hover, #models button:hover { background: var(--cream); color: var(--ink) }
-.filters button[aria-pressed="true"], #models button[aria-pressed="true"] { color: white; background: var(--ink); border-color: var(--ink) }
+.filters { position: relative }
+.filters::before { content: ''; position: absolute; left: 0; top: 0; width: var(--w, 0); height: var(--h, 0); transform: translate(var(--x, 0), var(--y, 0)); border-radius: 35px; background: #d5e8e8; opacity: 0; transition: transform .32s var(--curve), width .32s var(--curve) }
+.filters.marked::before { opacity: 1 }
+.filters button { position: relative; color: var(--muted) }
+@media (hover: hover) {
+  .filters button:hover { color: var(--ink) }
+  #models button:hover { background: var(--cream) }
+}
+.filters button[aria-pressed="true"] { color: #0f5663; font-weight: 640 }
+#models button[aria-pressed="true"] { color: #0f5663; background: #d5e8e8; border-color: #166c7b; font-weight: 640 }
 .search { display: flex; align-items: center; gap: 10px; width: clamp(180px, 16.4vw, 245px); height: 44px; padding: 0 15px; border-radius: 40px; border: 1px solid #d5d4ce; color: #525653 }
 .search input { font-size: 1rem; width: 100%; height: 40px; outline: none; color: var(--ink) }
 .search input::placeholder { color: #656a6b }
 .search:focus-within { outline: 2px solid var(--teal); outline-offset: 2px }
 #products, #reels { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 38px var(--gap) }
 .card { position: relative; min-width: 0 }
-.open-card { display: block; border-radius: 18px }
-.tile { position: relative; aspect-ratio: 1; background: var(--cream); border-radius: 18px; overflow: hidden }
+.open-card { display: block; border-radius: var(--r-card) }
+.tile { position: relative; aspect-ratio: 1; background: var(--cream); border-radius: var(--r-card); overflow: hidden }
 .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--curve) }
 .card-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin: 16px 2px 4px }
-.card-title svg { width: 17px; height: 17px; margin-top: 3px; transition: transform .28s var(--curve) }
 .card p { font-size: .935rem; color: var(--muted); line-height: 1.4; padding-inline: 2px }
 .save { position: absolute; right: 11px; top: 11px; width: 39px; height: 39px; background: #fffcf5ee; backdrop-filter: blur(8px) }
 .save svg { width: 19px; height: 19px }
 @media (hover: hover) {
   .open-card:hover .tile img { transform: scale(1.045) }
   .open-card:hover .card-title { color: var(--teal) }
-  .open-card:hover .card-title svg { transform: translate(2px,-2px) }
   .save:hover { background: white; transform: scale(1.06) }
 }
-.end-grid { display: flex; justify-content: center; gap: 28px; margin-top: 44px; flex-wrap: wrap }
+.end-grid { display: flex; align-items: center; gap: 28px; margin-top: 44px; flex-wrap: wrap }
 .end-grid .text-link { color: var(--teal) }
 .more { border: 1px solid var(--ink); background: transparent; color: var(--ink) }
 .more:hover { color: white; border-color: var(--teal) }
-#empty { padding: 55px 20px; text-align: center; border-radius: 18px; background: #f3efe9 }
-#empty p { margin: 10px auto 22px; color: var(--muted) }
+#empty { padding: 20px 0 30px }
+#empty p { margin: 10px 0 22px; color: var(--muted) }
 #seleccion { background: #e1efed; margin: 0 0 24px; padding: 12px 20px; border-radius: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 16px }
 #seleccion div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-right: auto }
 #seleccion span { font-size: .92rem; color: #395954 }
@@ -163,14 +176,14 @@ nav a { font-size: 1rem; font-weight: 530; padding: 14px 0 }
 /* Taller y estudio */
 #taller { background: #eeeae4 }
 .section-head { align-items: flex-end; margin-bottom: 36px }
-.clip { position: relative; isolation: isolate; overflow: hidden; border-radius: 20px; aspect-ratio: 4/5; display: flex; flex-direction: column; justify-content: end; align-items: flex-start; gap: 12px; padding: clamp(16px,1.8vw,30px); background: #252b2b; color: white; text-align: left }
+.clip { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-card); aspect-ratio: 4/5; display: flex; flex-direction: column; justify-content: end; align-items: flex-start; gap: 12px; padding: clamp(16px,1.8vw,30px); background: #252b2b; color: white; text-align: left }
 .clip::after, .clip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1 }
 .clip::after { content: ''; background: linear-gradient(transparent 40%,#090f13bb) }
 .clip span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--paper); color: var(--ink); transition: transform .25s var(--curve) }
 .clip:hover span { transform: scale(1.12) }
 .clip strong { font-size: clamp(1.1rem, 1.45vw, 1.48rem); line-height: 1.1; max-width: 17ch; font-weight: 580; letter-spacing: -.022em }
 .studio, .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center }
-.studio-art { background: var(--cream); overflow: hidden; border-radius: 24px }
+.studio-art { background: var(--cream); overflow: hidden; border-radius: var(--r-card) }
 .studio-art img { width: 100%; height: auto }
 .studio-copy > p:not(.eyebrow) { margin: 22px 0 30px; color: var(--muted); max-width: 50ch; font-size: 1.1rem }
 #proceso details { border-top: 1px solid var(--line) }
@@ -212,13 +225,13 @@ footer small { color: #b7c8ca }
 footer img { width: 154px; height: auto }
 
 /* Detalle de una pieza */
-dialog { background: var(--paper); color: var(--ink); width: min(94vw, 1010px); max-width: none; max-height: 92vh; max-height: 92dvh; padding: 0; border: 0; border-radius: 25px; overscroll-behavior: contain }
+dialog { background: var(--paper); color: var(--ink); width: min(94vw, 1010px); max-width: none; max-height: 92vh; max-height: 92dvh; padding: 0; border: 0; border-radius: var(--r-sheet); overscroll-behavior: contain }
 dialog::backdrop { background: #0c171cb3; backdrop-filter: blur(7px) }
-dialog .close { position: absolute; right: 15px; top: 15px; background: var(--paper); z-index: 3; border: 1px solid #0001 }
+dialog .close { position: absolute; right: 19px; top: 19px; background: var(--paper); z-index: 3; border: 1px solid #0001 }
 dialog .close:hover { background: var(--cream) }
 .product-layout { display: grid; grid-template-columns: 1.07fr 1fr; align-items: center }
-.gallery { display: grid; gap: 12px; min-width: 0; background: #edeae4; padding: 22px; align-self: stretch; align-content: center }
-.photo { aspect-ratio: 1; position: relative; overflow: hidden; border-radius: 16px; background: #e6e2dc; isolation: isolate; max-width: 100%; width: 100%; margin: auto }
+.gallery { display: grid; gap: 12px; min-width: 0; padding: 10px; align-self: start; align-content: start }
+.photo { aspect-ratio: 1; position: relative; overflow: hidden; border-radius: var(--r-photo); background: #e6e2dc; isolation: isolate; max-width: 100%; width: 100%; margin: auto }
 .photo > img { height: 100%; width: 100%; object-fit: contain; user-select: none; touch-action: pan-y; -webkit-user-drag: none }
 .photo .icon-btn { position: absolute; top: calc(50% - 21px); background: #fffef3ec; box-shadow: 0 1px 5px #0001; width: 42px; height: 42px }
 .photo .left { left: 10px }
@@ -238,7 +251,7 @@ dialog .close:hover { background: var(--cream) }
   #compare { bottom: 5px; right: 5px }
 }
 #thumbs { display: flex; gap: 8px; overflow-x: auto; position: relative; padding: 4px; scrollbar-width: thin; scroll-snap-type: x proximity; scroll-behavior: smooth }
-#thumbs button { flex: 0 0 60px; height: 60px; border-radius: 11px; overflow: hidden; display: flex; gap: 2px; flex-direction: column; align-items: center; justify-content: center; font-size: .87rem; font-weight: 630; background: var(--paper); scroll-snap-align: start }
+#thumbs button { flex: 0 0 60px; height: 60px; border-radius: 16px; overflow: hidden; display: flex; gap: 2px; flex-direction: column; align-items: center; justify-content: center; font-size: .87rem; font-weight: 630; background: var(--paper); scroll-snap-align: start }
 #thumbs button[aria-pressed=true] { outline: 2px solid var(--teal); outline-offset: 2px }
 #thumbs img { width: 100%; height: 100%; object-fit: cover }
 .spin img { cursor: grab }
@@ -251,9 +264,12 @@ dialog .close:hover { background: var(--cream) }
 #productTitle { font-size: clamp(2rem, 3vw, 2.85rem) }
 #description { color: #474f50; font-size: 1.075rem; line-height: 1.56; margin-top: 20px }
 #models { flex-wrap: wrap; gap: 8px; margin-top: 25px }
-#models:empty, #model-note:empty, #share-note:empty { display: none }
+#models:empty, #share-note:empty, #datos div:has(dd:empty) { display: none }
 #models button { border: 1px solid #c9cac4; padding: 10px 17px; min-width: 46px; font-size: .95rem }
-#model-note { color: var(--muted); font-size: .96rem; margin-top: 14px }
+#datos { margin: 24px 0 0; display: grid; gap: 9px; font-size: .97rem }
+#datos div { display: grid; grid-template-columns: 6.6em 1fr; gap: 12px }
+#datos dt { color: var(--muted) }
+#datos dd { margin: 0; font-weight: 520 }
 .product-cta { display: flex; gap: 10px; align-items: center; margin-top: 28px }
 #ask { flex: 1; padding-inline: 16px; gap: 10px }
 .bookmark { width: 52px; height: 52px; border: 1px solid #cecec7 }
@@ -280,7 +296,6 @@ dialog .close:hover { background: var(--cream) }
   .search { width: 238px }
   .hero { min-height: 408px }
   .intro { padding-left: 4.1vw }
-  .hero-control { bottom: 3.2% }
   .studio, .contact-layout { gap: 5% }
   .card-title { gap: 3px }
   .card-title :is(h2,h3) { font-size: 1.06rem }
@@ -296,7 +311,6 @@ dialog .close:hover { background: var(--cream) }
   .intro-cta { gap: 16px }
   .intro-cta .btn { padding: 11px 18px; min-height: 46px; gap: 10px; font-size: .96rem }
   .intro-cta .text-link { font-size: .95rem }
-  .hero-control { right: 3% }
   #products { grid-template-columns: repeat(3,minmax(0,1fr)); row-gap: 30px }
   .studio { gap: 4% }
   #proceso summary { font-size: 1rem; padding: 14px 0 }
@@ -304,7 +318,6 @@ dialog .close:hover { background: var(--cream) }
   .clip { aspect-ratio: 2/3 }
   .contact-layout { grid-template-columns: .8fr 1.2fr }
   .product-layout { grid-template-columns: 1fr 1fr }
-  .gallery { padding: 15px }
   .product-info { padding: 52px 25px 26px }
   #description { font-size: 1rem; line-height: 1.45 }
   .product-links { margin-top: 17px; padding-top: 8px; gap: 0 13px }
@@ -330,25 +343,26 @@ dialog .close:hover { background: var(--cream) }
   .contact-links { flex-direction: row; gap: 0 22px; flex-wrap: wrap; margin-top: 15px; font-size: 1rem }
 }
 @media (max-width: 720px) {
-  :root { --header: 70px; --pad: max(19px, 5vw); --gap: 14px }
+  :root { --header: 70px; --pad: max(19px, 5vw); --gap: 14px; --r-card: 25px; --r-hero: 34px; --r-photo: 27px; --r-sheet: 37px }
   .logo img { width: min(36vw, 154px) }
   .tools .btn { font-size: .83rem; min-height: 40px; padding: 10px 13px; gap: 6px }
   .tools .btn svg { display: none }
   .tools { gap: 4px; margin-right: -7px }
   .favorites svg { width: 22px; height: 22px }
-  .hero { width: calc(100% - 24px); aspect-ratio: auto; display: flex; flex-direction: column; align-items: stretch; background: linear-gradient(140deg, #f3ece3, #e6dcd2 72%); border-radius: 22px }
-  .intro { width: 100%; padding: 34px clamp(19px, 6vw, 40px) 0; text-align: center; position: relative }
+  .hero { width: calc(100% - 24px); aspect-ratio: auto; display: flex; flex-direction: column; align-items: stretch; background: linear-gradient(140deg, #f3ece3, #e6dcd2 72%) }
+  .intro { width: 100%; padding: 34px clamp(19px, 6vw, 40px) 0; position: relative }
   .intro h1 { font-size: clamp(2.5rem, 11vw, 4.35rem) }
-  .intro .lead { max-width: 39ch; margin: 16px auto 18px; font-size: 1.025rem; line-height: 1.42; text-wrap: balance }
-  .intro .eyebrow { justify-content: center; margin-bottom: 15px; font-size: .645rem; gap: 7px; letter-spacing: .11em }
+  .intro .lead { max-width: 39ch; margin: 14px 0 20px; font-size: 1.025rem; line-height: 1.42; text-wrap: balance }
+  .intro .eyebrow { margin-bottom: 15px; font-size: .645rem; gap: 7px; letter-spacing: .11em }
   .intro .eyebrow svg { width: 17px; height: 17px }
-  .intro-cta { justify-content: center; gap: 14px }
+  .intro-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+  .intro-cta .btn { min-width: 0; padding-inline: 10px }
   .intro-cta .btn { font-size: .935rem }
   .intro-cta .text-link { font-size: .925rem; gap: 5px }
-  .hero-art { position: relative; order: 2; z-index: 0; width: 100%; height: min(76vw, 386px); margin-top: 2px; overflow: hidden; background: #eae0d7 }
+  .hero-art { position: relative; order: 2; z-index: 0; width: 100%; height: min(76vw, 386px); margin-top: 14px; overflow: hidden; background: #eae0d7 }
   .hero-art img { object-position: 92% center }
   .hero-art::after { background: linear-gradient(180deg, #ece2d8, #ece2d800 12%, #ece2d800 91%, #e6dcd2 100%) }
-  .hero-control { order: 3; position: static; align-self: center; justify-content: center; margin: -6px 0 15px; z-index: 1; background: #fffcf4f2 }
+  .hero-control { order: 3; position: static; align-self: flex-start; margin: -56px 0 12px 12px; z-index: 1; background: #fffcf4f2 }
   #featured { font-size: .855rem }
   #catalogo { padding-top: 41px; scroll-margin-top: -14px }
   h2, #titulo-catalogo { font-size: clamp(1.95rem,7.3vw,2.4rem) }
@@ -358,21 +372,19 @@ dialog .close:hover { background: var(--cream) }
   .search { min-width: 0; padding: 0 11px; gap: 6px; justify-self: end; width: min(100%, 220px) }
   .search svg { width: 17px; height: 17px }
   .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 4px }
-  .filters button { padding: 8px 0; font-size: clamp(.85rem, 3.75vw, .96rem); min-height: 40px; background: #f3efe9 }
+  .filters button { padding: 8px 0; font-size: clamp(.85rem, 3.75vw, .96rem); min-height: 40px }
   @media (min-width: 580px) {
     .filters { display: flex; justify-content: space-between }
-    .filters button { padding: 8px 12px; background: transparent }
+    .filters button { padding: 8px 12px }
   }
   #products, #reels { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px var(--gap) }
-  .tile { border-radius: 14px }
   .save { top: 7px; right: 7px; width: 35px; height: 35px }
   .save::before { content: ''; position: absolute; inset: -5px; border-radius: 50% }
   .save svg { width: 17px; height: 17px }
   .card-title { margin: 11px 0 4px }
   .card-title :is(h2,h3) { font-size: 1rem; line-height: 1.16 }
-  .card-title svg { width: 14px; height: 14px; margin-top: 2px }
   .card p { font-size: .85rem; line-height: 1.32; padding: 0 }
-  .end-grid { flex-direction: column; align-items: center; gap: 10px; margin-top: 32px }
+  .end-grid { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 32px }
   .end-grid .text-link { font-size: .95rem }
   .more { font-size: .95rem; min-height: 48px }
   #seleccion { padding: 15px; gap: 5px }
@@ -381,7 +393,7 @@ dialog .close:hover { background: var(--cream) }
   .section { padding-block: 50px }
   .section-head { margin-bottom: 26px; gap: 12px; flex-wrap: wrap }
   .section-head .text-link { font-size: .91rem }
-  .clip { aspect-ratio: 4/5.6; border-radius: 15px; padding: 15px }
+  .clip { aspect-ratio: 4/5.6; padding: 15px }
   .clip strong { font-size: 1.025rem }
   .clip span { width: 37px; height: 37px }
   .clip span svg { width: 17px; height: 17px }
@@ -399,10 +411,10 @@ dialog .close:hover { background: var(--cream) }
   footer img { width: 134px }
   footer .text-link { font-size: .94rem }
   .product-layout { display: block }
-  #product { margin: auto auto 0; width: min(100%,550px); border-radius: 24px 24px 0 0; max-height: 94dvh }
-  .gallery { padding: 14px 14px 10px; gap: 7px }
+  #product { margin: auto auto 0; width: min(100%,550px); border-radius: var(--r-sheet) var(--r-sheet) 0 0; max-height: 94dvh }
+  .gallery { padding: 10px 10px 4px; gap: 8px }
   .photo { width: min(100%, 42vh); width: min(100%, 42dvh); position: relative; overflow: hidden }
-  #thumbs { margin-inline: auto; max-width: 100%; gap: 8px }
+  #thumbs { max-width: 100%; gap: 8px }
   #thumbs button { flex-basis: 50px; height: 50px; font-size: .78rem }
   #thumbs svg { width: 18px; height: 18px }
   .product-info { padding: 24px 22px calc(22px + env(safe-area-inset-bottom)) }
@@ -410,24 +422,23 @@ dialog .close:hover { background: var(--cream) }
   #description { margin-top: 12px }
   #models, .product-cta { margin-top: 18px }
   .product-info .eyebrow { margin-bottom: 8px; font-size: .67rem }
-  #model-note { margin-top: 10px }
+  #datos { margin-top: 18px; font-size: .94rem }
   #ask { min-height: 48px }
   .bookmark { width: 48px; height: 48px }
   .product-links { gap: 0 16px; margin-top: 15px }
   .product-links .text-link { font-size: .89rem }
-  dialog .close { top: 11px; right: 11px }
+  dialog .close { top: 15px; right: 15px }
 }
 @media (max-width: 430px) {
   .logo img { width: min(31vw,126px) }
   .tools .btn { font-size: .79rem; padding: 9px 11px }
   .tools { gap: 1px }
-  .card-title svg { display: none }
 }
 @media (max-width: 370px) {
   .tools .btn { font-size: .75rem; padding-inline: 10px }
   .tools .btn span { font-size: 0 }
   .tools .btn span::after { content: 'Presupuesto'; font-size: .77rem }
-  .intro-cta .text-link { display: none }
+  .intro-cta { grid-template-columns: 1fr }
   .submit-row .btn { padding: 10px 14px }
   #mail { font-size: .85rem }
   .search input::placeholder { font-size: .86rem }
@@ -440,9 +451,10 @@ dialog .close:hover { background: var(--cream) }
 /* URL pública de cada colección y alternativa sin JavaScript. */
 .direct { padding-top: 6px }
 .return { margin-bottom: 16px; color: var(--teal) }
-.direct #product { border-radius: 26px; overflow: hidden; background: #f5f2ec; margin: 0 }
-.direct .gallery { padding: clamp(18px, 2.2vw, 38px) }
-.direct .product-info { padding: clamp(32px, 4vw, 68px) }
+.direct #product { width: auto; max-height: none; margin: 0; border-radius: 0 }
+.direct .product-layout { gap: clamp(30px, 5vw, 84px); align-items: start }
+.direct .gallery { padding: 0 }
+.direct .product-info { padding: clamp(0px, 1.5vw, 24px) 0 0 }
 .direct #productTitle { font-size: clamp(2.6rem, 3.9vw, 4.1rem) }
 .direct #description { max-width: 46ch; font-size: clamp(1.05rem,1.3vw,1.25rem) }
 .direct .product-links { gap: 0 25px }
@@ -453,15 +465,12 @@ dialog .close:hover { background: var(--cream) }
 #product[open] { overflow: hidden }
 #product[open] .product-layout { overflow-y: auto; overscroll-behavior: contain; max-height: 92vh; max-height: 92dvh }
 @media (max-width: 890px) {
-  .direct .product-info { padding: 24px }
   .direct #productTitle { font-size: 2rem }
 }
 @media (max-width: 720px) {
-  .direct { padding: 0; width: calc(100% - 24px) }
-  .direct .return { margin: 0 0 9px 10px }
-  .direct .gallery { padding: 13px 10px }
-  .direct .photo { width: min(100%, 47vh) }
-  .direct .product-info { padding: 23px 18px }
+  .direct .return { margin: 0 0 8px }
+  .direct .photo { width: 100% }
+  .direct .product-info { padding: 22px 0 0 }
   .direct .product-links { gap: 0 16px }
   .direct .product-links .text-link { font-size: .9rem }
   .direct #productTitle { font-size: 1.86rem }
@@ -472,7 +481,7 @@ dialog .close:hover { background: var(--cream) }
 .photo:not(.spin) #detail { cursor: zoom-in }
 .photo .expand { top: 10px; left: 10px }
 .photo .expand svg { width: 20px; height: 20px }
-#zoom { width: min(96vw, 92vh, 1320px); width: min(96vw, 92dvh, 1320px); overflow: hidden; border-radius: 20px }
+#zoom { width: min(96vw, 92vh, 1320px); width: min(96vw, 92dvh, 1320px); overflow: hidden; border-radius: 36px }
 #zoom-view { aspect-ratio: 1; width: 100%; overflow: auto; overscroll-behavior: contain }
 #zoom-view:focus-visible { outline-offset: -6px }
 .zoom-stage { width: 100%; aspect-ratio: 1 }
@@ -498,3 +507,27 @@ dialog .close:hover { background: var(--cream) }
 @media (max-width: 1150px) { .clip::after { background: linear-gradient(180deg, #18262a00 35%, #18262a22 48%, #18262a 67%) } }
 
 .escena { position: relative; overflow: hidden; isolation: isolate }
+
+/* La imagen de la tarjeta se transforma en la de la ficha. */
+::view-transition-group(pieza) { animation-duration: .34s; animation-timing-function: cubic-bezier(.23,1,.32,1) }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s }
+
+/* Página para negocios */
+.trade { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: center; padding-top: 12px }
+.trade h1 { font-size: clamp(2.6rem, 5.6vw, 5.3rem); font-weight: 640 }
+.trade .lead { margin: 22px 0 28px; max-width: 40ch }
+.trade .second { background: #eae5dc }
+.trade img { width: 100%; height: auto; border-radius: var(--r-hero) }
+.steps ol { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px clamp(24px, 4vw, 60px); counter-reset: paso }
+.steps li { counter-increment: paso; border-top: 1px solid var(--ink); padding-top: 16px }
+.steps li::before { content: counter(paso); color: var(--teal); font: 640 1.05rem var(--display) }
+.steps h3 { margin: 10px 0 6px; font-size: 1.25rem }
+.steps p { color: var(--muted); max-width: 34ch }
+.steps { padding-top: 0 }
+[data-negocios] :is(.filters, .search, .favorites, .save, .end-grid) { display: none }
+nav a[aria-current] { color: var(--teal) }
+@media (max-width: 720px) {
+  .trade { grid-template-columns: 1fr }
+  .trade .lead { margin: 14px 0 20px }
+  .steps ol { grid-template-columns: 1fr; margin-top: 22px; gap: 22px }
+}

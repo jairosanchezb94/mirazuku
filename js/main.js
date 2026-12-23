@@ -15,6 +15,7 @@ function pageURL(item, index) {
   const hasOption = item.models && index !== (item.defaultModel || 0);
   return 'catalogo/' + item.id + '/' + (hasOption ? '?modelo=' + (index + 1) : '');
 }
+const movement = matchMedia('(prefers-reduced-motion: no-preference)');
 const storageKey = 'mirazuku.guardados.v1';
 const favorites = new Map();
 try {
@@ -99,24 +100,47 @@ let toastTimer;
 const firstPage = fullCatalog ? Infinity : 8;
 const searchTerms = new Map();
 const cards = new Map();
-for (const item of coleccion) {
+// Lo de temporada va primero. Fuera de Navidad, sus piezas pasan al final.
+const hoy = new Date();
+const dia = (hoy.getMonth() + 1) * 100 + hoy.getDate();
+const navidad = ['uvas', 'llave', 'navidad', 'sobres', 'servilleteros'];
+const temporada = dia >= 1101 || dia <= 105 ? navidad.slice(0, 3) : dia <= 214 ? ['pareja', 'tallo'] : dia <= 630 ? ['tallo', 'boda', 'tarta'] : [];
+const puesto = ({id}) => temporada.includes(id) ? temporada.indexOf(id) - 9 : navidad.includes(id) && !temporada.includes('uvas') ? 2 : id === 'jarrones' ? 1 : 0;
+for (const item of [...coleccion].sort((a, b) => puesto(a) - puesto(b))) {
+  if (!grid.querySelector('[data-id="' + item.id + '"]')) continue;
   searchTerms.set(item.id, fold([item.name, item.category, item.sub, item.tags, item.description,
     ...(item.models || []).map(model => model.name + ' ' + (model.note || ''))].join(' ')));
   const card = grid.querySelector('[data-id="' + item.id + '"]');
   card.querySelector('.save').onclick = () => toggleFavorite(item, favorites.get(item.id) ?? item.defaultModel ?? 0);
   cards.set(item.id, card);
+  grid.append(card);
 }
 for (const label of categories) {
   const button = document.createElement('button');
   button.textContent = label;
   button.onclick = () => {
+    const step = Math.sign(categories.indexOf(label) - categories.indexOf(category));
     category = label;
     expanded = false;
     savedOnly = false;
     listProducts();
+    // El contenido entra por el lado hacia el que se mueve la pestaña.
+    if (step && movement.matches) grid.animate([{opacity: .25, transform: 'translateX(' + step * 22 + 'px)'}, {opacity: 1, transform: 'none'}],
+      {duration: 280, easing: 'cubic-bezier(.23,1,.32,1)'});
   };
   $('.filters').append(button);
 }
+// La marca de la categoría se desliza hasta la pestaña elegida.
+const box = $('.filters');
+function moveMark() {
+  const on = box.querySelector('[aria-pressed="true"]');
+  box.classList.toggle('marked', Boolean(on));
+  if (on) for (const [key, value] of [['x', on.offsetLeft], ['y', on.offsetTop], ['w', on.offsetWidth], ['h', on.offsetHeight]]) {
+    box.style.setProperty('--' + key, value + 'px');
+  }
+}
+new ResizeObserver(moveMark).observe(box);
+document.fonts.ready.then(moveMark);
 function setFavoriteButton(button, item, selected) {
   button.setAttribute('aria-pressed', selected);
   const label = (selected ? 'Quitar de guardados · ' : 'Guardar · ') + item.name;
@@ -143,13 +167,14 @@ function listProducts() {
     setFavoriteButton(card.querySelector('.save'), item, saved);
   }
   for (const btn of $('.filters').children) btn.setAttribute('aria-pressed', !savedOnly && btn.textContent === category);
+  moveMark();
   $('#seleccion').hidden = !savedOnly;
   $('#quote-saved').hidden = !favorites.size;
   $('.favorites').setAttribute('aria-pressed', savedOnly);
   $('.favorites').setAttribute('aria-label', savedOnly ? 'Volver al catálogo' : 'Ver guardados (' + favorites.size + ')');
   $('#saved-count').textContent = favorites.size;
   $('#saved-count').hidden = !favorites.size;
-  $('#total').textContent = count;
+  if ($('#total')) $('#total').textContent = count;
   $('#empty').hidden = count !== 0;
   const emptyList = savedOnly && !favorites.size;
   $('#empty h3').textContent = emptyList ? 'Aún no has guardado ninguna pieza' : 'No encontramos esa pieza';
@@ -271,7 +296,7 @@ function setModel(index, updateURL = true) {
   $('#wallapop').hidden = !slug;
   if (slug) $('#wallapop').href = 'https://es.wallapop.com/item/' + slug;
   else $('#wallapop').removeAttribute('href');
-  $('#model-note').textContent = model?.note || '';
+  $('#model-note').textContent = model?.note || active.note || '';
   $('#share-note').textContent = '';
   setFavoriteButton($('.bookmark'), active, favorites.get(active.id) === index);
   for (const [i, el] of [...$('#models').children].entries()) el.setAttribute('aria-pressed', i === index);
@@ -301,6 +326,7 @@ function openProduct(item, index) {
   $('#productTitle').textContent = item.name;
   $('#category').textContent = item.category;
   $('#description').textContent = item.description;
+  $('#personaliza').textContent = item.personaliza || '';
   $('#instagram').hidden = !item.reel;
   if (item.reel) $('#instagram').href = instagramURL(item.reel);
   else $('#instagram').removeAttribute('href');
@@ -346,7 +372,17 @@ document.addEventListener('click', event => {
   event.preventDefault();
   trigger = link;
   history.pushState({fromSite: true}, '', link.dataset.route || link.hash);
-  route();
+  // La imagen de la tarjeta crece hasta la ficha para no perder el hilo.
+  const tile = link.querySelector('.tile');
+  if (!tile || !document.startViewTransition || !movement.matches) return route();
+  const photo = $('.photo');
+  tile.style.viewTransitionName = 'pieza';
+  document.startViewTransition(() => {
+    tile.style.viewTransitionName = '';
+    route();
+    photo.style.viewTransitionName = 'pieza';
+    return Promise.race([detail.decode().catch(() => {}), new Promise(done => setTimeout(done, 200))]);
+  }).finished.finally(() => { photo.style.viewTransitionName = ''; });
 });
 window.addEventListener('hashchange', route);
 product.oncancel = event => { event.preventDefault(); closeProduct(); };
@@ -433,7 +469,7 @@ const clips = [
   ['pareja', 'Dos piezas que encajan', 'DgYVuJzqGOH', 'Abrimos la caja para juntar cada pareja de llaveros.'],
   ['jarrones', 'Tres formas en espiral', 'Dghi_BsKsLg', 'Alba, Luna y Brisa ya impresos, junto a dos ciervos a juego.']
 ];
-const clipCovers = {taller: 'portada/figura', te: 'mini/torii', pareja: 'reales/ig-pareja', jarrones: 'mini/jarrones'};
+const clipCovers = {taller: 'portada/figura', te: 'piezas/studio-te-interior', pareja: 'reales/helados', jarrones: 'reales/ig-luna'};
 for (const [file, title, post, summary] of clips) {
   const button = document.createElement('button');
   button.className = 'clip';
@@ -451,7 +487,7 @@ for (const [file, title, post, summary] of clips) {
     player.showModal();
     video.play().catch(() => { /* Los controles nativos permiten iniciarlo a mano. */ });
   };
-  $('#reels').append(button);
+  $('#reels')?.append(button);
 }
 $('#player .close').onclick = () => player.close();
 player.onclose = () => {

@@ -43,16 +43,16 @@ const card = (p, heading) => [
   '        <article class="card" data-id="' + p.id + '">',
   '          <a class="open-card" href="' + href(p) + '">',
   '            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/' + p.id + '.webp"></div>',
-  '            <div class="card-title"><' + heading + '>' + esc(p.name) + '</' + heading + '><svg aria-hidden="true"><use href="#i-out"/></svg></div>',
+  '            <div class="card-title"><' + heading + '>' + esc(p.name) + '</' + heading + '></div>',
   '            <p>' + esc(p.sub) + '</p>',
   '          </a>',
   '          <button type="button" class="icon-btn save" aria-label="Guardar ' + esc(p.name) + '"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>',
   '        </article>'
 ].join('\n');
-function renderGrid(source, heading = 'h3') {
+function renderGrid(source, heading = 'h3', list = products) {
   return source.replace(/<div id="products">[\s\S]*?<\/div>\s*<p class="sr" id="resultados"/,
-    '<div id="products">\n' + products.map(p => card(p, heading)).join('\n') + '\n      </div>\n      <p class="sr" id="resultados"')
-    .replace(/<sup id="total">\d*<\/sup>/, '<sup id="total">' + products.length + '</sup>');
+    '<div id="products">\n' + list.map(p => card(p, heading)).join('\n') + '\n      </div>\n      <p class="sr" id="resultados"')
+    .replace(/<sup id="total">\d*<\/sup>/, '<sup id="total">' + list.length + '</sup>');
 }
 const index = renderGrid(site);
 assert(index.includes('class="open-card"'));
@@ -80,7 +80,9 @@ for (const p of products) {
     .replace('<h2 id="productTitle"></h2>', '<h1 id="productTitle">' + esc(p.name) + '</h1>')
     .replace('<p id="description"></p>', '<p id="description">' + esc(p.description) + '</p>')
     .replace('<p id="category" class="eyebrow"></p>', '<p id="category" class="eyebrow">' + esc(p.category) + '</p>')
-    .replace('<p id="model-note"></p>', '<p id="model-note">' + esc(selected.note || '') + '</p>' + fallbackLinks)
+    .replace('<dd id="model-note"></dd>', '<dd id="model-note">' + esc(selected.note || p.note || '') + '</dd>')
+    .replace('<dd id="personaliza"></dd>', '<dd id="personaliza">' + esc(p.personaliza) + '</dd>')
+    .replace('</dl>', '</dl>' + fallbackLinks)
     .replace('<img alt="" id="detail"', '<img alt="' + esc(alt) + '" src="' + asset(file) + '" id="detail" fetchpriority="high"')
     .replace('<a id="wallapop"', '<a id="wallapop" ' + (wall ? 'href="https://es.wallapop.com/item/' + wall + '"' : 'hidden'))
     .replace('<a id="instagram"', '<a id="instagram" ' + (p.reel ? 'href="https://www.instagram.com/mirazuku.es/reel/' + p.reel + '/"' : 'hidden'));
@@ -99,7 +101,7 @@ for (const p of products) {
     .replace(dialog, '')
     .replace(hero, bread)
     .replace('class="logo" href="#inicio"', 'class="logo" href="../../"')
-    .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/)/g, '$1="../../$2');
+    .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/|negocios\/)/g, '$1="../../$2');
   mkdirSync(href(p),{recursive:true});
   write(href(p) + 'index.html', '<!-- Generado por scripts/catalogo.mjs -->\n' + html);
 }
@@ -119,8 +121,46 @@ const listing = renderGrid(index,'h2')
   .replace('https://mirazuku.es/assets/portada/estudio.jpg', catalog + 'portada.jpg')
   .replace('</head>', '  <script type="application/ld+json">' + JSON.stringify(itemList).replaceAll('<','\\u003c') + '</script>\n</head>')
   .replace('class="logo" href="#inicio"', 'class="logo" href="../"')
-  .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/)/g, '$1="../$2');
+  .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/|negocios\/)/g, '$1="../$2');
 write('catalogo/index.html', '<!-- Generado por scripts/catalogo.mjs -->\n' + listing);
-const urls = ['', 'catalogo/', ...products.map(href)];
+// Página para enviar a comercios: solo lo que les sirve, con su propio texto.
+const trade = products.filter(p => p.category === 'Negocios');
+const tradeURL = origin + 'negocios/';
+const tradeText = 'Placas de reseñas, cartas de mesa con QR, tarjetas y expositores impresos en 3D con tu logo. Diseño y fabricación en Málaga.';
+const tradeIntro = `<section class="wrap trade" aria-labelledby="titular">
+      <div>
+        <h1 id="titular">Tu negocio, a un toque</h1>
+        <p class="lead">Placas, cartas y tarjetas con tu logo. Tus clientes acercan el móvil y llegan a tus reseñas, a tu carta o a tu Instagram, sin instalar nada.</p>
+        <div class="intro-cta"><a href="#contacto" class="btn">Pedir presupuesto</a><a href="#catalogo" class="btn second">Ver las piezas</a></div>
+      </div>
+      <img src="assets/piezas/studio-mesa.webp" alt="Servilletero de mesa con dos códigos QR para la carta y las redes" width="1344" height="1344" fetchpriority="high">
+    </section>`;
+const steps = `<section class="wrap section steps" aria-labelledby="titulo-pasos">
+      <h2 id="titulo-pasos">Cómo lo hacemos</h2>
+      <ol>
+        <li><h3>Nos mandas tu logo</h3><p>Y los enlaces que quieres abrir: reseñas, carta, web o redes.</p></li>
+        <li><h3>Te enseñamos el diseño</h3><p>Lo ajustamos contigo hasta que lo veas claro. Antes no imprimimos nada.</p></li>
+        <li><h3>Lo fabricamos y te lo llevas</h3><p>Solemos tardar de 2 a 4 días. Enviamos a toda España o quedamos en Málaga.</p></li>
+      </ol>
+    </section>`;
+const tradePage = renderGrid(index, 'h3', trade)
+  .replace('<body>', '<body data-listing data-negocios id="inicio">')
+  .replace(hero, tradeIntro)
+  .replace(/<section id="taller"[\s\S]*?<\/section>/, steps)
+  .replace(/<title>.*?<\/title>/, '<title>Placas, cartas y tarjetas para negocios · Mirazuku</title>')
+  .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="' + tradeText + '">')
+  .replace('<h2 id="titulo-catalogo">Catálogo<sup id="total">' + trade.length + '</sup></h2>', '<h2 id="titulo-catalogo">Piezas para tu negocio</h2>')
+  .replace('<a href="#catalogo">Catálogo</a><a href="negocios/">', '<a href="catalogo/">Catálogo</a><a href="#inicio" aria-current="page">')
+  .replace('<a href="#taller">En el taller</a>', '')
+  .replace('<link rel="canonical" href="' + origin + '">', '<link rel="canonical" href="' + tradeURL + '">')
+  .replace(/<meta property="og:url"[^>]*>/, '<meta property="og:url" content="' + tradeURL + '">')
+  .replace(/<meta property="og:title"[^>]*>/, '<meta property="og:title" content="Tu negocio, a un toque · Mirazuku">')
+  .replace(/<meta property="og:description"[^>]*>/, '<meta property="og:description" content="' + tradeText + '">')
+  .replace('https://mirazuku.es/assets/portada/estudio.jpg', origin + 'catalogo/resenas/portada.jpg')
+  .replace('class="logo" href="#inicio"', 'class="logo" href="../"')
+  .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/|negocios\/)/g, '$1="../$2');
+mkdirSync('negocios', {recursive: true});
+write('negocios/index.html', '<!-- Generado por scripts/catalogo.mjs -->\n' + tradePage);
+const urls = ['', 'catalogo/', 'negocios/', ...products.map(href)];
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(url => '  <url><loc>' + origin + url + '</loc></url>').join('\n') + '\n</urlset>\n');
 console.log(products.length + ' fichas · ' + listings.size + ' anuncios únicos · ' + urls.length + ' URL');

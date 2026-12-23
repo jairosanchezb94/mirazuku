@@ -36,7 +36,8 @@ const coleccion = [
       }
     ],
     illustration: true,
-    cover: '~trio-lapiceros'
+    cover: '~trio-lapiceros',
+    personaliza: 'Figura y colores'
   },
   {
     id: 'jarrones',
@@ -49,7 +50,7 @@ const coleccion = [
     models: [
       {
         name: 'Alba',
-        note: '15 cm de alto. Cuerpo en forma de gota y boca estrecha.',
+        note: '15 cm de alto. Cuerpo en forma de gota y boca estrecha.',
         images: [
           [ 'studio-alba', 'Jarrón Alba en coral' ],
           [ 'studio-jarrones', 'Brisa, Luna y Alba en turquesa, arena y coral', false ]
@@ -58,7 +59,7 @@ const coleccion = [
       },
       {
         name: 'Luna',
-        note: '21 cm de alto. La forma más ancha y redondeada de la colección.',
+        note: '21 cm de alto. La forma más ancha y redondeada de la colección.',
         images: [
           [ 'studio-luna', 'Jarrón Luna en color arena' ],
           [ '~ig-luna', 'Jarrón Luna impreso en color arena' ],
@@ -68,7 +69,7 @@ const coleccion = [
       },
       {
         name: 'Brisa',
-        note: '24 cm de alto. Cuello largo para una flor o unas ramas.',
+        note: '24 cm de alto. Cuello largo para una flor o unas ramas.',
         images: [
           [ 'studio-brisa', 'Jarrón Brisa en turquesa' ],
           [ 'studio-jarrones', 'Brisa, Luna y Alba en turquesa, arena y coral', false ]
@@ -76,7 +77,8 @@ const coleccion = [
         giro: 'brisa'
       }
     ],
-    cover: 'studio-jarrones'
+    cover: 'studio-jarrones',
+    personaliza: 'Color e interior para usarlo con agua'
   },
   {
     id: 'pareja',
@@ -92,7 +94,8 @@ const coleccion = [
       [ '~helados', 'Pareja de helados en rosa y azul que encajan entre sí', false ]
     ],
     illustration: true,
-    cover: '~ig-pareja'
+    cover: '~ig-pareja',
+    personaliza: 'Doce parejas de diseños'
   },
   {
     id: 'torii',
@@ -106,7 +109,7 @@ const coleccion = [
       {
         name: 'Alta',
         wall: 'organizador-bolsitas-de-te-giratorio-japones-3d-1321198101',
-        note: '18,6 × 18,6 × 17,4 cm. Unas 28 bolsitas por sección, según el grosor.',
+        note: '18,6 × 18,6 × 17,4 cm. Unas 28 bolsitas por sección, según el grosor.',
         images: [
           [ 'studio-te', 'Casa de té Torii alta con los sobres colocados' ],
           [ '~ig-torii', 'Casa de té alta impresa en negro, rojo y blanco' ],
@@ -117,12 +120,13 @@ const coleccion = [
       {
         name: 'Baja',
         wall: 'organizador-te-giratorio-japones-version-pequena-1321211564',
-        note: '18,6 × 18,6 × 13,4 cm. Unas 20 bolsitas por sección, de hasta 7 × 7 cm.',
+        note: '18,6 × 18,6 × 13,4 cm. Unas 20 bolsitas por sección, de hasta 7 × 7 cm.',
         images: [ [ 'studio-te-baja', 'Casa de té Torii de menor altura' ] ],
         giro: 'te-baja'
       }
     ],
-    cover: 'studio-te'
+    cover: 'studio-te',
+    personaliza: 'Colores'
   },
   {
     id: 'resenas',
@@ -136,14 +140,14 @@ const coleccion = [
       {
         name: 'S',
         wall: 'placa-resenas-google-nfc-y-qr-pequena-mostrador-1319171509',
-        note: '8 × 11,5 cm. Para la caja o un mostrador pequeño.',
+        note: '8 × 11,5 cm. Para la caja o un mostrador pequeño.',
         images: [ [ 'studio-placa-s', 'Placa S con cinco estrellas y código QR de muestra' ] ],
         giro: 'placa-s'
       },
       {
         name: 'M',
         wall: 'placa-resenas-google-nfc---qr-personalizada-1318914548',
-        note: '13 × 14 cm. Se mantiene de pie sobre el mostrador.',
+        note: '13 × 14 cm. Se mantiene de pie sobre el mostrador.',
         images: [
           [ 'studio-placa-m', 'Placa M con marcador NFC y código QR de muestra', false ],
           [ '~placa-perfil', 'Placa M impresa vista de lado, con su pie', 'studio-placa-m-bis' ],
@@ -154,13 +158,14 @@ const coleccion = [
       {
         name: 'L',
         wall: 'placa-resenas-google-nfc-y-qr-grande-escaparate-1319172189',
-        note: '17 × 18 cm. Para la entrada, la barra o el escaparate.',
+        note: '17 × 18 cm. Para la entrada, la barra o el escaparate.',
         images: [ [ 'studio-placa-l', 'Placa L con marcador NFC y código QR de muestra' ] ],
         giro: 'placa-l'
       }
     ],
     defaultModel: 1,
-    cover: 'studio-placa-m'
+    cover: 'studio-placa-m',
+    personaliza: 'Texto, colores y enlace'
   },
   {
     id: 'soportes',
@@ -168,7 +173,7 @@ const coleccion = [
     category: 'Escritorio',
     sub: 'Arcos, Ola o Perlas',
     tags: 'vertical MacBook Air Pro soporte ordenador oficina',
-    description: 'Guarda el portátil cerrado de pie y recupera sitio en la mesa. La ranura mide 18 mm. Si utilizas funda, mide también su grosor.',
+    description: 'Guarda el portátil cerrado de pie y recupera sitio en la mesa. La ranura mide 18 mm. Si utilizas funda, mide también su grosor.',
     reel: 'DgP9W7zK8w4',
     models: [
       {
@@ -204,7 +209,9 @@ const coleccion = [
         giro: 'perlas'
       }
     ],
-    cover: 'studio-soportes'
+    cover: 'studio-soportes',
+    personaliza: 'Modelo y color',
+    note: 'Ranura de 18 mm para el portátil cerrado.'
   },
   {
     id: 'tallo',
@@ -217,7 +224,8 @@ const coleccion = [
     reel: 'DgafGlgKA-b',
     images: [ [ '~marca-flor', 'Rosa roja y cala blanca con nombres en el tallo', false ] ],
     illustration: true,
-    cover: '~marca-flor'
+    cover: '~marca-flor',
+    personaliza: 'Nombre, motivo y colores'
   },
   {
     id: 'domino',
@@ -233,7 +241,8 @@ const coleccion = [
       [ '~domino-duo', 'Dominós de cielo nocturno y sandía en sus cajas', false ]
     ],
     illustration: true,
-    cover: '~ig-domino'
+    cover: '~ig-domino',
+    personaliza: 'Sandía o cielo nocturno'
   },
   {
     id: 'llaveros',
@@ -249,7 +258,8 @@ const coleccion = [
       [ '~maneki', 'Llavero de gato japonés con su anilla', false ]
     ],
     illustration: true,
-    cover: '~llaveros-clasicos'
+    cover: '~llaveros-clasicos',
+    personaliza: 'Nombre, dibujo o logo, y colores'
   },
   {
     id: 'cables',
@@ -262,7 +272,7 @@ const coleccion = [
       {
         name: 'S',
         wall: 'enrollador-de-cables-organizador-pequeno-bolsillo-1319458658',
-        note: '6,4 × 2,4 cm. Para auriculares y cables cortos.',
+        note: '6,4 × 2,4 cm. Para auriculares y cables cortos.',
         images: [
           [ 'studio-cable-s', 'Enrollador pequeño en negro' ],
           [ 'studio-cable-s-bis', 'Ejemplo de uso con cable USB-C' ]
@@ -272,7 +282,7 @@ const coleccion = [
       {
         name: 'M',
         wall: 'enrollador-de-cables-organizador-mediano-cargador-1319459371',
-        note: '7,6 × 3,4 cm. Para el cable del cargador del móvil.',
+        note: '7,6 × 3,4 cm. Para el cable del cargador del móvil.',
         images: [
           [ 'studio-cable-m', 'Enrollador mediano en naranja' ],
           [ 'studio-cable-m-bis', 'Ejemplo de uso con cable USB-C' ]
@@ -282,7 +292,7 @@ const coleccion = [
       {
         name: 'L',
         wall: 'enrollador-de-cables-organizador-grande-portatil-1319459867',
-        note: '9,6 × 4,2 cm. Para cables largos, como el del portátil.',
+        note: '9,6 × 4,2 cm. Para cables largos, como el del portátil.',
         images: [
           [ 'studio-cable-l', 'Enrollador grande en violeta' ],
           [ 'studio-cable-l-bis', 'Ejemplo de uso con cable USB-C' ]
@@ -291,7 +301,8 @@ const coleccion = [
       }
     ],
     defaultModel: 1,
-    cover: 'studio-cable-m'
+    cover: 'studio-cable-m',
+    personaliza: 'Color y símbolo'
   },
   {
     id: 'mandos',
@@ -327,7 +338,8 @@ const coleccion = [
         giro: 'torre'
       }
     ],
-    cover: 'studio-torre'
+    cover: 'studio-torre',
+    personaliza: 'Frontal intercambiable'
   },
   {
     id: 'mesa',
@@ -335,13 +347,15 @@ const coleccion = [
     category: 'Negocios',
     sub: 'Servilletas, cubiertos y NFC',
     tags: 'servilletero hostelería restaurante bar menú soporte carta digital instagram',
-    description: 'Reunimos el servilletero, el cubertero y el acceso a la carta en una sola pieza de 19 × 11 cm. Incluye espacio para dos códigos QR y acceso por NFC.',
+    description: 'Reunimos el servilletero, el cubertero y el acceso a la carta en una sola pieza de 19 × 11 cm. Incluye espacio para dos códigos QR y acceso por NFC.',
     wall: 'soporte-mesa-restaurante-servilletero-qr-carta-nfc-1319174035',
     images: [
       [ 'studio-mesa', 'Soporte para servilletas y cubiertos con dos códigos de muestra' ],
       [ 'studio-mesa-bis', 'Parte posterior y huecos del soporte de mesa' ]
     ],
     cover: 'studio-mesa',
+    personaliza: 'Colores, códigos QR y enlaces',
+    note: '19 × 11 cm.',
     giro: 'mesa'
   },
   {
@@ -355,7 +369,8 @@ const coleccion = [
     reel: 'Dg0ahdRKklW',
     images: [ [ '~ig-cajas', 'Cajitas de regalo impresas en amarillo y verde', false ] ],
     illustration: true,
-    cover: '~ig-cajas'
+    cover: '~ig-cajas',
+    personaliza: 'Diseño de la caja y sorpresa'
   },
   {
     id: 'boda',
@@ -367,7 +382,8 @@ const coleccion = [
     wall: 'cartel-de-boda-personalizable-impresion-3d-1320882224',
     images: [ [ '~08_cartel', 'Cartel de boda impreso con mariposas y una dedicatoria', false ] ],
     illustration: true,
-    cover: '~08_cartel'
+    cover: '~08_cartel',
+    personaliza: 'Texto, motivo y colores'
   },
   {
     id: 'tarta',
@@ -382,7 +398,8 @@ const coleccion = [
       [ 'studio-tarta-bis', 'Topper de cumpleaños con nombre y corona' ]
     ],
     illustration: true,
-    cover: 'studio-tarta'
+    cover: 'studio-tarta',
+    personaliza: 'Texto, tema y ancho'
   },
   {
     id: 'lapiz',
@@ -394,7 +411,8 @@ const coleccion = [
     wall: 'topper-para-lapiz-1328942354',
     images: [ [ 'studio-lapiz', 'Lápices con un nombre y pequeñas figuras en el extremo' ] ],
     illustration: true,
-    cover: 'studio-lapiz'
+    cover: 'studio-lapiz',
+    personaliza: 'Nombre o figura'
   },
   {
     id: 'tarjetas',
@@ -410,6 +428,8 @@ const coleccion = [
       [ 'studio-tarjetas-bis', 'Dorso de la tarjeta con QR y usuario de Instagram' ]
     ],
     cover: 'studio-tarjetas',
+    personaliza: 'Logo, colores y enlace',
+    note: '8,5 × 5,4 cm.',
     giro: 'tarjetas'
   },
   {
@@ -425,7 +445,8 @@ const coleccion = [
       [ 'studio-expositor-bis', 'Expositor vacío con filas a dos alturas', false ]
     ],
     illustration: true,
-    cover: '~ig-expositor'
+    cover: '~ig-expositor',
+    personaliza: 'Número y tamaño de los huecos'
   },
   {
     id: 'pastillero',
@@ -440,7 +461,8 @@ const coleccion = [
       [ '~pastillero-abierto', 'Interior del pastillero con divisiones', false ]
     ],
     illustration: true,
-    cover: '~07_pastillero'
+    cover: '~07_pastillero',
+    personaliza: 'Motivo de la tapa'
   },
   {
     id: 'navidad',
@@ -460,7 +482,8 @@ const coleccion = [
       [ '~navidad', 'Figuras de Navidad en una bandeja de madera', false ]
     ],
     illustration: true,
-    cover: '~trio-navidad'
+    cover: '~trio-navidad',
+    personaliza: 'Personajes a elegir'
   },
   {
     id: 'uvas',
@@ -487,7 +510,8 @@ const coleccion = [
       }
     ],
     illustration: true,
-    cover: '~ig-racimo'
+    cover: '~ig-racimo',
+    personaliza: 'Nombre y forma'
   },
   {
     id: 'sobres',
@@ -500,7 +524,8 @@ const coleccion = [
     reel: 'Dgp9pq4K6W5',
     images: [ [ '~tarjetas-navidad', 'Sobres rojo y verde con lazos de colores', false ] ],
     illustration: true,
-    cover: '~tarjetas-navidad'
+    cover: '~tarjetas-navidad',
+    personaliza: 'Ocho motivos navideños'
   },
   {
     id: 'servilleteros',
@@ -508,7 +533,7 @@ const coleccion = [
     category: 'Hogar',
     sub: 'Reno y galleta de jengibre',
     tags: 'mesa servilletas navideños cena navideña',
-    description: 'Un reno con bufanda y una galleta de jengibre para la mesa. Las piezas encajan a presión en la base y admiten servilletas de 33 × 33 cm dobladas.',
+    description: 'Un reno con bufanda y una galleta de jengibre para la mesa. Las piezas encajan a presión en la base y admiten servilletas de 33 × 33 cm dobladas.',
     wall: 'servilleteros-navidenos-3d-1320368834',
     reel: 'DgUrpFJK5l0',
     images: [
@@ -516,7 +541,9 @@ const coleccion = [
       [ 'studio-servilleteros', 'Servilleteros con forma de reno y galleta de jengibre', false ]
     ],
     illustration: true,
-    cover: '~servilletas'
+    cover: '~servilletas',
+    personaliza: 'Diseño y colores',
+    note: 'Para servilletas de 33 × 33 cm dobladas.'
   },
   {
     id: 'llave',
@@ -534,6 +561,7 @@ const coleccion = [
       [ '~llave-ayudante', 'Modelo Ayudante oficial', false ]
     ],
     illustration: true,
-    cover: '~trio-llaves'
+    cover: '~trio-llaves',
+    personaliza: 'Mensaje y personaje'
   }
 ];
