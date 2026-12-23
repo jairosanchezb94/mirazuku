@@ -170,7 +170,7 @@ if (legal) {
   const main = `<main id="contenido" class="wrap legal">
     <h1>Aviso legal y privacidad</h1>
     <h2>Quién está detrás de esta web</h2>
-    <dl><dt>Titular</dt><dd>${esc(titular.nombre)}</dd><dt>Nombre comercial</dt><dd>Mirazuku</dd><dt>NIF</dt><dd>${esc(titular.nif)}</dd><dt>Domicilio</dt><dd>${esc(titular.domicilio)}</dd><dt>Correo</dt><dd><a href="mailto:${mail}">${mail}</a></dd><dt>Teléfono</dt><dd>675 50 46 92</dd></dl>
+    <dl><dt>Titular</dt><dd>${esc(titular.nombre)}</dd><dt>Nombre comercial</dt><dd>Mirazuku</dd><dt>NIF</dt><dd>${esc(titular.nif)}</dd><dt>Domicilio</dt><dd>${esc(titular.domicilio)}</dd><dt>Correo</dt><dd><a href="mailto:${mail}">${mail}</a></dd><dt>WhatsApp</dt><dd><a href="https://wa.me/34675504692" target="_blank" rel="noopener">Escríbenos</a></dd></dl>
     <h2>Qué encontrarás aquí</h2>
     <p>Esta web muestra piezas que diseñamos y fabricamos por encargo. No se compra en ella: pides presupuesto y acordamos contigo el diseño, el precio, el plazo y la entrega antes de empezar.</p>
     <p>Las vistas 3D son orientativas. El color y el acabado de la pieza impresa pueden variar un poco.</p>
