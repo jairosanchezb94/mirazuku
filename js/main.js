@@ -78,6 +78,16 @@ for (const label of ['Todo',...new Set(items.map(item => item[2]))]) {
   filters.append(button);
 }
 const form = document.querySelector('#form');
+const alternative = document.createElement('a');
+alternative.textContent='Enviar desde mi correo';
+alternative.style.cssText='font-size:1rem;text-underline-offset:4px';
+alternative.href='mailto:ventas@mirazuku.es';
+alternative.onclick=()=>{
+  const subject = 'Consulta · '+select.value;
+  const body = form.elements.idea.value+'\n\n'+form.elements.nombre.value+'\n'+form.elements.email.value;
+  alternative.href='mailto:ventas@mirazuku.es?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+};
+form.append(alternative);
 const note = document.querySelector('#form-note');
 form.onsubmit = async event => {
   event.preventDefault();
@@ -89,7 +99,7 @@ form.onsubmit = async event => {
   try {
     const response = await fetch('https://formsubmit.co/ajax/ventas@mirazuku.es',{
       method:'POST', headers:{Accept:'application/json'}, body:new FormData(form),
-      signal:AbortSignal.timeout(60000)
+      signal:AbortSignal.timeout(18000)
     });
     const data = await response.json();
     if (!response.ok || String(data.success)!=='true' || /activat/i.test(data.message)) throw Error();
