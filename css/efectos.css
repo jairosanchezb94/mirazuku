@@ -196,7 +196,10 @@ html.mov .imprime.visto > .boquilla i { animation: mz-pasada calc(var(--tarda) /
    tamaño, la pieza se imprime sobre él y da una vuelta entera. Los tres pasos
    se encienden por turnos. */
 html.mov .giro.vivo { --giro-largo: 140; padding-block: 0; height: calc(100vh - var(--header) + var(--giro-largo) * 1vh); height: calc(100svh - var(--header) + var(--giro-largo) * 1svh) }
-html.mov .giro.vivo .giro-fija { position: sticky; top: var(--header); height: calc(100vh - var(--header)); height: calc(100svh - var(--header)); display: grid; align-items: center }
+html.mov .giro.vivo .giro-fija { position: sticky; top: var(--header); height: calc(100vh - var(--header)); height: calc(100svh - var(--header)); display: grid; align-items: center; visibility: hidden }
+/* El marco no pinta nada y por eso va oculto: si no, Safari en el iPhone tiñe su barra de abajo
+   con el fondo de la pieza y ya no la suelta en toda la página. Lo de dentro se ve igual. */
+html.mov .giro.vivo .giro-caja { position: relative; visibility: visible }
 html.mov .giro.vivo .giro-pieza { max-width: min(560px, 68vh); max-width: min(560px, 68svh) }
 html.mov .giro.vivo .giro-estado { display: block }
 /* Solo cerca de la pantalla: cada una es una capa ya pintada que la gráfica mueve sin volver a dibujar. */

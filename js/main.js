@@ -599,6 +599,8 @@ if (!standalone && !fullCatalog) {
 
 // El botón flotante se retira cuando ya se ven las vías de contacto.
 new IntersectionObserver(([entry]) => $('#chat').classList.toggle('away', entry.isIntersecting), {rootMargin: '0px 0px 60px'}).observe($('#contacto'));
+// Para que en el iPhone el color del pie siga por detrás de la barra de Safari.
+new IntersectionObserver(([entry]) => document.documentElement.classList.toggle('final', entry.isIntersecting)).observe($('footer'));
 
 // Consulta de una pieza concreta o de la selección de guardados.
 const form = $('#form');
