@@ -137,6 +137,11 @@ for (const label of categories) {
     expanded = false;
     savedOnly = false;
     listProducts();
+    // Si lo que había escrito no está en esta categoría, se enseña la categoría entera.
+    if (search.value.trim() && !$('#empty').hidden) {
+      search.value = '';
+      listProducts();
+    }
     // El contenido entra por el lado hacia el que se mueve la pestaña.
     if (step && movement.matches) grid.animate([{opacity: .25, transform: 'translateX(' + step * 22 + 'px)'}, {opacity: 1, transform: 'none'}],
       {duration: 280, easing: 'cubic-bezier(.23,1,.32,1)'});
