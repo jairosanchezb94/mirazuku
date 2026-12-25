@@ -145,6 +145,8 @@ html.mov .imprime.visto > .boquilla i { animation: mz-pasada calc(var(--tarda) /
   .card.fx:nth-child(2n+2 of :not([hidden])), .clip.fx:nth-child(2n+2) { --rango: entry 20% entry 78% }
   .hero.fx { --rango: 60px 820px; transform-origin: 50% 60% }
   .hero-zoom.fx { --rango: 140px 980px }
+  /* Al alejarse, la portada baja unos píxeles: sin esto asomaba bajo la cabecera al ir a «Catálogo». */
+  html.mov .hero ~ #catalogo { scroll-margin-top: -26px }
 }
 /* Dentro de cada marco la foto baja un poco más despacio que la página: da profundidad. */
 .tile, .clip { overflow: clip }
