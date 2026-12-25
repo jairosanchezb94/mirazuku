@@ -108,6 +108,9 @@ let expanded = false;
 let toastTimer;
 const firstPage = fullCatalog ? Infinity : 8;
 const searchTerms = new Map();
+// Cada palabra vale también en singular y en plural: cajas encuentra caja; tulipanes, tulipán, y lápiz, lápices.
+const forms = word => [word.replace(/s$/, ''), word.replace(/es$/, ''), word.replace(/ces$/, 'z'), word.replace(/z$/, 'ces')].filter(form => form.length > 2);
+const has = (text, word) => text.includes(word) || text.split(/[^a-z0-9]+/).some(term => forms(word).includes(term));
 const cards = new Map();
 // Lo de temporada va primero. Fuera de Navidad, sus piezas pasan al final.
 const hoy = new Date();
@@ -159,9 +162,7 @@ function setFavoriteButton(button, item, selected) {
 }
 function listProducts() {
   const query = fold(search.value.trim());
-  // Si ninguna pieza la escribe así, se busca en singular: cajas, tulipanes, girasoles.
-  const known = word => [...searchTerms.values()].some(text => text.includes(word));
-  const words = query.split(/\s+/).map(word => [word, word.replace(/s$/, ''), word.replace(/es$/, '')].find(known) || word);
+  const words = query.split(/\s+/);
   const pageLimit = expanded || savedOnly || category !== 'Todo' || search.value.trim() ? Infinity : firstPage;
   let count = 0;
   let visible = 0;
@@ -169,12 +170,12 @@ function listProducts() {
     const item = byId.get(id);
     const saved = favorites.get(id);
     const show = (!savedOnly || saved) && (category === 'Todo' || item.category === category) &&
-      words.every(word => searchTerms.get(id).includes(word));
+      words.every(word => has(searchTerms.get(id), word));
     card.hidden = !show || count >= pageLimit;
     if (show) count++;
     if (!card.hidden) visible++;
     // Si se busca un diseño por su nombre, la tarjeta lleva directamente a él.
-    const match = query.length > 2 && !savedOnly && item.models ? item.models.findIndex(model => words.every(word => fold(model.name).includes(word))) : -1;
+    const match = query.length > 2 && !savedOnly && item.models ? item.models.findIndex(model => words.every(word => has(fold(model.name), word))) : -1;
     const index = match >= 0 ? match : saved?.[0] ?? item.defaultModel ?? 0;
     card.dataset.model = index;
     card.querySelector('a').href = prefix + pageURL(item, index);

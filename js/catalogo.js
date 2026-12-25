@@ -252,19 +252,19 @@ const coleccion = [
   },
   {
     id: 'corazones',
-    name: 'Corazones de San Valentín',
+    name: 'Cajas de San Valentín',
     category: 'Regalos',
-    sub: 'Cinco diseños con volumen',
-    tags: 'corazón amor aniversario pareja rosas rubí luna árbol de la vida regalo decoración',
-    description: 'Cinco corazones para San Valentín, un aniversario o un martes cualquiera. Elige entre rosas, rubí, fresa y nata, luna o árbol de la vida y dinos en qué colores lo quieres.',
+    sub: 'Cinco diseños en forma de corazón',
+    tags: 'caja cajita corazón amor aniversario pareja rosas rubí luna árbol de la vida regalo decoración',
+    description: 'Cinco cajas en forma de corazón para poner dentro el regalo de San Valentín, de un aniversario o de un martes cualquiera. Elige entre rosas, rubí, fresa y nata, luna o árbol de la vida y dinos en qué colores la quieres.',
     models: [
-      { name: 'Rosas', images: [ [ 'corazon-rosas', 'Corazón rojo con tres rosas caladas' ] ] },
-      { name: 'Rubí', images: [ [ 'corazon-rubi', 'Corazón rojo tallado en facetas como una piedra preciosa' ] ] },
-      { name: 'Fresa y nata', images: [ [ 'corazon-fresa', 'Corazón rosa de borde ondulado con una franja color crema' ] ] },
-      { name: 'Luna', images: [ [ 'corazon-luna', 'Corazón morado con una luna y cinco estrellas en lila' ] ] },
-      { name: 'Árbol de la vida', images: [ [ 'corazon-arbol', 'Corazón granate con un árbol calado de copa y raíces' ] ] }
+      { name: 'Rosas', images: [ [ 'corazon-rosas', 'Caja roja en forma de corazón con tres rosas caladas en la tapa' ] ] },
+      { name: 'Rubí', images: [ [ 'corazon-rubi', 'Caja roja en forma de corazón con la tapa en facetas, como una piedra preciosa' ] ] },
+      { name: 'Fresa y nata', images: [ [ 'corazon-fresa', 'Caja rosa en forma de corazón, de borde ondulado y con una franja color crema' ] ] },
+      { name: 'Luna', images: [ [ 'corazon-luna', 'Caja morada en forma de corazón con una luna y cinco estrellas en lila' ] ] },
+      { name: 'Árbol de la vida', images: [ [ 'corazon-arbol', 'Caja granate en forma de corazón con un árbol calado, de la copa a las raíces' ] ] }
     ],
-    images: [ [ 'corazon-todos', 'Los cinco corazones: luna, árbol de la vida, fresa y nata, rosas y rubí' ] ],
+    images: [ [ 'corazon-todos', 'Las cinco cajas en forma de corazón: luna, árbol de la vida, fresa y nata, rosas y rubí' ] ],
     cover: 'corazon-todos',
     personaliza: 'Diseño y colores'
   },
@@ -589,10 +589,7 @@ const coleccion = [
     models: [
       {
         name: 'Mariposas',
-        images: [
-          [ '~08_cartel', 'Cartel de boda impreso con mariposas y una dedicatoria', 'cartel-mariposas' ],
-          [ 'cartel-mariposas', 'Cartel con mariposas y el texto «Porque sabemos que no es algo que se te ha metido en el ojo»', '~08_cartel' ]
-        ]
+        images: [ [ 'cartel-mariposas', 'Cartel con mariposas y el texto «Porque sabemos que no es algo que se te ha metido en el ojo»' ] ]
       },
       {
         name: 'Hojas',
@@ -607,7 +604,7 @@ const coleccion = [
         images: [ [ 'cartel-varitas', 'Cartel con dos varitas cruzadas y el título «Que ondee el amor»' ] ]
       }
     ],
-    cover: '~08_cartel',
+    cover: 'cartel-mariposas',
     personaliza: 'Texto, motivo y colores'
   },
   {
