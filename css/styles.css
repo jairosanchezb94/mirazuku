@@ -172,6 +172,8 @@ nav a { font-size: 1rem; font-weight: 530; padding: 14px 0 }
 #seleccion span { font-size: .92rem; color: #395954 }
 .toast { z-index: 12; position: fixed; left: 50%; transform: translateX(-50%); bottom: 3vh; padding: 12px 23px; border-radius: 40px; background: var(--ink); color: var(--paper); text-align: center; box-shadow: 0 6px 25px #0001; width: max-content; max-width: 92%; pointer-events: none }
 .toast:empty { display: none }
+/* En el móvil, por encima del botón de WhatsApp para no taparlo. */
+@media (max-width: 720px) { .toast { bottom: calc(86px + env(safe-area-inset-bottom)) } }
 
 /* Taller y estudio */
 #taller { background: #eeeae4 }
@@ -250,7 +252,7 @@ dialog .close:hover { background: var(--cream) }
   #source { top: 8px; bottom: auto; right: 8px; left: auto }
   #compare { bottom: 5px; right: 5px }
 }
-#thumbs { display: flex; gap: 8px; overflow-x: auto; position: relative; padding: 4px; scrollbar-width: thin; scroll-snap-type: x proximity; scroll-behavior: smooth }
+#thumbs { display: flex; gap: 8px; overflow-x: auto; position: relative; padding: 4px; scrollbar-width: thin; scroll-snap-type: x proximity; scroll-padding-inline: 4px; scroll-behavior: smooth }
 #thumbs button { flex: 0 0 60px; height: 60px; border-radius: 16px; overflow: hidden; display: flex; gap: 2px; flex-direction: column; align-items: center; justify-content: center; font-size: .87rem; font-weight: 630; background: var(--paper); scroll-snap-align: start }
 #thumbs button[aria-pressed=true] { outline: 2px solid var(--teal); outline-offset: 2px }
 #thumbs img { width: 100%; height: 100%; object-fit: cover }
@@ -259,19 +261,27 @@ dialog .close:hover { background: var(--cream) }
 .spin #source { bottom: auto; top: 12px }
 #rotation { display: flex; gap: 10px; align-items: center; justify-content: center; position: absolute; bottom: 10px; left: 8%; right: 8%; background: #fffdf6ee; border-radius: 42px; padding: 4px 14px; font-variant-numeric: tabular-nums; font-size: .89rem }
 #rotation input { flex: 1; height: 34px; accent-color: var(--teal); cursor: ew-resize }
-.product-info { padding: clamp(52px, 5vw, 64px) clamp(28px, 3.2vw, 50px) 40px; min-width: 0 }
+.product-info { padding: clamp(52px, 5vw, 64px) clamp(28px, 3.2vw, 46px) 40px; min-width: 0 }
 .product-info .eyebrow { margin-bottom: 12px }
 #productTitle { font-size: clamp(2rem, 3vw, 2.85rem) }
 #description { color: #474f50; font-size: 1.075rem; line-height: 1.56; margin-top: 20px }
 #models { flex-wrap: wrap; gap: 8px; margin-top: 25px }
-#models:empty, #share-note:empty, #datos div:has(dd:empty) { display: none }
+#models:empty, #chosen:empty, #share-note:empty { display: none }
+/* Aparte: un navegador que no conoce :has() descarta la regla entera. */
+#datos div:has(dd:empty) { display: none }
 #models button { border: 1px solid #c9cac4; padding: 10px 17px; min-width: 46px; font-size: .95rem }
+#chosen { margin-top: 24px; font-weight: 640 }
+#chosen::after { content: attr(data-count); margin-left: 10px; font-weight: 450; font-size: .92rem; color: var(--muted) }
+#models.swatches { display: grid; grid-template-columns: repeat(auto-fill, 58px); margin-top: 11px }
+#models.swatches button { min-width: 0; min-height: 0; aspect-ratio: 1; padding: 0; border: 0; border-radius: 15px; overflow: hidden; background: #d9d5cc }
+#models.swatches button[aria-pressed="true"] { outline: 2px solid var(--teal); outline-offset: 2px }
+#models.swatches img { display: block; width: 100%; height: 100% }
 #datos { margin: 24px 0 0; display: grid; gap: 9px; font-size: .97rem }
 #datos div { display: grid; grid-template-columns: 6.6em 1fr; gap: 12px }
 #datos dt { color: var(--muted) }
 #datos dd { margin: 0; font-weight: 520 }
-.product-cta { display: flex; gap: 10px; align-items: center; margin-top: 28px }
-#ask { flex: 1; padding-inline: 16px; gap: 10px }
+.product-cta { display: flex; gap: 8px; align-items: center; margin-top: 28px }
+#ask { flex: 1; padding-inline: 14px; gap: 9px }
 .bookmark { width: 52px; height: 52px; border: 1px solid #cecec7 }
 .product-links { border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 26px; padding-top: 14px }
 .product-links .text-link { font-size: .925rem; gap: 6px }
@@ -323,6 +333,8 @@ dialog .close:hover { background: var(--cream) }
   .product-links { margin-top: 17px; padding-top: 8px; gap: 0 13px }
   #ask { font-size: .94rem }
 }
+/* Móvil apaisado: el menú deja aire al logo. */
+@media (min-width: 841px) and (max-width: 890px) { nav { gap: 14px } nav a { font-size: .9rem } }
 @media (max-width: 840px) {
   .menu { display: inline-flex }
   .tools { gap: 10px }
@@ -420,7 +432,8 @@ dialog .close:hover { background: var(--cream) }
   .product-info { padding: 24px 22px calc(22px + env(safe-area-inset-bottom)) }
   #productTitle { font-size: 1.8rem; letter-spacing: -.045em }
   #description { margin-top: 12px }
-  #models, .product-cta { margin-top: 18px }
+  #models, #chosen, .product-cta { margin-top: 18px }
+  #models.swatches { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); margin-top: 9px }
   .product-info .eyebrow { margin-bottom: 8px; font-size: .67rem }
   #datos { margin-top: 18px; font-size: .94rem }
   #ask { min-height: 48px }
@@ -536,9 +549,9 @@ nav a[aria-current] { color: var(--teal) }
 #chat { position: fixed; z-index: 9; right: max(18px, env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: #25d366; color: #0d2116; box-shadow: 0 4px 18px #0c2b1a38; transition: transform .25s var(--curve), opacity .2s, visibility .2s }
 #chat svg { width: 30px; height: 30px }
 #chat.away { opacity: 0; visibility: hidden; transform: translateY(14px) }
-#whatsapp { padding-inline: 20px; gap: 9px }
+#whatsapp { padding-inline: 14px; gap: 8px }
 @media (hover: hover) { #chat:hover { transform: scale(1.06) } }
-@media (max-width: 970px) {
+@media (max-width: 1030px) {
   .product-cta { display: grid; grid-template-columns: 1fr auto }
   #whatsapp { grid-row: 2; grid-column: 1/-1; min-height: 48px }
 }

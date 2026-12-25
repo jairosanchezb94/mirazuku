@@ -24,9 +24,16 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=f11950b717">
-  <script src="js/catalogo.js?v=4aa17a94a8" defer></script>
-  <script src="js/main.js?v=6a16dc4cd3" defer></script>
+  <link rel="stylesheet" href="css/styles.css?v=6791560785">
+  <link rel="stylesheet" href="css/efectos.css?v=cf6b64d0a2">
+  <!-- entrada -->
+  <link rel="stylesheet" href="css/entrada.css?v=748f498795">
+  <script>/* Entrada: sale al abrir o recargar la portada, no al moverse por la web; se decide antes de pintar (css/entrada.css) */(function(h,d,q,c,p){try{var t=(p.getEntriesByType('navigation')[0]||{}).type||p.navigation.type,r=t=='reload'||t==1,a=t=='back_forward'||t==2,s;try{s=(r||a)&&sessionStorage['mirazuku.sitio']}catch(e){}if(s=='arriba'){/^#[a-z-]+$/.test(location.hash)&&history.replaceState(history.state,'',location.pathname+q);s=0}if(!/[?&]motor=quieto/.test(q)&&!(c&&c.saveData)&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&CSS.supports('width: 1cqw')&&(/[?&]entrada=1/.test(q)||/^(#inicio)?$/.test(location.hash)&&!a&&!s&&(r||d.referrer.indexOf(location.origin+'/')))){h.classList.add('entra');var ya=function(){mzSale=p.now();setTimeout(function(){h.classList.contains('e-va')||h.classList.remove('entra')},2600)};d.hidden?d.addEventListener('visibilitychange',ya,{once:true}):ya()}}catch(e){}})(document.documentElement,document,location.search,navigator.connection,performance)</script>
+  <script src="js/entrada.js?v=676761f8e6" defer></script>
+  <!-- /entrada -->
+  <script src="js/catalogo.js?v=ee0f43f30e" defer></script>
+  <script src="js/main.js?v=820dfea9cb" defer></script>
+  <script src="js/efectos.js?v=ca87a78767" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"Mirazuku","url":"https://mirazuku.es/","logo":"https://mirazuku.es/assets/icons/icon-512.png","email":"ventas@mirazuku.es","description":"Estudio de diseño e impresión 3D por encargo en Málaga.","sameAs":["https://www.instagram.com/mirazuku.es/"]}
   </script>
@@ -59,7 +66,7 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header id="cabecera">
     <div class="wrap bar">
-      <a class="logo" href="#inicio" aria-label="Mirazuku, inicio"><img src="assets/img/lockup-horizontal-color.svg" width="183" height="52" alt="Mirazuku"></a>
+      <a class="logo" href="#inicio" aria-label="Mirazuku, inicio"><img src="assets/img/letras-color.svg" width="183" height="52" alt="Mirazuku"><svg class="mz-logo" viewBox="0 0 240 236" aria-hidden="true" focusable="false" data-firma="Mirazuku"><defs><clipPath id="mz-ring-clip"><path d="M64.32 219.69A113.7 113.7 0 1 1 172.82 19.86C160.95 17.4 148.34 12.52 132.99 10.83A109.95 109.95 0 0 0 69.88 217.26ZM235.45 106.13A115 115 0 0 1 179.2 219.69L176.35 214.76A141 141 0 0 0 235.45 106.13Z"/></clipPath></defs><g class="mz-art" stroke="none"><g class="mz-orbit"><path class="mz-ring" fill="#2A89A3" d="M64.32 219.69A113.7 113.7 0 1 1 172.82 19.86C160.95 17.4 148.34 12.52 132.99 10.83A109.95 109.95 0 0 0 69.88 217.26Z"/><path class="mz-ring-tail" fill="#2A89A3" d="M235.45 106.13A115 115 0 0 1 179.2 219.69L176.35 214.76A141 141 0 0 0 235.45 106.13Z"/><path class="mz-ring-draw fx en-pagina" visibility="hidden" clip-path="url(#mz-ring-clip)" fill="none" stroke="#2A89A3" stroke-width="16" stroke-linecap="butt" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" d="M69.58 219.75 A111.825 111.825 0 1 1 203.23 45.59 C219.64 64.13 235.13 81.37 235.9 106.12 A128 128 0 0 1 176.54 218.17"/></g><g class="mz-robot"><path class="mz-body" fill="#15181B" d="M81.25 213.88C91.35 203.14 101.19 194.22 114.12 188.75C126.63 183.46 141.82 181.96 154.12 188.75C170.16 197.6 165.22 210.69 169.75 222.88C166.29 218.9 156.14 203.55 147.38 198.75C137.11 193.12 123.19 193.62 112.12 197.25C101.7 200.67 89.58 207.55 81.25 213.88Z"/><g class="mz-head"><path class="mz-helmet" fill="#15181B" d="M96.12 182.5C70.99 181.75 58.33 155.41 62.25 133.12C66 111.77 82.86 91.49 102.38 80.75C122.28 69.8 146.22 67.78 167.38 77.25C151.24 72.1 124.95 77.58 108.88 88.5C91.23 100.48 76.74 120.24 74.25 140.38C71.26 164.55 98.49 182.64 96.12 182.5Z"/><g class="mz-face"><path class="mz-visor" fill="#15181B" d="M164.88 85.75C192.58 86.18 200.47 114.67 192.25 137.88C184.64 159.35 161.64 177.16 137.62 174.75C110.96 172.07 99 147.56 109.25 123.38C117.96 102.83 142.66 85.41 164.88 85.75Z"/><g class="mz-ojos"><path class="mz-eye mz-eye-l fx en-pagina" fill="#62C6DA" d="M151.87 125.02A5.71 5.71 0 0 1 163.27 125.02V143.28A5.71 5.71 0 0 1 151.87 143.28Z"/><path class="mz-eye mz-eye-r fx en-pagina" fill="#62C6DA" d="M178.62 119.25A3.89 3.89 0 0 1 186.4 119.25V139.06A3.89 3.89 0 0 1 178.62 139.06Z"/></g></g></g></g><g class="mz-spark-orbit fx en-pagina"><path class="mz-spark fx en-pagina" fill="#62C6DA" d="M202.59 30.556C204.31 38.884 208.614 44.084 215.494 46.156C208.614 48.236 204.31 53.436 202.59 61.756C200.87 53.436 196.566 48.236 189.686 46.156C196.566 44.084 200.87 38.884 202.59 30.556Z"/></g></g></svg></a>
       <nav id="nav" aria-label="Principal">
         <a href="#catalogo">Catálogo</a><a href="negocios/">Para negocios</a><a href="#taller">En el taller</a><a href="#estudio">El estudio</a>
       </nav>
@@ -71,13 +78,13 @@
     </div>
   </header>
   <main id="contenido">
-    <section class="hero" id="inicio" aria-labelledby="titular">
-      <div class="hero-art" id="escaparate">
+    <section class="hero fx en-pagina" id="inicio" aria-labelledby="titular">
+      <div class="hero-art" id="escaparate"><div class="hero-zoom fx en-pagina">
         <img id="scene" src="assets/portada/jarrones-1440.webp" srcset="assets/portada/jarrones-1440.webp 1440w, assets/portada/jarrones-2400.webp 2400w" sizes="(max-width: 720px) 174vw, 95vw" width="1440" height="600" alt="Vista digital de los jarrones Brisa, Luna y Alba en turquesa, arena y coral" fetchpriority="high">
-      </div>
+      </div></div>
       <div class="intro">
         <p class="eyebrow"><svg><use href="#i-layers"/></svg>Impresión 3D en Málaga</p>
-        <h1 id="titular">Tu idea,<br><em>capa a capa.</em></h1>
+        <h1 id="titular">Tu idea,<br><em><span class="capa texto"><span>capa a capa.</span></span></em></h1>
         <p class="lead">Diseñamos y fabricamos por encargo regalos, objetos para casa y piezas para tu negocio.</p>
         <div class="intro-cta">
           <a href="#catalogo" class="btn">Ver catálogo <svg class="down"><use href="#i-arrow"/></svg></a>
@@ -93,7 +100,7 @@
 
     <section class="wrap section" id="catalogo" aria-labelledby="titulo-catalogo">
       <div class="catalog-header">
-        <h2 id="titulo-catalogo">Catálogo<sup id="total">24</sup></h2>
+        <h2 id="titulo-catalogo">Catálogo<sup id="total">29</sup></h2>
         <div class="filters" role="group" aria-label="Categorías"></div>
         <label class="search"><svg><use href="#i-search"/></svg><input id="buscar" type="search" aria-label="Buscar en el catálogo" placeholder="Buscar piezas" maxlength="80" autocomplete="off"></label>
       </div>
@@ -103,143 +110,183 @@
         <button type="button" class="icon-btn" id="leave-saved" aria-label="Volver a todo el catálogo"><svg><use href="#i-close"/></svg></button>
       </div>
       <div id="products">
-        <article class="card" data-id="lapiceros">
+        <article class="card fx" data-id="lapiceros">
           <a class="open-card" href="catalogo/lapiceros/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/lapiceros.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/lapiceros.webp"></div>
             <div class="card-title"><h3>Lapiceros de escritorio</h3></div>
-            <p>Robot, cactus o monstruo</p>
+            <p>Robot, cactus, monstruo o flor</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Lapiceros de escritorio"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="jarrones">
+        <article class="card fx" data-id="jarrones">
           <a class="open-card" href="catalogo/jarrones/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/jarrones.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/jarrones.webp"><span class="gira"><svg aria-hidden="true"><use href="#i-spin"/></svg>Vista 3D</span></div>
             <div class="card-title"><h3>Jarrones en espiral</h3></div>
             <p>Alba, Luna y Brisa</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Jarrones en espiral"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="pareja">
+        <article class="card fx" data-id="flores">
+          <a class="open-card" href="catalogo/flores/">
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/flores.webp"></div>
+            <div class="card-title"><h3>Flores con peana</h3></div>
+            <p>«Te amo» escrito en el tallo</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Flores con peana"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card fx" data-id="pareja">
           <a class="open-card" href="catalogo/pareja/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/pareja.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/pareja.webp"></div>
             <div class="card-title"><h3>Llaveros a juego</h3></div>
-            <p>Dos piezas en una caja</p>
+            <p>Doce parejas que encajan</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Llaveros a juego"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="torii">
+        <article class="card fx" data-id="torii">
           <a class="open-card" href="catalogo/torii/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/torii.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/torii.webp"><span class="gira"><svg aria-hidden="true"><use href="#i-spin"/></svg>Vista 3D</span></div>
             <div class="card-title"><h3>Casa de té Torii</h3></div>
             <p>Giratoria · Dos alturas</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Casa de té Torii"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="resenas">
+        <article class="card fx" data-id="resenas">
           <a class="open-card" href="catalogo/resenas/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/resenas.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/resenas.webp"><span class="gira"><svg aria-hidden="true"><use href="#i-spin"/></svg>Vista 3D</span></div>
             <div class="card-title"><h3>Placas de reseñas</h3></div>
             <p>QR y NFC · Tres tamaños</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Placas de reseñas"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="soportes">
+        <article class="card fx" data-id="corazones">
+          <a class="open-card" href="catalogo/corazones/">
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/corazones.webp"></div>
+            <div class="card-title"><h3>Corazones de San Valentín</h3></div>
+            <p>Cinco diseños con volumen</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Corazones de San Valentín"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card fx" data-id="soportes">
           <a class="open-card" href="catalogo/soportes/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/soportes.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/soportes.webp"><span class="gira"><svg aria-hidden="true"><use href="#i-spin"/></svg>Vista 3D</span></div>
             <div class="card-title"><h3>Soportes de portátil</h3></div>
             <p>Arcos, Ola o Perlas</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Soportes de portátil"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="tallo">
+        <article class="card fx" data-id="tallo">
           <a class="open-card" href="catalogo/tallo/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/tallo.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/tallo.webp"></div>
             <div class="card-title"><h3>Marcasitios Tallo</h3></div>
             <p>Un nombre para cada invitado</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Marcasitios Tallo"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="domino">
+        <article class="card fx" data-id="marcasitios">
+          <a class="open-card" href="catalogo/marcasitios/">
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/marcasitios.webp"></div>
+            <div class="card-title"><h3>Marcasitios con nombre</h3></div>
+            <p>Con base, en cartel o para la copa</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Marcasitios con nombre"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card fx" data-id="domino">
           <a class="open-card" href="catalogo/domino/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/domino.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/domino.webp"></div>
             <div class="card-title"><h3>Dominó temático</h3></div>
             <p>28 fichas y caja deslizante</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Dominó temático"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="llaveros">
+        <article class="card fx" data-id="llaveros">
           <a class="open-card" href="catalogo/llaveros/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/llaveros.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/llaveros.webp"></div>
             <div class="card-title"><h3>Llaveros personalizados</h3></div>
             <p>Nombres, dibujos o logotipos</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Llaveros personalizados"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="cables">
+        <article class="card fx" data-id="cables">
           <a class="open-card" href="catalogo/cables/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/cables.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/cables.webp"><span class="gira"><svg aria-hidden="true"><use href="#i-spin"/></svg>Vista 3D</span></div>
             <div class="card-title"><h3>Enrolladores de cables</h3></div>
             <p>De bolsillo, mediano y grande</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Enrolladores de cables"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="mandos">
+        <article class="card fx" data-id="flores-planas">
+          <a class="open-card" href="catalogo/flores-planas/">
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/flores-planas.webp"></div>
+            <div class="card-title"><h3>Flores planas</h3></div>
+            <p>Caladas o macizas, con «Te amo»</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Flores planas"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card fx" data-id="mandos">
           <a class="open-card" href="catalogo/mandos/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/mandos.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/mandos.webp"><span class="gira"><svg aria-hidden="true"><use href="#i-spin"/></svg>Vista 3D</span></div>
             <div class="card-title"><h3>Soportes para mandos</h3></div>
             <p>Frontal retro intercambiable</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Soportes para mandos"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="mesa">
+        <article class="card fx" data-id="mesa">
           <a class="open-card" href="catalogo/mesa/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/mesa.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/mesa.webp"><span class="gira"><svg aria-hidden="true"><use href="#i-spin"/></svg>Vista 3D</span></div>
             <div class="card-title"><h3>Carta de mesa con QR</h3></div>
             <p>Servilletas, cubiertos y NFC</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Carta de mesa con QR"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="cajas">
+        <article class="card fx" data-id="cajas">
           <a class="open-card" href="catalogo/cajas/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/cajas.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/cajas.webp"></div>
             <div class="card-title"><h3>Cajitas temáticas</h3></div>
             <p>Con sorpresa en el interior</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Cajitas temáticas"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="boda">
+        <article class="card fx" data-id="cubo">
+          <a class="open-card" href="catalogo/cubo/">
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/cubo.webp"></div>
+            <div class="card-title"><h3>Cubo infinito de dos tactos</h3></div>
+            <p>Puntos en unas caras, líneas en otras</p>
+          </a>
+          <button type="button" class="icon-btn save" aria-label="Guardar Cubo infinito de dos tactos"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </article>
+        <article class="card fx" data-id="boda">
           <a class="open-card" href="catalogo/boda/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/boda.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/boda.webp"></div>
             <div class="card-title"><h3>Cartel de boda</h3></div>
             <p>Texto y motivos en relieve</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Cartel de boda"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="tarta">
+        <article class="card fx" data-id="tarta">
           <a class="open-card" href="catalogo/tarta/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/tarta.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/tarta.webp"></div>
             <div class="card-title"><h3>Toppers para tarta</h3></div>
             <p>Nombres, frases y edades</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Toppers para tarta"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="lapiz">
+        <article class="card fx" data-id="lapiz">
           <a class="open-card" href="catalogo/lapiz/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/lapiz.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/lapiz.webp"></div>
             <div class="card-title"><h3>Toppers para lápiz</h3></div>
             <p>Con nombre o figura</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Toppers para lápiz"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="tarjetas">
+        <article class="card fx" data-id="tarjetas">
           <a class="open-card" href="catalogo/tarjetas/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/tarjetas.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/tarjetas.webp"><span class="gira"><svg aria-hidden="true"><use href="#i-spin"/></svg>Vista 3D</span></div>
             <div class="card-title"><h3>Tarjetas de visita</h3></div>
             <p>Acceso con QR y NFC</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Tarjetas de visita"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="expositor">
+        <article class="card fx" data-id="expositor">
           <a class="open-card" href="catalogo/expositor/">
             <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/expositor.webp"></div>
             <div class="card-title"><h3>Expositor de tarjetas</h3></div>
@@ -247,49 +294,49 @@
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Expositor de tarjetas"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="pastillero">
+        <article class="card fx" data-id="pastillero">
           <a class="open-card" href="catalogo/pastillero/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/pastillero.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/pastillero.webp"></div>
             <div class="card-title"><h3>Pastillero de bolsillo</h3></div>
             <p>Tapa abatible personalizable</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Pastillero de bolsillo"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="navidad">
+        <article class="card fx" data-id="navidad">
           <a class="open-card" href="catalogo/navidad/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/navidad.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/navidad.webp"></div>
             <div class="card-title"><h3>Figuras con efecto punto</h3></div>
             <p>Colección de Navidad</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Figuras con efecto punto"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="uvas">
+        <article class="card fx" data-id="uvas">
           <a class="open-card" href="catalogo/uvas/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/uvas.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/uvas.webp"></div>
             <div class="card-title"><h3>Bandeja de las doce uvas</h3></div>
             <p>Personalizada con nombre</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Bandeja de las doce uvas"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="sobres">
+        <article class="card fx" data-id="sobres">
           <a class="open-card" href="catalogo/sobres/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/sobres.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/sobres.webp"></div>
             <div class="card-title"><h3>Sobres de Navidad</h3></div>
             <p>Ocho diseños con lazo</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Sobres de Navidad"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="servilleteros">
+        <article class="card fx" data-id="servilleteros">
           <a class="open-card" href="catalogo/servilleteros/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/servilleteros.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/servilleteros.webp"></div>
             <div class="card-title"><h3>Servilleteros de Navidad</h3></div>
             <p>Reno y galleta de jengibre</p>
           </a>
           <button type="button" class="icon-btn save" aria-label="Guardar Servilleteros de Navidad"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
         </article>
-        <article class="card" data-id="llave">
+        <article class="card fx" data-id="llave">
           <a class="open-card" href="catalogo/llave/">
-            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/llave.webp"></div>
+            <div class="tile"><img class="fx" alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/llave.webp"></div>
             <div class="card-title"><h3>Colgador con llave mágica</h3></div>
             <p>Para Papá Noel y los Reyes</p>
           </a>
@@ -304,6 +351,34 @@
       </div>
     </section>
 
+    <section id="giro" class="giro" aria-labelledby="titulo-giro">
+      <div class="giro-fija">
+        <div class="wrap giro-caja">
+          <div class="giro-pieza" data-fotos="48" data-silueta="22,44 19,59 16,73 13,86 13,87 16,85 17,82 17,82 17,82 17,82 17,82 17,83 17,83 17,83 17,83 17,83 17,82 18,82 19,81 20,80 21,79 22,78 24,76 26,74 28,70 32,66 36,59 45,51">
+            <picture><source media="(max-width: 840px)" srcset="assets/giro/escena/m/fondo.webp"><img src="assets/giro/escena/m/fondo.webp" srcset="assets/giro/escena/m/fondo.webp 680w, assets/giro/escena/g/fondo.webp 1120w" sizes="560px" width="680" height="680" loading="lazy" decoding="async" alt=""></picture>
+            <svg class="giro-boceto" viewBox="0 0 680 680" aria-hidden="true" focusable="false">
+              <path class="papel" d="M314.5 113C314.5 113 295.4 115.2 287.9 116.5C281.5 117.7 275.3 119.3 269.2 121.3C261.5 123.9 250.2 128.2 242 132C234.3 135.6 226.9 139.7 219.9 144.3C212.2 149.3 203.6 155.5 196.1 161.8C188.6 168.1 181 175.6 174.9 182C169.4 187.9 164.3 194.1 159.6 200.6C154.3 208 147.3 219.5 143.1 226.7C139.9 232.1 137.1 237.9 134.6 243.7C131.8 250.1 128.7 258.3 126.4 265.2C124.2 271.7 122.4 278.3 120.9 285C119.3 292.1 117.5 300.1 116.7 307.7C115.8 317.3 114.9 331.1 115 342.8C115.4 371 118.5 453.9 119 476.6C119 477.5 118.6 478.4 118 479C117.4 479.7 116.5 480.3 115.6 480.6C113.3 481.4 107.1 482.7 104.3 483.7C102.3 484.4 100.3 485.2 98.6 486.4C96.5 487.8 93.3 490.7 91.9 492.4C90.9 493.7 90.3 495.3 90.1 497C89.8 499.9 90 507.2 90.1 510C90.2 511.4 90.4 512.8 91 514C91.6 515.3 92.8 516.8 94.1 517.9C104.2 527.2 140.8 560.1 151.9 569.7C154.5 571.9 157.2 574.1 160.4 575.5C164.1 577.1 169.8 578.4 174.5 579.3C179.2 580.2 184 580.7 188.7 580.8C194 580.9 200.5 580.8 206.3 579.9C234.2 575.6 356.4 555.2 356.4 555.2L356.4 555.2C356.4 555.2 536.5 525.5 574 519C576.6 518.6 579.2 517.6 581.4 516.4C583.6 515.2 587.2 511.7 587.2 511.7C587.2 511.7 588.6 498.1 588.8 494.7C588.8 493.5 588.5 492.3 587.9 491.3C587.3 490.1 586 488.5 584.8 487.3C583.1 485.8 580.4 483.6 578 482C574.2 479.6 565.4 475.1 562.1 472.7C560.4 471.4 558.3 467.5 558.3 467.5C558.3 467.5 561.8 361.5 562.1 333.2C562.3 321.3 561.2 307.6 560.1 297.5C559.1 289.1 557 279.8 555.2 272.6C553.7 266.2 551.6 260 549.4 253.9C547.1 247.7 544.5 241.6 541.5 235.7C537.9 228.7 532.1 218.5 527.8 211.9C524.1 206.4 519.9 201.2 515.4 196.3C509.8 190.3 500.7 181.2 494.7 175.9C490 171.8 484.7 168.1 479.4 164.8C473.5 161.1 466 156.8 459.6 153.7C453.5 150.7 447.2 148.2 440.9 145.9C434.2 143.6 426.2 142.6 419.3 139.8C412 136.7 403.5 130.8 396.7 127.6C390.8 124.9 384.7 122.5 378.5 120.8C370.8 118.5 357.5 115.7 350.2 114.3C345.2 113.4 340 113 334.9 112.8C328.9 112.5 314.5 113 314.5 113Z"/>
+              <g><path pathLength="1" d="M117.4 481.2C117.4 481.2 111.3 482.4 108.6 483.1C106.1 483.9 103.2 485 101.4 485.8C100 486.5 98.7 487.3 97.6 488.2C96 489.6 93 492.3 91.8 493.8C91.1 494.7 90.7 495.9 90.7 497.1C90.5 500.2 90.8 509.5 91.1 512.5C91.2 513.4 91.4 514.5 92.1 515.1C103 525.2 144.7 562.7 156.4 572.8C158 574.3 160.2 575.1 162.3 575.9C164.6 576.8 167.5 577.6 170.2 578.2C173.1 578.9 176.5 579.4 179.6 579.8C182.7 580.2 185.8 580.4 188.9 580.5C192.3 580.5 196.2 580.5 199.6 580.3C202.7 580.1 205.8 579.8 208.9 579.3C271 569.2 509.8 529.9 571.9 519.4C575.2 518.8 579.3 517.1 581.4 516.2C582.6 515.8 583.8 515 584.8 514.3C585.7 513.6 586.6 512.6 587.2 511.8C587.7 511 588 510.1 588.1 509.2C588.3 506.2 588.5 494.2 588.5 494.2"/><path pathLength="1" d="M561.1 472.8C561.1 472.8 576.4 481.7 580.7 484.5C582.9 486 585.4 488.7 586.7 489.9C587.3 490.6 587.9 491.3 588.2 492.2C588.4 493.1 588.3 495.5 588.3 495.5C588.3 495.5 586.9 497.8 585.9 498.6C584.8 499.6 582.9 500.6 581.3 501.4C579.4 502.2 576.9 503.3 574.6 503.7C512.8 514 273.4 552.9 210.7 563C206.6 563.7 202.3 564.1 198.3 564.3C194.4 564.5 190.5 564.6 186.6 564.4C182.6 564.2 178.2 563.7 174.5 563.1C171 562.6 167.1 561.7 164.2 560.7C161.5 559.8 158.7 559 156.5 557.3C144.7 547.4 104 511.2 93.1 501.6C92.4 501 91.7 500.1 91.3 499.4C90.9 498.7 90.7 497.1 90.7 497.1"/><path pathLength="1" d="M582.1 485.6L584.3 489.3C584.3 489.3 584.2 490.7 583.9 491.4C583.6 492 583.2 492.8 582.5 493.3C581.3 494.2 578.8 495.9 576.7 496.8C574.3 497.8 571.1 498.7 568.2 499.2C505.9 509.4 265.2 548.1 202.5 558C199.1 558.5 195.5 558.5 192.1 558.5C188.6 558.4 185.1 558.3 181.8 557.9C178.7 557.6 175.3 557.1 172.5 556.5C169.9 555.9 167 555.1 164.8 554.2C162.7 553.3 160.6 552.3 158.9 550.9C154.2 547.1 136.6 531.4 136.6 531.4"/><path pathLength="1" d="M569.7 482.6C569.7 482.6 570.7 484 570.9 484.8C571.2 485.7 571.3 487.1 571.2 488C571.1 488.8 570.8 489.5 570.3 490.1C569.6 491 568.5 492.5 567.3 493.2C565.3 494.5 561.5 496.5 558.4 497.6C555.2 498.8 551.7 499.7 548.2 500.3C491.2 509.5 274.7 544.4 216.4 553.3C210.6 554.2 204.5 553.9 198.7 553.8C193 553.6 187 553 181.8 552.2C177 551.5 171.6 550.2 167.6 548.8C164.1 547.6 160 545.6 157.6 544C155.9 542.9 154.2 540.8 153.4 539.5C152.8 538.4 152.6 536.9 152.6 535.9C152.6 535 152.7 534.1 153.2 533.5C155.7 530.3 167.2 517.1 167.2 517.1"/><path pathLength="1" d="M157.4 528.1L136.6 531.4L133.8 534.6L114.8 517.9L166.2 510.1"/><path pathLength="1" d="M557.5 468.7L558.3 472.3C558.3 472.3 556.7 475.1 555.4 476.1C554.1 477.2 552.2 478.1 550.4 478.7C548 479.6 544.4 480.7 541.2 481.2C485.9 490.1 274 523.4 218.5 532C215.1 532.5 211.7 532.7 208.3 532.9C204.8 533 201.2 533 197.8 532.8C194.5 532.6 191 532.3 187.9 531.8C185 531.3 181.9 530.7 179.3 529.9C177 529.2 174.4 528.3 172.6 527.3C171 526.5 169.2 525.3 168.1 524.2C167.2 523.3 166.3 520.8 166.3 520.8L167.2 517.2"/><path pathLength="1" d="M496.3 478.4C496.3 478.4 502.3 480.1 505.4 480.6C508.9 481.2 513.3 481.7 517.3 481.9C521.4 482.2 525.5 482.2 529.6 481.9C533.8 481.6 539 480.9 542.5 480.2C545.1 479.7 548.1 478.7 550.3 477.7C552 476.9 554 475.6 555.1 474.6C555.9 473.8 556.3 472.8 556.7 471.8C557.2 470.4 558.1 468 558.2 466C559 442.6 561.2 356 561.7 331.4C561.9 326.9 561.8 322.5 561.6 318.1C561.3 312.6 560.8 305 560 298.8C559.2 292.8 557.9 285.9 556.9 280.8C556 276.6 555.1 272.4 553.8 268.2C552.3 263.2 549.7 255.9 547.7 250.9C546.1 246.6 544.3 242.3 542.3 238.1C540 233.4 536.4 226.6 533.8 222.2C531.7 218.6 529.5 215.1 527 211.7C524 207.6 519.8 202.1 515.9 197.6C512 193.1 507.2 188.2 503.6 184.7C500.7 181.8 497.6 179 494.4 176.4C490.5 173.3 484.5 168.9 480.4 166.1C476.9 163.8 473.4 161.7 469.8 159.7C464.9 157.1 456.1 152.8 451 150.5C447.2 148.8 443.3 147.4 439.3 146.1C434.3 144.5 426.7 142.4 420.7 141.1C415 139.8 408.5 138.9 403.4 138.3C399.2 137.7 394.9 137.3 390.6 137.2C385.2 137.1 376.2 137.2 370.7 137.5C366.3 137.7 361.9 138.1 357.5 138.7C352.3 139.5 344.6 140.8 339.4 142C335 142.9 330.6 144.2 326.3 145.5C321.1 147.2 313.7 149.7 308.1 151.9C302.9 154 297.8 156.4 292.9 158.9C287.3 161.7 279.9 166 274.9 168.9C270.9 171.4 266.9 174 263.1 176.8C258.3 180.3 251 186.2 246.4 190C242.7 193.1 239.1 196.4 235.6 199.8C232.2 203.2 228.8 206.7 225.6 210.4C221.6 214.9 215.4 222.3 211.7 227.1C208.6 231 205.8 235 203.2 239.2C199.9 244.3 195 252.5 192 257.8C189.7 262.1 187.4 266.5 185.4 271C183.3 275.4 181.4 280 179.7 284.6C177.6 290.2 174.5 299 172.7 304.7C171.3 309.3 170.2 314 169.2 318.8C168 324.5 166.3 333.2 165.4 339C164.8 343.7 164.3 348.4 164.1 353.2C163.7 358.9 163.4 366.3 163.5 372.9C163.8 398.8 165.5 484.7 166 508.4C166.1 510.7 166.2 512.9 166.7 515C167.2 517.5 168.2 521.1 169.3 523C170.1 524.5 171.7 525.5 173.2 526.4C175 527.4 177.8 528.4 179.8 529.1C181.4 529.7 183.1 530.1 184.9 530.4C187.7 530.9 192.9 531.8 196.9 532C201.2 532.3 206.2 532.3 210.8 532C215.5 531.7 220.6 531.1 225 530.1C229.3 529.1 234.4 527.3 237.3 525.9C239.3 524.9 241.3 523.6 242.4 521.7C243.7 519.5 244.4 515.1 244.9 512.7C245.2 510.9 245.2 509.1 245.2 507.3C245.1 482 243.8 389.2 244.1 361.1C244.2 353.7 246.2 344.6 247.2 338.9C248 334.8 249 330.8 250.3 326.8C252.2 321.3 255.2 312.4 258.4 305.6C261.5 298.8 265.9 291.2 269.1 285.9C271.6 281.7 274.5 277.6 277.6 273.8C281.4 269 287.1 262.4 292.3 257.2C297.5 252.1 304.3 246.6 309 242.9C312.8 240 316.7 237.3 320.8 235C326 232 333.6 228 340.1 225.3C346.5 222.7 353.4 220.6 359.9 219.1C366.1 217.6 373.9 216.8 378.9 216.2C382.4 215.8 386.1 215.8 389.7 215.8C393.5 215.9 398.5 216.3 401.8 216.7C404.5 216.9 407.2 217.4 409.8 217.9C413 218.6 418.1 219.9 421.3 220.9C423.9 221.6 426.5 222.6 429 223.6C432 224.9 436 226.5 439.2 228.3C443.6 230.9 450.4 234.9 455.4 238.9C460.5 242.9 466.2 248.8 469.5 252.3C471.8 254.6 473.8 257.2 475.7 259.8C477.7 262.6 480 266.1 481.8 269.1C483.4 271.8 485 274.6 486.4 277.5C488 281 490.4 286.7 491.7 290C492.6 292.4 493.5 294.8 494.2 297.3C495.1 300.6 496.4 305.6 497.1 309.8C498 314.5 498.8 320.4 499.2 325.4C499.6 330.1 499.8 334.8 499.7 339.6C499.5 363.7 498 447.4 497.5 470C497.5 471.8 497.3 473.7 497 475.5C496.7 477.3 496 479.9 495.5 481.4C495.1 482.4 494.6 483.4 493.8 484.2C492.6 485.2 490.5 486.6 488.6 487.4C486.5 488.4 483.4 489.3 480.6 489.9C477.8 490.6 474.5 491.1 471.4 491.4C468 491.7 464 491.9 460.2 491.9C456.5 491.8 452.6 491.7 448.9 491.2C444.5 490.6 433.8 488 433.8 488"/><path pathLength="1" d="M243.9 517.3C243.9 517.3 250.1 519.2 252.7 519.8C254.9 520.3 257.1 520.7 259.4 520.9C262.4 521.2 267.1 521.6 270.9 521.6C274.8 521.6 279 521.4 282.6 521.1C285.9 520.7 289.4 520.2 292.4 519.5C295.1 518.9 298.3 517.9 300.4 517.2C301.9 516.6 303.4 516 304.8 515.1C306.2 514.1 308.1 513 309 511.3C310.1 509.2 310.9 504.8 311.3 502.4C311.6 500.6 311.6 498.8 311.6 497.1C311.6 473.8 311.1 387.2 311.2 363C311.2 359.3 311.5 355.5 312.1 351.8C312.6 348.3 313.5 344.6 314.6 341.2C315.6 337.8 316.9 334.5 318.4 331.3C319.8 328.2 321.6 324.9 323.3 322.1C324.8 319.7 326.4 317.3 328.2 315.1C330.2 312.7 332.6 309.9 335 307.5C337.4 305.1 339.9 302.9 342.6 300.9C345.3 298.8 348.2 296.9 351.2 295.2C354.4 293.5 358.7 291.6 362 290.4C364.8 289.4 367.8 288.6 370.8 288.2C374.3 287.6 379.7 287.2 383.1 287.2C385.8 287.2 388.9 287.6 391.2 287.9C393 288.2 394.8 288.6 396.6 289.2C399.1 290.1 403.3 291.4 406.3 293C409.7 294.9 413.7 297.4 416.8 300.2C420 303 423.2 307.1 425.3 309.8C427 311.9 428.4 314.6 429.5 316.7C430.5 318.6 431.4 320.5 432.1 322.6C433.1 325.9 435 332.4 435.8 336.6C436.4 340.4 436.4 344.2 436.4 347.9C436.3 371.8 435.4 456.8 435 479.7C435 481.5 434.8 483.3 434.5 485.2C434.2 487.1 433.6 489.6 433 491.1C432.6 492.2 432 493.2 431.1 494C429.9 495 427.7 496.6 425.7 497.3C422.7 498.4 416.8 500 412.9 500.7C409.5 501.4 406 501.6 402.6 501.7C399 501.9 395.2 502 391.5 501.7C386.9 501.3 374.8 499.3 374.8 499.3"/><path pathLength="1" d="M114.8 517.9L117.5 514.7C117.5 514.7 132.8 514.1 138.9 511.4C144.8 508.8 150.2 501.5 153.6 498.8C155.3 497.5 157.2 496.4 159.1 495.4C161.1 494.4 165.7 492.5 165.7 492.5"/><path pathLength="1" d="M117.5 514.7C117.5 514.7 99.8 499.5 96 495.7C95.2 494.9 94.9 492.3 94.9 492.3L97 488.8"/><path pathLength="1" d="M138.9 511.4C138.9 511.4 131.2 510.5 127.7 509.7C124.4 509 120.7 507.9 117.8 506.9C115.3 505.9 112.6 504.5 110.7 503.2C109.2 502.1 107.6 500.3 106.9 499C106.3 498.1 106.2 496.8 106.3 495.7C106.4 494.6 107 493.4 107.7 492.4C110 489.5 120.2 478 120.2 478"/><path pathLength="1" d="M310.3 507C310.3 507 316.5 508.9 319 509.4C321.2 509.9 323.5 510.3 325.7 510.5C328.7 510.8 333.4 511.2 337.2 511.2C341 511.2 345.2 511 348.7 510.7C351.9 510.4 355.2 509.9 358.2 509.2C361.1 508.5 364.4 507.5 366.8 506.5C368.8 505.7 371.2 504.2 372.5 503.2C373.4 502.4 374.2 501.4 374.5 500.3C375.2 497.9 376.3 492.9 376.4 489.1C376.8 465.1 377 356.2 377 356.2"/><path pathLength="1" d="M165.7 491.8C165.7 491.8 152.2 492.4 146.5 492.1C141.4 491.7 134.9 490.4 131.4 489.6C129.2 489.1 126.8 488.1 125 487.2C123.5 486.5 121.9 485.4 120.9 484.4C120.1 483.5 119.3 481.2 119.3 481.2L120.2 478.1"/><path pathLength="1" d="M419.8 140.9C419.8 140.9 411.6 135.8 407.4 133.5C402.8 131.1 396.9 128.4 392.5 126.5C388.8 124.9 385 123.5 381.2 122.2C376.7 120.8 371 119.3 366 118.1C361.1 116.9 356.1 115.9 351.1 115.2C345.8 114.4 339.8 113.8 334.1 113.5C328.4 113.3 322.2 113.4 316.9 113.6C312 113.9 307.1 114.2 302.2 114.9C296.8 115.6 290.4 116.6 284.7 118C278.8 119.3 272 121.4 267 123C262.8 124.3 258.6 125.8 254.5 127.4C250.4 129.1 246.3 130.9 242.3 132.9C237.4 135.3 230.4 139 225.3 142C220.4 144.8 215.7 147.9 211.2 151.2C206.2 154.8 199.6 160.1 195.2 163.8C191.6 166.7 188.2 169.8 184.8 173.1C181.5 176.3 178.2 179.7 175.2 183.2C171.3 187.6 165.4 194.6 161.8 199.2C158.9 202.9 156.2 206.8 153.7 210.7C151.1 214.7 148.7 218.7 146.4 222.9C143.6 227.9 139.6 235 136.7 241.2C133.8 247.4 131 254.8 129 260.2C127.4 264.6 125.9 269 124.6 273.5C123.3 278 122.2 282.5 121.2 287C120.1 292.5 118.5 300.9 117.7 306.4C117 310.9 116.7 315.5 116.4 320.1C116.1 325.5 115.8 332.7 115.9 339C116.4 363.9 118.4 446.6 119.1 469.4C119.1 471.5 119.3 473.8 119.6 475.6C119.9 477.3 120.4 479.2 120.8 480.4C121.1 481.4 121.6 482.5 122.1 483.3C122.4 483.9 122.9 484.4 123.5 484.8C124.5 485.5 126.4 486.7 127.9 487.4C129.4 488.1 131 488.7 132.7 489.1C136 489.8 142.9 491.2 148.1 491.5C153.6 491.9 165.7 491.2 165.7 491.2"/><path pathLength="1" d="M569.7 482.6L557.5 468.7"/></g>
+            </svg>
+            <div class="capa"><div class="giro-lienzo"><picture><source media="(max-width: 840px)" srcset="assets/giro/escena/m/00.webp"><img src="assets/giro/escena/m/00.webp" srcset="assets/giro/escena/m/00.webp 680w, assets/giro/escena/g/00.webp 1120w" sizes="560px" width="680" height="680" loading="lazy" decoding="async" alt="Soporte Arcos en verde agua sobre una peana, en vista 3D"></picture></div></div>
+            <span class="giro-estado" aria-hidden="true"></span>
+            <a class="giro-ficha" href="catalogo/soportes/" data-route="#pieza/soportes/1"><span>Soporte Arcos</span><svg><use href="#i-out"/></svg></a>
+          </div>
+          <div class="giro-texto">
+            <p class="eyebrow"><svg><use href="#i-layers"/></svg>Cómo trabajamos</p>
+            <h2 id="titulo-giro">De tu idea a la pieza</h2>
+            <ol class="giro-pasos">
+              <li><h3>Cuéntanos tu idea</h3><p>Elige una pieza o cuéntanos tu idea. Envíanos las medidas, los colores y la cantidad.</p></li>
+              <li><h3>La ajustamos contigo</h3><p>Ajustamos el modelo contigo antes de imprimir. Podemos cambiar el tamaño y los colores o incorporar tu nombre.</p></li>
+              <li><h3>La imprimimos capa a capa</h3><p>Solemos fabricar cada encargo en 2 a 4 días. Enviamos a toda España.</p></li>
+            </ol>
+            <div class="giro-marcas" aria-hidden="true"><i></i><i></i><i></i></div>
+            <a class="btn" href="#contacto">Pedir presupuesto <svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="taller" class="section" aria-labelledby="titulo-taller">
       <div class="wrap">
         <div class="section-head"><h2 id="titulo-taller">En el taller</h2>
@@ -314,11 +389,12 @@
     </section>
 
     <section id="estudio" class="wrap section studio" aria-labelledby="titulo-estudio">
-      <div class="studio-art" id="figura"><img loading="lazy" src="assets/portada/marca.webp" alt="Diseño del robot de Mirazuku sobre su peana" width="1344" height="1344"></div>
+      <div class="studio-art imprime" id="figura" data-fotos="31"><div class="capa"><img loading="lazy" src="assets/portada/marca.webp" alt="Diseño del robot de Mirazuku sobre su peana" width="1344" height="1344"></div></div>
       <div class="studio-copy" id="nombre">
         <p class="eyebrow">El estudio</p>
         <h2 id="titulo-estudio">Hecho en Málaga</h2>
         <p>En Mirazuku juntamos dos palabras japonesas, <i lang="ja">mirai</i> (futuro) y <i lang="ja">tsukuru</i> (fabricar). Trabajamos pieza a pieza, desde el primer boceto hasta el último ajuste.</p>
+        <p class="origen" aria-hidden="true"><span class="a fx"><b lang="ja">未来</b>mirai</span><span class="mas fx">+</span><span class="b fx"><b lang="ja">作る</b>tsukuru</span></p>
         <div id="proceso">
           <details open><summary>¿Cómo pido una pieza?<svg><use href="#i-plus"/></svg></summary><p>Elige una pieza o cuéntanos tu idea. Envíanos las medidas, los colores y la cantidad. Te respondemos con una propuesta y un presupuesto.</p></details>
           <details><summary>¿Podéis adaptar el diseño?<svg><use href="#i-plus"/></svg></summary><p>Sí. Ajustamos el modelo contigo antes de imprimir. Podemos cambiar el tamaño y los colores o incorporar tu nombre y el logo de tu negocio.</p></details>
@@ -329,10 +405,11 @@
       </div>
     </section>
     <section id="contacto" class="contact" aria-labelledby="titulo-contacto">
+      <div class="sello fx" aria-hidden="true"><img class="fx" src="assets/img/sello-aro.svg" width="148" height="148" alt="" loading="lazy"><img src="assets/img/sello-centro.svg" width="148" height="148" alt="" loading="lazy"></div>
       <div class="wrap section contact-layout">
         <div>
           <p class="eyebrow">Pide presupuesto</p>
-          <h2 id="titulo-contacto">¿Qué tienes <br>en mente?</h2>
+          <h2 id="titulo-contacto" class="imprime"><span class="capa texto"><span>¿Qué tienes <br>en mente?</span></span></h2>
           <p class="lead">Cuéntanos qué necesitas y te escribimos con una propuesta. Si tienes una foto o un boceto, mándanoslo por WhatsApp.</p>
           <div class="contact-links">
             <a class="text-link" href="mailto:ventas@mirazuku.es">ventas@mirazuku.es <svg><use href="#i-out"/></svg></a>
@@ -396,6 +473,7 @@
         <p id="category" class="eyebrow"></p>
         <h2 id="productTitle"></h2>
         <p id="description"></p>
+        <p id="chosen"></p>
         <div id="models" role="group" aria-label="Selecciona modelo"></div>
         <dl id="datos">
           <div><dt>Medidas</dt><dd id="model-note"></dd></div>

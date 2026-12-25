@@ -1,0 +1,44 @@
+/* Mirazuku · la entrada: el robot del logo despierta en el plató de la portada.
+   .entra la pone el script de la cabecera antes de pintar; la coreografía está
+   en js/entrada.js. Si no llega, ese mismo script lo destapa a los 2,6 s. */
+/* El plató vacío: misma luz y mismo recorte que la foto que tapa. El color de fondo
+   tapa los jarrones si el navegador tarda un fotograma en dibujar el plató. */
+html.entra .hero-zoom::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='600'%3E%3ClinearGradient id='a' gradientUnits='userSpaceOnUse' x1='493' y1='-340' x2='905' y2='-624'%3E%3Cstop offset='.270' stop-color='%23b2c6c1'/%3E%3Cstop offset='.344' stop-color='%239ab2ac'/%3E%3Cstop offset='.380' stop-color='%239bb3ad'/%3E%3Cstop offset='.470' stop-color='%23b3c7c2'/%3E%3Cstop offset='.650' stop-color='%23b5c8c4'/%3E%3Cstop offset='.748' stop-color='%23a2b8b3'/%3E%3Cstop offset='.784' stop-color='%23a1b7b2'/%3E%3Cstop offset='.870' stop-color='%23b5c8c4'/%3E%3Cstop offset='1.000' stop-color='%23bbcdca'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%23e1dad1'/%3E%3Cstop offset='.5' stop-color='%23e2dbd2'/%3E%3Cstop offset='1' stop-color='%23e6ded5'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop stop-color='%23e8e1d8'/%3E%3Cstop offset='1' stop-color='%23e4dcd3'/%3E%3C/linearGradient%3E%3ClinearGradient id='d'%3E%3Cstop offset='.45' stop-color='%23d6d1c6' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23d3ccc1' stop-opacity='.75'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23b)' d='M0 0h1440v374H0z'/%3E%3Cpath fill='url(%23c)' d='M0 374h1440v226H0z'/%3E%3Cpath fill='url(%23d)' d='M0 0h1440v600H0z'/%3E%3Cpath fill='url(%23a)' stroke='%23c3d8d4' stroke-width='1.5' d='M886 418V243a277 277 0 0 1 554 0v175z'/%3E%3Cpath fill='%23e9e4da' d='M886 418h554v2H886z'/%3E%3C/svg%3E") 76% 50% / cover #e4dcd3; pointer-events: none }
+html.entra .mz-logo { opacity: 0 }
+/* El titular se imprime seguido, sin escalones, mientras el robot lo mira. */
+html.entra #titular .capa, html.entra #titular .capa > span, html.entra #titular .capa::before { animation-duration: .5s; animation-delay: .12s; animation-timing-function: cubic-bezier(.45,.1,.3,1) }
+
+/* .e-set mide lo mismo que la foto (1440 × 600): todo va en % de ella. */
+.e-escena, .e-escena div, .e-peana::before, .e-peana::after, .e-vuelo div { position: absolute; inset: 0; pointer-events: none }
+.e-escena { container-type: size; overflow: hidden; --firma: "Mirazuku" }
+.e-escena .e-set { --w: max(100cqw, 240cqh); --x: .76; width: var(--w); height: calc(var(--w) / 2.4); left: calc((100cqw - var(--w)) * var(--x)); top: calc(50cqh - var(--w) / 4.8) }
+.e-escena svg, .e-vuelo svg { position: absolute; stroke: none }
+.e-set .e-peana { left: 61.11%; top: 64%; width: 30.56%; height: 30.33%; transform-origin: 50% 100% }
+.e-peana::before, .e-peana::after { content: ''; top: 37.7%; border-radius: 0 0 50% 50% / 0 0 60.5% 60.5%; background: linear-gradient(90deg, #efe7df, #e6dcd0 50%, #cbbfb1) }
+.e-peana::after { inset: 0 0 24.7%; border-radius: 50%; background: linear-gradient(105deg, #e9e1db, #e5e1d8 55%, #dcd5cc) }
+.e-set .e-sombra { left: 68.5%; top: 71.6%; width: 15.8%; height: 6.6%; background: radial-gradient(closest-side, #5b51474d, #5b514700) }
+/* El robot se monta al tamaño mayor que va a tener: solo se encoge, nunca se ve borroso. */
+.e-set .e-pose { left: 55.83%; top: -4.17%; width: 41.11%; height: 97.02% }
+.e-cabeza { transform-origin: 52% 78% }
+.e-parpado { transform-origin: 70.4% 55.9% }
+.e-orbita { transform-origin: 49.78% 50.71% }
+.e-orbita div { transform-origin: 84.38% 19.49% }
+/* La segunda media solapa un pelo a la primera para que no se vea la junta. */
+.e-pose .e-anillo { left: -.22%; top: .7%; height: 101.695% }
+.e-anillo .e-media { --s: 0%; left: calc(50% - .56 * var(--s)); top: -5%; width: 56%; height: 110%; overflow: hidden; transform-origin: var(--s) 50% }
+.e-media + .e-media { --s: .9% }
+.e-anillo .e-gira { left: var(--s); right: auto; width: 100%; overflow: hidden; transform-origin: 0 50% }
+.e-anillo .e-fijo { left: -89.286%; top: 4.545%; width: 178.571%; height: 90.909% }
+.e-fijo svg { inset: 0; width: 100% !important; height: 100% !important }
+.e-set .e-jarron { transform-origin: 50% 100% }
+.e-set .e-j1 { left: 51.74%; top: 11.5%; width: 14.24%; height: 72.33%; background-size: 702.44%; background-position: 60.32% 41.57%; clip-path: polygon(14.1% 98.4%,3.4% 96.5%,0% 94.2%,0% 84.1%,2.4% 81.3%,9.3% 79.5%,19% 78.1%,14.6% 63.6%,14.6% 55.5%,19.5% 41.7%,31.7% 21.4%,34.1% 8.1%,33.7% 3%,32.2% 0.7%,41.5% 0%,55.1% 0%,62.9% 0.7%,62% 8.1%,64.4% 21%,78.5% 41.7%,83.9% 55.5%,83.9% 69.8%,81.5% 77.4%,93.2% 79.5%,98.5% 81.8%,100% 84.1%,100% 94.2%,97.1% 96.5%,85.4% 98.4%,68.8% 99.5%,50.2% 100%,30.7% 99.5%) }
+.e-set .e-j2 { left: 64.24%; top: 27%; width: 21.25%; height: 56.67%; background-size: 470.59%; background-position: 81.57% 62.31%; clip-path: polygon(20.3% 97.6%,15.4% 91.8%,4.9% 75.9%,2% 67.6%,0.3% 58.8%,0% 50%,1.6% 41.2%,4.9% 33.2%,9.2% 25.9%,20.9% 11.5%,23.9% 6.5%,24.2% 2.4%,28.4% 1.2%,40.8% 0%,61.1% 0%,73.5% 0.9%,78.4% 2.4%,78.4% 6.5%,81% 11.2%,92.8% 25.9%,97.1% 33.2%,100% 40.6%,91.2% 53.8%,84.3% 70%,83.7% 78.8%,84.6% 87.6%,86.9% 95.9%,84.3% 97.6%,70.3% 99.4%,50.7% 100%,31% 99.7%) }
+.e-set .e-j3 { left: 81.81%; top: 48.67%; width: 11.04%; height: 42.17%; background-size: 905.66%; background-position: 91.96% 84.15%; clip-path: polygon(39% 0%,65.4% 0%,73% 2.4%,73% 7.9%,76.7% 15%,96.2% 40.7%,100% 52.6%,99.4% 63.2%,91.8% 84.2%,81.8% 97.2%,70.4% 99.2%,49.1% 100%,27.7% 98.8%,17.6% 95.3%,6.3% 78.3%,1.9% 66.4%,0% 54.5%,1.3% 42.7%,6.9% 31.6%,14.5% 20.9%,30.2% 5.5%,31.4% 1.6%) }
+.e-vuelo { position: fixed; z-index: 30; pointer-events: none }
+/* En pantallas pequeñas el botón de WhatsApp cae sobre el anillo: sale cuando el robot aterriza. */
+@media (max-width: 970px) { html.entra #chat { opacity: 0; transform: scale(.7) } }
+@media (max-width: 720px) {
+  html.entra .hero-zoom::before { background-position: 92% 50% }
+  .e-escena .e-set { --x: .92 }
+  .e-escena .e-prota { left: -4.2% }
+}

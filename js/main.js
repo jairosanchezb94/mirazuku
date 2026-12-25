@@ -9,6 +9,9 @@ const photoURL = id => prefix + (id.startsWith('~') ? 'assets/reales/' + id.slic
 const instagramURL = id => 'https://www.instagram.com/mirazuku.es/reel/' + id + '/';
 const fold = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const byId = new Map(coleccion.map(item => [item.id, item]));
+// Las colecciones con más de cuatro diseños se eligen por su foto.
+const wide = item => item.models?.length > 4;
+const swatch = model => (model.images.find(([file]) => !file.startsWith('~')) || model.images[0])[0].replace('~', '');
 const variantName = (item, index) => item.name + (item.models ? ' · ' + item.models[index].name : '');
 const address = (item, index) => '#pieza/' + item.id + (item.models ? '/' + (index + 1) : '');
 function pageURL(item, index) {
@@ -21,7 +24,7 @@ const favorites = new Map();
 try {
   for (const [id, index] of JSON.parse(localStorage.getItem(storageKey) || '[]')) {
     if (byId.has(id) && Number.isInteger(index) && index >= 0 && index < (byId.get(id).models?.length || 1)) {
-      favorites.set(id, index);
+      favorites.set(id, [...(favorites.get(id) || []), index]);
     }
   }
 } catch { /* La selección sigue disponible en memoria si no hay almacenamiento. */ }
@@ -72,14 +75,20 @@ const scenes = [
   ['te', 'torii', 'Casa de té Torii', 'Vista digital de la casa de té giratoria con sobres de infusiones']
 ];
 let currentScene = 0;
+// Con movimiento, la foto anterior se retira por capas (js/efectos.js). Sin él, el cambio es directo.
+const cambiaFoto = (img, cambia) => window.mzEfectos?.imprime ? mzEfectos.imprime(img, cambia) : cambia();
 function changeScene(step) {
   currentScene = (currentScene + scenes.length + step) % scenes.length;
   const [file, id, label, alt] = scenes[currentScene];
   const base = 'assets/portada/' + file;
   const img = $('#scene');
-  img.alt = alt;
-  img.srcset = base + '-1440.webp 1440w, ' + base + '-2400.webp 2400w';
-  img.src = base + '-1440.webp';
+  const srcset = base + '-1440.webp 1440w, ' + base + '-2400.webp 2400w';
+  const show = () => {
+    img.alt = alt;
+    img.srcset = srcset;
+    img.src = base + '-1440.webp';
+  };
+  cambiaFoto(img, show);
   $('#featured').href = '#pieza/' + id;
   $('#featured span').textContent = label;
 }
@@ -104,14 +113,15 @@ const cards = new Map();
 const hoy = new Date();
 const dia = (hoy.getMonth() + 1) * 100 + hoy.getDate();
 const navidad = ['uvas', 'llave', 'navidad', 'sobres', 'servilleteros'];
-const temporada = dia >= 1101 || dia <= 105 ? navidad.slice(0, 3) : dia <= 214 ? ['pareja', 'tallo'] : dia <= 630 ? ['tallo', 'boda', 'tarta'] : [];
+const temporada = dia >= 1101 || dia <= 105 ? navidad.slice(0, 3) : dia <= 214 ? ['corazones', 'flores', 'pareja', 'flores-planas'] :
+  dia <= 630 ? ['tallo', 'marcasitios', 'boda', 'tarta'] : [];
 const puesto = ({id}) => temporada.includes(id) ? temporada.indexOf(id) - 9 : navidad.includes(id) && !temporada.includes('uvas') ? 2 : id === 'jarrones' ? 1 : 0;
 for (const item of [...coleccion].sort((a, b) => puesto(a) - puesto(b))) {
   if (!grid.querySelector('[data-id="' + item.id + '"]')) continue;
   searchTerms.set(item.id, fold([item.name, item.category, item.sub, item.tags, item.description,
     ...(item.models || []).map(model => model.name + ' ' + (model.note || ''))].join(' ')));
   const card = grid.querySelector('[data-id="' + item.id + '"]');
-  card.querySelector('.save').onclick = () => toggleFavorite(item, favorites.get(item.id) ?? item.defaultModel ?? 0);
+  card.querySelector('.save').onclick = () => toggleFavorite(item, Number(card.dataset.model));
   cards.set(item.id, card);
   grid.append(card);
 }
@@ -148,31 +158,43 @@ function setFavoriteButton(button, item, selected) {
   button.title = label;
 }
 function listProducts() {
-  const words = fold(search.value.trim()).split(/\s+/);
+  const query = fold(search.value.trim());
+  // Si ninguna pieza la escribe así, se busca en singular: cajas, tulipanes, girasoles.
+  const known = word => [...searchTerms.values()].some(text => text.includes(word));
+  const words = query.split(/\s+/).map(word => [word, word.replace(/s$/, ''), word.replace(/es$/, '')].find(known) || word);
   const pageLimit = expanded || savedOnly || category !== 'Todo' || search.value.trim() ? Infinity : firstPage;
   let count = 0;
   let visible = 0;
   for (const [id, card] of cards) {
     const item = byId.get(id);
-    const saved = favorites.has(id);
+    const saved = favorites.get(id);
     const show = (!savedOnly || saved) && (category === 'Todo' || item.category === category) &&
       words.every(word => searchTerms.get(id).includes(word));
     card.hidden = !show || count >= pageLimit;
     if (show) count++;
     if (!card.hidden) visible++;
-    const index = favorites.get(id) ?? item.defaultModel ?? 0;
+    // Si se busca un diseño por su nombre, la tarjeta lleva directamente a él.
+    const match = query.length > 2 && !savedOnly && item.models ? item.models.findIndex(model => words.every(word => fold(model.name).includes(word))) : -1;
+    const index = match >= 0 ? match : saved?.[0] ?? item.defaultModel ?? 0;
+    card.dataset.model = index;
     card.querySelector('a').href = prefix + pageURL(item, index);
     card.querySelector('a').dataset.route = address(item, index);
-    card.querySelector('p').textContent = savedOnly && item.models ? item.models[index].name : item.sub;
-    setFavoriteButton(card.querySelector('.save'), item, saved);
+    // Con un diseño concreto en la tarjeta, el nombre y la foto son los suyos.
+    const own = show && item.models && (savedOnly || match >= 0);
+    card.querySelector('p').textContent = own ? (savedOnly && saved || [index]).map(i => item.models[i].name).join(', ') : item.sub;
+    const image = card.querySelector('.tile img');
+    const picture = own ? photoURL(item.models[index].images[0][0]) : prefix + 'assets/mini/' + id + '.webp';
+    if (image.getAttribute('src') !== picture) image.src = picture;
+    setFavoriteButton(card.querySelector('.save'), item, Boolean(saved?.includes(index)));
   }
   for (const btn of $('.filters').children) btn.setAttribute('aria-pressed', !savedOnly && btn.textContent === category);
   moveMark();
   $('#seleccion').hidden = !savedOnly;
   $('#quote-saved').hidden = !favorites.size;
   $('.favorites').setAttribute('aria-pressed', savedOnly);
-  $('.favorites').setAttribute('aria-label', savedOnly ? 'Volver al catálogo' : 'Ver guardados (' + favorites.size + ')');
-  $('#saved-count').textContent = favorites.size;
+  const total = [...favorites.values()].flat().length;
+  $('.favorites').setAttribute('aria-label', savedOnly ? 'Volver al catálogo' : 'Ver guardados (' + total + ')');
+  $('#saved-count').textContent = total;
   $('#saved-count').hidden = !favorites.size;
   if ($('#total')) $('#total').textContent = count;
   $('#empty').hidden = count !== 0;
@@ -184,16 +206,20 @@ function listProducts() {
   $('#resultados').textContent = visible + ' de ' + count + ' resultados.';
 }
 function toggleFavorite(item, index) {
-  const selected = favorites.get(item.id) !== index;
-  if (selected) favorites.set(item.id, index);
+  const list = favorites.get(item.id) || [];
+  const selected = !list.includes(index);
+  const next = selected ? [...list, index] : list.filter(i => i !== index);
+  if (next.length) favorites.set(item.id, next);
   else favorites.delete(item.id);
   let persistent = true;
-  try { localStorage.setItem(storageKey, JSON.stringify([...favorites])); } catch { persistent = false; }
+  try { localStorage.setItem(storageKey, JSON.stringify([...favorites].flatMap(([id, list]) => list.map(i => [id, i])))); } catch { persistent = false; }
   listProducts();
   if (type.value === savedOption.value) syncSelection();
-  const msg = selected ? (persistent ? 'Pieza guardada' : 'Guardada solo durante esta visita') : 'Pieza eliminada de guardados';
+  const name = item.models?.[index].name;
+  const msg = !selected ? (name ? 'Quitado: ' + name : 'Pieza eliminada de guardados') : !persistent ? 'Guardada solo durante esta visita' :
+    name ? 'Guardado: ' + name : 'Pieza guardada';
   if (product.open || (standalone && active?.id === item.id)) {
-    setFavoriteButton($('.bookmark'), item, favorites.get(item.id) === modelIndex);
+    setFavoriteButton($('.bookmark'), item, Boolean(favorites.get(item.id)?.includes(modelIndex)));
     $('#share-note').textContent = msg;
   } else {
     clearTimeout(toastTimer);
@@ -218,7 +244,15 @@ $('#titulo-catalogo').tabIndex = -1;
 $('.favorites').onclick = () => toCatalog(!savedOnly);
 $('#reset').onclick = $('#leave-saved').onclick = () => toCatalog(false);
 document.querySelectorAll('a[href="#catalogo"]').forEach(link => link.addEventListener('click', () => resetList(false, true)));
-search.oninput = () => listProducts();
+search.oninput = () => {
+  listProducts();
+  // Si no hay nada en la categoría abierta, se busca en todo el catálogo.
+  if (search.value.trim() && !$('#empty').hidden && (category !== 'Todo' || savedOnly)) {
+    category = 'Todo';
+    savedOnly = false;
+    listProducts();
+  }
+};
 $('#more').onclick = event => {
   if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   event.preventDefault();
@@ -269,6 +303,7 @@ function comparisonIndex() {
   return file.startsWith('~') ? 0 : gallery.findIndex(([key]) => key.startsWith('~'));
 }
 function displayPhoto(n) {
+  window.mzEfectos?.limpia();
   imageIndex = (n + gallery.length) % gallery.length;
   const [file, alt] = gallery[imageIndex];
   spin = false;
@@ -297,10 +332,12 @@ function setModel(index, updateURL = true) {
   if (slug) $('#wallapop').href = 'https://es.wallapop.com/item/' + slug;
   else $('#wallapop').removeAttribute('href');
   $('#model-note').textContent = model?.note || active.note || '';
+  $('#chosen').textContent = wide(active) ? model.name : '';
+  $('#chosen').dataset.count = wide(active) ? (index + 1) + ' de ' + active.models.length : '';
   $('#share-note').textContent = '';
   $('#whatsapp').href = 'https://wa.me/34675504692?text=' + encodeURIComponent('Hola, me interesa esta pieza: ' + variantName(active, index) +
     '\nhttps://mirazuku.es/' + pageURL(active, index));
-  setFavoriteButton($('.bookmark'), active, favorites.get(active.id) === index);
+  setFavoriteButton($('.bookmark'), active, Boolean(favorites.get(active.id)?.includes(index)));
   for (const [i, el] of [...$('#models').children].entries()) el.setAttribute('aria-pressed', i === index);
   gallery = [...(model?.images || []), ...(active.images || [])];
   spinKey = model?.giro || active.giro || '';
@@ -333,9 +370,13 @@ function openProduct(item, index) {
   if (item.reel) $('#instagram').href = instagramURL(item.reel);
   else $('#instagram').removeAttribute('href');
   $('#models').replaceChildren();
+  $('#models').classList.toggle('swatches', Boolean(wide(item)));
   for (const [i, model] of (item.models || []).entries()) {
     const button = document.createElement('button');
-    button.textContent = model.name;
+    if (wide(item)) {
+      button.title = model.name;
+      button.innerHTML = '<img src="' + prefix + 'assets/muestra/' + swatch(model) + '.webp" alt="' + model.name + '" width="58" height="58" decoding="async">';
+    } else button.textContent = model.name;
     button.onclick = () => setModel(i);
     $('#models').append(button);
   }
@@ -371,9 +412,10 @@ document.addEventListener('click', event => {
   if (standalone) return;
   const link = event.target.closest('a[data-route], a[href^="#pieza/"]');
   if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  // Si el navegador no deja (Safari corta al llegar a cien cambios en diez segundos), el enlace lleva a su página.
+  history.pushState({fromSite: true}, '', link.dataset.route || link.hash);
   event.preventDefault();
   trigger = link;
-  history.pushState({fromSite: true}, '', link.dataset.route || link.hash);
   // La imagen de la tarjeta crece hasta la ficha para no perder el hilo.
   const tile = link.querySelector('.tile');
   if (!tile || !document.startViewTransition || !movement.matches) return route();
@@ -392,7 +434,7 @@ if (!standalone) $('#product .close').onclick = closeProduct;
 $('.bookmark').onclick = () => toggleFavorite(active, modelIndex);
 $('.photo .left').onclick = () => displayPhoto(imageIndex - 1);
 $('.photo .right').onclick = () => displayPhoto(imageIndex + 1);
-compare.onclick = () => displayPhoto(comparisonIndex());
+compare.onclick = () => cambiaFoto(detail, () => displayPhoto(comparisonIndex()));
 swipe($('.photo'), step => { if (!spin) displayPhoto(imageIndex + step); });
 product.onkeydown = event => {
   if (event.target.matches('input') || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -474,11 +516,11 @@ const clips = [
 const clipCovers = {taller: 'portada/figura', te: 'piezas/studio-te-interior', pareja: 'reales/helados', jarrones: 'reales/ig-luna'};
 for (const [file, title, post, summary] of clips) {
   const button = document.createElement('button');
-  button.className = 'clip';
+  button.className = 'clip fx';
   button.setAttribute('aria-label', 'Reproducir · ' + title);
   const base = prefix + 'assets/taller/' + file;
   const poster = prefix + 'assets/' + clipCovers[file] + '.webp';
-  button.innerHTML = '<img loading="lazy" src="' + poster + '" width="640" height="640" alt=""><span>' +
+  button.innerHTML = '<img class="fx" loading="lazy" src="' + poster + '" width="640" height="640" alt=""><span>' +
     icon('play') + '</span><strong>' + title + '</strong>';
   button.onclick = () => {
     $('#video-title').textContent = title;
@@ -508,8 +550,54 @@ for (const dialog of document.querySelectorAll('dialog')) {
   });
 }
 
+// La portada cambia de alto mientras arranca (tarjetas, escena del giro) y, al recargar o volver atrás, el navegador
+// pierde el sitio. Al salir se apunta qué parte se veía y a qué altura; al volver, la página se coloca ahí una sola vez.
+if (!standalone && !fullCatalog) {
+  const placeKey = 'mirazuku.sitio';
+  const parts = [...document.querySelectorAll('main > section')];
+  const topOf = part => part.getBoundingClientRect().top;
+  let waiting = false;
+  const remember = () => {
+    if (waiting) return;
+    const part = scrollY > 4 && parts.filter(section => topOf(section) < innerHeight / 2).pop();
+    // Arriba del todo también se apunta: Safari, si no, recupera un sitio anterior. Lo lee además la entrada (index.html).
+    try { sessionStorage.setItem(placeKey, part ? part.id + ' ' + topOf(part) : 'arriba'); } catch { /* Sin almacenamiento, el navegador la coloca como sepa. */ }
+  };
+  let place = '';
+  try { place = sessionStorage.getItem(placeKey) || ''; } catch { /* Igual que arriba. */ }
+  const [id, top] = place.split(' ');
+  const part = parts.find(section => section.id === id);
+  if ((part || id === 'arriba') && ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type)) {
+    waiting = true;
+    history.scrollRestoration = 'manual';
+    // Si alguien ya está moviendo la página, manda esa persona.
+    const release = () => { waiting = false; };
+    const signs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    signs.forEach(sign => addEventListener(sign, release, {passive: true}));
+    const settle = () => {
+      const y = part ? scrollY + topOf(part) - top : 0;
+      if (waiting && Math.abs(y - scrollY) > 1) scrollTo({top: y, behavior: 'instant'});
+    };
+    // Los demás guiones ya han dado a la página su alto definitivo.
+    document.addEventListener('DOMContentLoaded', settle);
+    // Safari, si la dirección lleva un ancla, se desliza hasta ella nada más cargar: se vigila ese momento.
+    addEventListener('load', () => {
+      settle();
+      addEventListener('scroll', settle);
+      setTimeout(() => {
+        release();
+        removeEventListener('scroll', settle);
+        signs.forEach(sign => removeEventListener(sign, release));
+        history.scrollRestoration = 'auto';
+      }, 400);
+    });
+  }
+  addEventListener('pagehide', remember);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) remember(); });
+}
+
 // El botón flotante se retira cuando ya se ven las vías de contacto.
-new IntersectionObserver(([entry]) => $('#chat').classList.toggle('away', entry.isIntersecting), {rootMargin: '0px 0px -80px'}).observe($('#contacto'));
+new IntersectionObserver(([entry]) => $('#chat').classList.toggle('away', entry.isIntersecting), {rootMargin: '0px 0px 60px'}).observe($('#contacto'));
 
 // Consulta de una pieza concreta o de la selección de guardados.
 const form = $('#form');
@@ -523,7 +611,7 @@ for (const categoryName of categories.slice(1)) {
   const group = document.createElement('optgroup');
   group.label = categoryName;
   for (const item of coleccion.filter(item => item.category === categoryName)) {
-    if (item.models) {
+    if (item.models && !wide(item)) {
       item.models.forEach((model, i) => group.append(new Option(variantName(item, i))));
     } else group.append(new Option(item.name));
   }
@@ -545,8 +633,15 @@ function visitForm() {
   $('#contacto').scrollIntoView();
   $('#f-nombre').focus({preventScroll: true});
 }
+// Una colección grande ocupa una línea en el desplegable. El diseño elegido en su ficha se añade debajo.
+const picked = new Option('');
 $('#ask').onclick = () => {
-  type.value = variantName(active, modelIndex);
+  const name = variantName(active, modelIndex);
+  if (wide(active)) {
+    picked.text = picked.value = name;
+    [...type.options].find(option => option.value === active.name).after(picked);
+  }
+  type.value = name;
   visitForm();
 };
 function syncSelection() {
@@ -556,7 +651,7 @@ function syncSelection() {
     showSummary();
     return;
   }
-  for (const [id, index] of favorites) {
+  for (const [id, list] of favorites) for (const index of list) {
     const line = document.createElement('li');
     line.textContent = variantName(byId.get(id), index);
     selection.append(line);

@@ -37,12 +37,20 @@ for (const p of products) {
     }
   }
   assert(existsSync('assets/mini/' + p.id + '.webp'), 'Falta miniatura ' + p.id);
+  // Misma regla que js/main.js: con más de cuatro diseños, cada uno se elige por su foto.
+  if (p.models?.length > 4) for (const m of p.models) {
+    const key = (m.images.find(([file]) => !file.startsWith('~')) || m.images[0])[0].replace('~', '');
+    assert(existsSync('assets/muestra/' + key + '.webp'), 'Falta la muestra ' + key);
+  }
 }
 // Las tarjetas enlazan a las fichas incluso sin JavaScript. El navegador añade la interacción.
+const giroDe = p => p.models?.[p.defaultModel || 0]?.giro || p.giro;
+// La foto se mueve un poco dentro de su marco, salvo la que lleva importes escritos: esa se ve siempre entera.
+const hondo = p => p.id === 'expositor' ? '' : 'class="fx" ';
 const card = (p, heading) => [
-  '        <article class="card" data-id="' + p.id + '">',
+  '        <article class="card fx" data-id="' + p.id + '">',
   '          <a class="open-card" href="' + href(p) + '">',
-  '            <div class="tile"><img alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/' + p.id + '.webp"></div>',
+  '            <div class="tile"><img ' + hondo(p) + 'alt="" width="640" height="640" loading="lazy" decoding="async" src="assets/mini/' + p.id + '.webp">' + (giroDe(p) ? '<span class="gira"><svg aria-hidden="true"><use href="#i-spin"/></svg>Vista 3D</span>' : '') + '</div>',
   '            <div class="card-title"><' + heading + '>' + esc(p.name) + '</' + heading + '></div>',
   '            <p>' + esc(p.sub) + '</p>',
   '          </a>',
@@ -61,8 +69,13 @@ const index = renderGrid(site).replace(/<span id="legal">[\s\S]*?<\/span>/,
   '<span id="legal">' + (legal ? ' · <a href="legal/">Aviso legal y privacidad</a>' : '') + '</span>');
 assert(index.includes('class="open-card"'));
 write('index.html', index);
+// La entrada del robot es solo de la portada: las demás páginas no la cargan.
+const sinEntrada = index.replace(/  <!-- entrada -->[\s\S]*?<!-- \/entrada -->\n/, '');
+assert(sinEntrada !== index && !sinEntrada.includes('entrada.js'));
 const dialog = index.match(/<dialog id="product"[\s\S]*?<\/dialog>/)[0];
-const hero = index.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
+const hero = index.match(/<section class="hero [\s\S]*?<\/section>/)[0];
+// La escena del giro solo vive en la portada.
+const escena = index.match(/    <section id="giro"[\s\S]*?<\/section>\n\n/)[0];
 
 for (const p of products) {
   const title = esc(p.name) + ' · Mirazuku';
@@ -77,7 +90,8 @@ for (const p of products) {
   };
   const wp = p.models?.filter(m => m.wall) || [];
   const fallbackLinks = wp.length > 1 ? '<noscript><p>Modelos en Wallapop</p>' +
-    wp.map(m => '<a class="text-link" href="https://es.wallapop.com/item/' + m.wall + '">' + esc(m.name) + '</a>').join(' · ') + '</noscript>' : '';
+    wp.map(m => '<a class="text-link" href="https://es.wallapop.com/item/' + m.wall + '">' + esc(m.name) + '</a>').join(' · ') + '</noscript>' :
+    p.models ? '<noscript><p>Diseños: ' + p.models.map(m => esc(m.name)).join(', ') + '.</p></noscript>' : '';
   const panel = dialog
     .replace(/<dialog id="product"[^>]*>\s*<button[^]*?<\/button>/, '<article id="product" aria-labelledby="productTitle">')
     .replace('</dialog>', '</article>')
@@ -91,7 +105,7 @@ for (const p of products) {
     .replace('<a id="wallapop"', '<a id="wallapop" ' + (wall ? 'href="https://es.wallapop.com/item/' + wall + '"' : 'hidden'))
     .replace('<a id="instagram"', '<a id="instagram" ' + (p.reel ? 'href="https://www.instagram.com/mirazuku.es/reel/' + p.reel + '/"' : 'hidden'));
   const bread = '<div class="wrap direct" id="inicio"><a class="text-link return" href="../../catalogo/"><svg class="back"><use href="#i-arrow"/></svg>Todo el catálogo</a>' + panel + '</div>';
-  const html = index
+  const html = sinEntrada
     .replace('<body>', '<body data-piece="' + p.id + '">')
     .replace('<title>Mirazuku · Diseño e impresión 3D en Málaga</title>', '<title>' + title + '</title>')
     .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="' + esc(p.description) + '">')
@@ -104,6 +118,7 @@ for (const p of products) {
     .replace('</head>', '  <script type="application/ld+json">' + JSON.stringify(schema).replaceAll('<','\\u003c') + '</script>\n</head>')
     .replace(dialog, '')
     .replace(hero, bread)
+    .replace(escena, '')
     .replace('class="logo" href="#inicio"', 'class="logo" href="../../"')
     .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/|negocios\/|legal\/)/g, '$1="../../$2');
   mkdirSync(href(p),{recursive:true});
@@ -114,10 +129,14 @@ const itemList = {
   '@context':'https://schema.org', '@type':'ItemList', name:'Catálogo de Mirazuku',
   itemListElement:products.map((p,i) => ({'@type':'ListItem', position:i+1, name:p.name, url:origin + href(p)}))
 };
-const listing = renderGrid(index,'h2')
+const listText = 'Flores, llaveros, lapiceros, toppers para tarta, marcasitios y placas de reseñas impresos en 3D por encargo en Málaga. Elige tu diseño y pide presupuesto.';
+const listing = renderGrid(sinEntrada,'h2')
   .replace('<body>', '<body data-listing id="inicio">')
   .replace(hero, '')
+  .replace(escena, '')
   .replace(/<title>.*?<\/title>/, '<title>Catálogo de impresión 3D · Mirazuku</title>')
+  .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="' + listText + '">')
+  .replace(/<meta property="og:description"[^>]*>/, '<meta property="og:description" content="' + listText + '">')
   .replace('<h2 id="titulo-catalogo">Catálogo<sup id="total">' + products.length + '</sup></h2>', '<h1 id="titulo-catalogo">Catálogo<sup id="total">' + products.length + '</sup></h1>')
   .replace('<link rel="canonical" href="' + origin + '">', '<link rel="canonical" href="' + catalog + '">')
   .replace(/<meta property="og:url"[^>]*>/, '<meta property="og:url" content="' + catalog + '">')
@@ -147,9 +166,10 @@ const steps = `<section class="wrap section steps" aria-labelledby="titulo-pasos
         <li><h3>Lo fabricamos y te lo llevas</h3><p>Solemos tardar de 2 a 4 días. Enviamos a toda España o quedamos en Málaga.</p></li>
       </ol>
     </section>`;
-const tradePage = renderGrid(index, 'h3', trade)
+const tradePage = renderGrid(sinEntrada, 'h3', trade)
   .replace('<body>', '<body data-listing data-negocios id="inicio">')
   .replace(hero, tradeIntro)
+  .replace(escena, '')
   .replace(/<section id="taller"[\s\S]*?<\/section>/, steps)
   .replace(/<title>.*?<\/title>/, '<title>Placas, cartas y tarjetas para negocios · Mirazuku</title>')
   .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="' + tradeText + '">')
@@ -161,6 +181,7 @@ const tradePage = renderGrid(index, 'h3', trade)
   .replace(/<meta property="og:title"[^>]*>/, '<meta property="og:title" content="Tu negocio, a un toque · Mirazuku">')
   .replace(/<meta property="og:description"[^>]*>/, '<meta property="og:description" content="' + tradeText + '">')
   .replace('https://mirazuku.es/assets/portada/estudio.jpg', origin + 'catalogo/resenas/portada.jpg')
+  .replace(/<meta property="og:image:alt"[^>]*>/, '<meta property="og:image:alt" content="Placa de reseñas de Mirazuku con código QR">')
   .replace('class="logo" href="#inicio"', 'class="logo" href="../"')
   .replaceAll(/(href|src)="(assets\/|css\/|js\/|favicon\.ico|site\.webmanifest|catalogo\/|negocios\/|legal\/)/g, '$1="../$2');
 mkdirSync('negocios', {recursive: true});
@@ -188,7 +209,7 @@ if (legal) {
     <h2>Cookies</h2>
     <p>No usamos cookies de publicidad ni de analítica. Si guardas piezas con el corazón, la lista se queda en tu navegador y no nos llega. GitHub Pages aloja la web y puede registrar datos técnicos de la visita, como la dirección IP, por seguridad.</p>
   </main>`;
-  const page = index
+  const page = sinEntrada
     .replace(/<main id="contenido">[\s\S]*?<\/main>/, main)
     .replace(/\n  <dialog[\s\S]*?<\/dialog>(?=\n  <div id="toast")/, '')
     .replace(/\n  <script src="js[^\n]*/g, '')

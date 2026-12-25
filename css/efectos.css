@@ -1,0 +1,277 @@
+/* Mirazuku · movimiento
+   ---------------------------------------------------------------------------
+   Hay dos clases de efecto y ninguna esconde contenido si algo falla.
+
+   1. Atados al scroll (el anillo del logo, la portada, las tarjetas, el sello).
+      Cada uno es una animación de CSS corriente. El navegador que sabe atarla
+      al scroll la mueve él solo, sin JavaScript. En los demás, js/efectos.js
+      deja esa misma animación en pausa y le pone el instante que toca.
+        class="fx"  +  --fx (fotogramas)  +  --rango (tramo de scroll)
+        .en-pagina  mide contra el scroll de toda la página; sin ella, contra
+                    el paso del propio elemento por la pantalla
+      Solo mueven, giran o escalan: a medio camino todo se sigue leyendo.
+
+   2. Impresos «capa a capa» (titulares, escaparate, figura del estudio y foto
+      real de la ficha). Aparecen por franjas de abajo arriba, como sale una
+      pieza de la impresora, una sola vez y a su ritmo. El destello del logo
+      hace de boquilla. Sin JavaScript se ven enteros desde el principio.
+
+   Con «reducir movimiento» no se anima nada. Para probar: ?motor=pintor fuerza
+   el repuesto de JavaScript y ?motor=quieto lo apaga todo. */
+
+/* ── Motor ─────────────────────────────────────────────────────────────────── */
+.fx-regla { position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none }
+/* Lo que se mueve no sirve de ancla: si no, el navegador corrige el scroll y la página da un salto. */
+.fx { overflow-anchor: none }
+.fx.en-pagina { --linea: scroll(root block) }
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    html:not(.pintor):not(.quieto) .fx {
+      animation: var(--fx) auto linear both;
+      animation-timeline: var(--linea, view(block 0px));
+      animation-range: var(--rango, entry 0% cover 30%);
+    }
+    html:not(.pintor):not(.quieto) .mz-ring-draw { visibility: visible }
+  }
+}
+html.pintor .fx { animation: var(--fx) 1s linear both paused }
+html.pintor .mz-ring-draw { visibility: visible }
+
+/* ── Logo: el destello recorre el anillo según avanza la página ────────────── */
+.logo { position: relative; display: block }
+.logo .mz-logo { position: absolute; left: 0; top: 0; width: 29%; height: 100%; overflow: visible; stroke: none; --firma: "Mirazuku" }
+.mz-logo .mz-ring-draw { stroke: var(--aqua); --fx: mz-traza; --rango: 0% 100% }
+.mz-logo .mz-spark-orbit { transform-origin: 119.47px 119.67px; --fx: mz-orbita; --rango: 0% 100% }
+.mz-logo .mz-spark { transform-box: fill-box; transform-origin: center; --fx: mz-derecho; --rango: 0% 100% }
+.mz-logo .mz-eye { --fx: mz-mira; --rango: 0% 100% }
+/* El trazo aguamarina crece desde el destello, que va en cabeza: 0,6601 del trazo = 202,02° de arco. */
+@keyframes mz-traza { from { stroke-dasharray: 0 2; stroke-dashoffset: -.6601 } to { stroke-dasharray: .6601 2; stroke-dashoffset: 0 } }
+@keyframes mz-orbita { to { transform: rotate(-202.02deg) } }
+@keyframes mz-derecho { to { transform: rotate(202.02deg) } }
+/* El robot sigue al destello con la mirada: arriba, a la izquierda y abajo. */
+@keyframes mz-mira {
+  24% { transform: translate(-10px, -5px) }
+  46% { transform: translate(-20px, -4px) }
+  69% { transform: translate(-24px, 2px) }
+  to { transform: translate(-19px, 8px) }
+}
+/* Guiña al cargar y cuando se le pasa el ratón por encima. */
+.mz-logo .mz-ojos, .mz-logo .mz-robot { transform-box: fill-box; transform-origin: center }
+@keyframes mz-guino { 30% { scale: 1 .1 } }
+@keyframes mz-guino2 { 30% { scale: 1 .1 } }
+@keyframes mz-asiente { 40% { translate: 0 6px } }
+@media (prefers-reduced-motion: no-preference) {
+  .mz-logo .mz-ojos { animation: mz-guino .28s 1.2s 2 }
+  @media (hover: hover) {
+    .logo:hover .mz-ojos { animation: mz-guino2 .28s 2 }
+    .logo:hover .mz-robot { animation: mz-asiente .5s var(--curve) }
+  }
+}
+
+/* ── Franjas «capa a capa» ─────────────────────────────────────────────────── */
+/* .capa es una ventana que sube desde abajo y su contenido baja lo mismo, así
+   que el contenido no se mueve del sitio: lo que crece es la parte que se ve.
+   Solo se mueven capas ya pintadas, por eso va a 60 imágenes por segundo. */
+:root { --sube: cubic-bezier(.45, .1, .25, 1) }
+.capa { position: relative; display: block; overflow: clip }
+/* --desde y --hasta acotan la altura en la que está la pieza dentro de la foto. */
+@keyframes mz-capa { from { transform: translateY(var(--desde, 100%)) } to { transform: translateY(var(--hasta, 0%)) } }
+@keyframes mz-contra { from { transform: translateY(calc(-1 * var(--desde, 100%))) } to { transform: translateY(calc(-1 * var(--hasta, 0%))) } }
+@keyframes mz-visible { from, 94% { opacity: 1 } }
+/* La boquilla: la línea que se está depositando y el destello, que va y viene por ella. */
+.boquilla { position: absolute; z-index: 1; inset: 0; opacity: 0; pointer-events: none }
+.boquilla::before { content: ''; position: absolute; left: 0; top: -1px; width: 100%; height: 3px; border-radius: 3px; background: var(--aqua); transform-origin: 0 50%; transform: translateX(calc(var(--izq, 0) * 100%)) scaleX(var(--ancho, 1)) }
+.boquilla::after { content: ''; position: absolute; left: 0; top: 2px; width: 100%; height: 30px; transform-origin: 0 50%; transform: translateX(calc(var(--izq, 0) * 100%)) scaleX(var(--ancho, 1)); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 30' preserveAspectRatio='none'%3E%3Cg fill='%23fff'%3E%3Cpath d='M0 3h9v1H0z' opacity='.6'/%3E%3Cpath d='M0 7h9v1H0z' opacity='.48'/%3E%3Cpath d='M0 11h9v1H0z' opacity='.37'/%3E%3Cpath d='M0 15h9v1H0z' opacity='.27'/%3E%3Cpath d='M0 19h9v1H0z' opacity='.18'/%3E%3Cpath d='M0 23h9v1H0z' opacity='.1'/%3E%3Cpath d='M0 27h9v1H0z' opacity='.05'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100%, linear-gradient(#62c6da73, #62c6da00) }
+.boquilla i { position: absolute; left: calc(var(--izq, 0) * 100%); width: calc(var(--ancho, 1) * 100%); top: -17px; height: 34px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill='%23fff' d='M17 0C18.7 10.6 23.4 15.3 34 17C23.4 18.7 18.7 23.4 17 34C15.3 23.4 10.6 18.7 0 17C10.6 15.3 15.3 10.6 17 0Z'/%3E%3Cpath fill='%2362c6da' d='M17 5C18.2 12.6 21.4 15.8 29 17C21.4 18.2 18.2 21.4 17 29C15.8 21.4 12.6 18.2 5 17C12.6 15.8 15.8 12.6 17 5Z'/%3E%3C/svg%3E") no-repeat 0 50% / 34px }
+@keyframes mz-pasada { to { transform: translateX(calc(100% - 34px)) } }
+/* En los textos basta la línea. La ventana se alarga un poco para no cortar tildes ni rabos. */
+.capa.texto, .capa.texto > span { padding-block: .16em; margin-block: -.16em }
+.capa.texto > span { display: block }
+.capa.texto::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 3px; background: var(--aqua); opacity: 0 }
+
+/* Lo que se imprime al entrar en pantalla. La clase .mov la pone el script: sin él, nada empieza oculto. */
+.imprime { --tarda: .7s; --pasadas: 2 }
+html.mov .imprime:not(.visto) > .capa { transform: translateY(100%) }
+html.mov .imprime:not(.visto) > .capa > * { transform: translateY(-100%) }
+html.mov .imprime.visto > .capa { animation: mz-capa var(--tarda) var(--sube) backwards }
+html.mov .imprime.visto > .capa > * { animation: mz-contra var(--tarda) var(--sube) backwards }
+html.mov .imprime.visto > .capa.texto::before { animation: mz-visible var(--tarda) linear backwards }
+html.mov .imprime.visto > .boquilla { animation: mz-capa var(--tarda) var(--sube) backwards, mz-visible var(--tarda) linear backwards }
+html.mov .imprime.visto > .boquilla i { animation: mz-pasada calc(var(--tarda) / var(--pasadas)) ease-in-out var(--pasadas) alternate }
+
+/* Al cambiar de foto, el calco de la anterior se retira de abajo arriba (lo monta js/efectos.js). */
+.tinta { position: absolute; inset: 0; overflow: hidden; pointer-events: none; --tarda: .62s; --pasadas: 1 }
+.tinta .capa, .tinta img { display: block; width: 100%; height: 100% }
+.tinta.va .capa { animation: mz-retira var(--tarda) var(--sube) both }
+.tinta.va img { animation: mz-aguanta var(--tarda) var(--sube) both }
+.tinta.va .boquilla { animation: mz-capa var(--tarda) var(--sube) both, mz-visible var(--tarda) linear }
+.tinta.va .boquilla i { animation: mz-pasada calc(var(--tarda) / var(--pasadas)) ease-in-out var(--pasadas) alternate }
+@keyframes mz-retira { to { transform: translateY(-100%) } }
+@keyframes mz-aguanta { to { transform: translateY(100%) } }
+
+/* ── Portada ───────────────────────────────────────────────────────────────── */
+/* Travelling de cine: la tarjeta se aleja a la vez que la foto de dentro se acerca. */
+.hero.fx { --fx: mz-aleja; --rango: 0px 720px; transform-origin: 50% 30% }
+.hero-zoom { position: absolute; inset: 0 }
+.hero-zoom.fx { --fx: mz-acerca; --rango: 0px 760px }
+@keyframes mz-aleja { to { transform: translateY(34px) scale(.93) } }
+@keyframes mz-acerca { to { transform: scale(1.16) translateY(3%) } }
+/* Sin desenfoque: detrás solo hay fondo liso y costaba en cada fotograma. */
+.hero-control { backdrop-filter: none; background: #fffcf4f7 }
+#titular .capa, #titular .capa > span { display: inline-block; vertical-align: bottom }
+@media (prefers-reduced-motion: no-preference) {
+  #titular .capa { animation: mz-capa .6s var(--sube) .2s backwards }
+  #titular .capa > span { animation: mz-contra .6s var(--sube) .2s backwards }
+  #titular .capa::before { animation: mz-visible .6s linear .2s backwards }
+}
+
+/* ── Catálogo y taller: las piezas se posan por filas ──────────────────────── */
+@keyframes mz-posa { from { translate: 0 56px; scale: .94 } }
+.card.fx, .clip.fx { --fx: mz-posa; --rango: entry 0% entry 64% }
+@media (min-width: 971px) {
+  .card.fx:nth-child(4n+2 of :not([hidden])), .clip.fx:nth-child(4n+2) { --rango: entry 12% entry 76% }
+  .card.fx:nth-child(4n+3 of :not([hidden])), .clip.fx:nth-child(4n+3) { --rango: entry 24% entry 88% }
+  .card.fx:nth-child(4n+4 of :not([hidden])), .clip.fx:nth-child(4n+4) { --rango: entry 36% entry 100% }
+}
+@media (min-width: 721px) and (max-width: 970px) {
+  .card.fx:nth-child(3n+2 of :not([hidden])) { --rango: entry 14% entry 78% }
+  .card.fx:nth-child(3n+3 of :not([hidden])) { --rango: entry 28% entry 92% }
+  .clip.fx:nth-child(4n+2) { --rango: entry 12% entry 76% }
+  .clip.fx:nth-child(4n+3) { --rango: entry 24% entry 88% }
+  .clip.fx:nth-child(4n+4) { --rango: entry 36% entry 100% }
+}
+@media (max-width: 720px) {
+  .card.fx, .clip.fx { --rango: entry 0% entry 58% }
+  .card.fx:nth-child(2n+2 of :not([hidden])), .clip.fx:nth-child(2n+2) { --rango: entry 20% entry 78% }
+  .hero.fx { --rango: 60px 820px; transform-origin: 50% 60% }
+  .hero-zoom.fx { --rango: 140px 980px }
+}
+/* Dentro de cada marco la foto baja un poco más despacio que la página: da profundidad. */
+.tile, .clip { overflow: clip }
+.tile img.fx, .clip img.fx { --fx: mz-hondo; --rango: cover 0% cover 100% }
+@keyframes mz-hondo { from { translate: 0 -3.4%; scale: 1.08 } to { translate: 0 3.4%; scale: 1.08 } }
+/* El desenfoque bajo el corazón no se nota (el fondo ya es casi opaco) y cuesta en cada fotograma. */
+.save { backdrop-filter: none; background: #fffcf5f4 }
+/* Al pasar el ratón la foto se acerca; al tocar, la tarjeta cede un poco. */
+.tile img { transition-duration: .4s }
+.open-card { transition: scale .25s var(--curve) }
+.open-card:active { scale: .975 }
+/* Las piezas con vista 3D lo dicen. */
+.gira { position: absolute; z-index: 1; left: 11px; bottom: 11px; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px 5px 8px; border-radius: 30px; background: #fffcf5f4; color: var(--teal); font: 640 .74rem/1 var(--display); letter-spacing: .02em; pointer-events: none }
+.gira svg { width: 15px; height: 15px }
+@media (max-width: 720px) {
+  .gira { left: 7px; bottom: 7px; padding: 5px 8px 5px 7px; font-size: .68rem }
+  .gira svg { width: 13px; height: 13px }
+}
+
+/* ── De la idea a la pieza: boceto, impresión y vuelta, con el scroll ───────── */
+.giro { padding-block: clamp(40px, 5vw, 84px) }
+.giro-caja { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8%; align-items: center }
+.giro-pieza { position: relative; aspect-ratio: 1; width: 100%; max-width: 560px; justify-self: center; border-radius: var(--r-card); overflow: hidden; background: #ece6dd; isolation: isolate }
+.giro-pieza picture { display: contents }
+.giro-pieza .capa, .giro-lienzo, .giro-boceto, .giro-pieza img, .giro-pieza canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100% }
+.giro-boceto { fill: none; stroke: var(--teal); stroke-width: 1.7; stroke-linecap: butt; stroke-linejoin: round; transform-origin: 50% 78% }
+.giro-boceto .papel { fill: #fff; fill-opacity: .36; stroke: none }
+.giro-boceto g path { stroke-dasharray: 1 2 }
+.giro-pieza .boquilla i { left: 0; width: 100% }
+.giro-ficha { position: absolute; z-index: 2; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 40px; background: #fffcf4f2; font-size: .88rem; font-weight: 600; box-shadow: 0 3px 14px #2c201012 }
+.giro-ficha svg { width: 15px; height: 15px }
+.giro-ficha:hover { color: var(--teal) }
+.giro-estado { position: absolute; z-index: 2; right: 14px; top: 14px; display: none; contain: strict; width: 116px; height: 30px; line-height: 30px; text-align: center; border-radius: 30px; background: #fffcf4f2; color: var(--teal); font: 640 .78rem/30px var(--display); letter-spacing: .02em; font-variant-numeric: tabular-nums }
+.giro-texto h2 { margin-bottom: clamp(18px, 2.2vw, 34px) }
+.giro-pasos { list-style: none; margin: 0 0 clamp(22px, 2.4vw, 36px); padding: 0; counter-reset: paso }
+.giro-pasos li { counter-increment: paso; position: relative; padding: 16px 0 16px 54px; border-top: 1px solid var(--line) }
+.giro-pasos li:last-child { border-bottom: 1px solid var(--line) }
+.giro-pasos li::before { content: '0' counter(paso); position: absolute; left: 0; top: 17px; color: var(--teal); font: 640 1.02rem/1.3 var(--display); font-variant-numeric: tabular-nums }
+.giro-pasos h3 { margin-bottom: 4px }
+.giro-pasos p { color: var(--muted); max-width: 44ch }
+.giro-marcas { display: none }
+@media (max-width: 840px) {
+  .giro-caja { grid-template-columns: 1fr; gap: 26px }
+  .giro-pieza { max-width: 460px }
+  .giro-pasos li { padding-left: 44px }
+}
+
+/* Con JavaScript y movimiento, la escena se queda fija: el boceto crece hasta su
+   tamaño, la pieza se imprime sobre él y da una vuelta entera. Los tres pasos
+   se encienden por turnos. */
+html.mov .giro.vivo { --giro-largo: 140; padding-block: 0; height: calc(100vh - var(--header) + var(--giro-largo) * 1vh); height: calc(100svh - var(--header) + var(--giro-largo) * 1svh) }
+html.mov .giro.vivo .giro-fija { position: sticky; top: var(--header); height: calc(100vh - var(--header)); height: calc(100svh - var(--header)); display: grid; align-items: center }
+html.mov .giro.vivo .giro-pieza { max-width: min(560px, 68vh); max-width: min(560px, 68svh) }
+html.mov .giro.vivo .giro-estado { display: block }
+/* Solo cerca de la pantalla: cada una es una capa ya pintada que la gráfica mueve sin volver a dibujar. */
+html.mov .giro.cerca :is(.capa, .giro-lienzo, .giro-boceto, .boquilla i), html.mov .giro.cerca .boquilla::before, html.mov .giro.cerca .boquilla::after { will-change: transform }
+html.mov .giro.vivo .giro-pasos li h3, html.mov .giro.vivo .giro-pasos li::before { transition: color .3s }
+html.mov .giro.vivo .giro-pasos li:not(.ahora) h3, html.mov .giro.vivo .giro-pasos li:not(.ahora)::before { color: var(--muted) }
+html.mov .giro.vivo .giro-pasos li::after { content: ''; position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--curve) }
+html.mov .giro.vivo .giro-pasos li.ahora::after { transform: none }
+@media (max-width: 840px) {
+  html.mov .giro.vivo { --giro-largo: 120 }
+  html.mov .giro.vivo .giro-fija { align-items: start; padding-top: 14px }
+  html.mov .giro.vivo .giro-caja { gap: 16px }
+  html.mov .giro.vivo .giro-pieza { max-width: min(100%, 43vh); max-width: min(100%, 43svh) }
+  html.mov .giro.vivo .giro-texto .eyebrow { margin-bottom: 8px }
+  html.mov .giro.vivo .giro-texto h2 { margin-bottom: 12px }
+  /* En el móvil cabe un paso cada vez: se relevan en el mismo hueco. */
+  html.mov .giro.vivo .giro-pasos { display: grid; margin-bottom: 14px }
+  html.mov .giro.vivo .giro-pasos li { grid-area: 1 / 1; padding: 13px 0 4px 44px; border-bottom: 0; opacity: 0; visibility: hidden; transition: opacity .35s var(--curve), visibility 0s .35s }
+  html.mov .giro.vivo .giro-pasos li::before { top: 14px }
+  html.mov .giro.vivo .giro-pasos li.ahora { opacity: 1; visibility: visible; transition: opacity .35s var(--curve) }
+  html.mov .giro.vivo .giro-marcas { display: flex; gap: 6px; margin: 0 0 14px 44px }
+  html.mov .giro.vivo .giro-marcas i { width: 22px; height: 3px; border-radius: 3px; background: var(--line); transition: background .3s }
+  html.mov .giro.vivo .giro-marcas i.ahora { background: var(--teal) }
+}
+@media (max-width: 840px) and (max-height: 700px) {
+  html.mov .giro.vivo .giro-pieza { max-width: min(100%, 36svh) }
+  html.mov .giro.vivo .giro-texto .eyebrow { display: none }
+}
+
+/* ── Estudio y contacto ────────────────────────────────────────────────────── */
+.studio-art { position: relative }
+.studio-art.imprime { --tarda: 1.15s; --pasadas: 3; --desde: 85%; --hasta: 15%; --izq: .18; --ancho: .65 }
+.studio-art .capa, .studio-art .capa img { height: 100% }
+.studio-art .boceto, .studio-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+@media (max-width: 720px) { .studio-art canvas { object-position: center 52% } }
+.origen { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: -8px 0 26px; color: var(--teal); font: 600 .95rem/1.3 var(--display); letter-spacing: .01em }
+.origen b { font-weight: 500; font-size: 1.5rem; letter-spacing: 0; margin-right: 7px; color: var(--ink) }
+.origen span { display: inline-flex; align-items: baseline; white-space: nowrap }
+.origen .mas { color: var(--muted) }
+@keyframes mz-junta-a { from { translate: calc(-1 * var(--hueco, 30px)) 0 } }
+@keyframes mz-junta-b { from { translate: var(--hueco, 30px) 0 } }
+@keyframes mz-cruz { from { rotate: -135deg; scale: .6 } }
+.origen .fx { --rango: entry 20% cover 42% }
+@media (max-width: 720px) { .origen { --hueco: 14px } }
+.origen .a { --fx: mz-junta-a } .origen .b { --fx: mz-junta-b } .origen .mas { --fx: mz-cruz }
+
+.contact { position: relative }
+.sello { position: absolute; z-index: 1; top: clamp(-74px, -5.4vw, -46px); right: max(var(--pad), calc((100% - var(--max)) / 2)); width: clamp(92px, 10.8vw, 148px); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 10px 30px #0c171c33; pointer-events: none }
+.sello img { position: absolute; inset: 0; width: 100%; height: 100% }
+/* Rueda por el borde como una moneda: recorre justo lo que gira (2,4 diámetros son 275°). */
+.sello.fx { --fx: mz-rueda; --rango: cover 0% cover 62% }
+.sello .fx { --fx: mz-gira; --rango: cover 0% cover 62% }
+@keyframes mz-rueda { from { transform: translateX(-240%) } }
+@keyframes mz-gira { from { transform: rotate(-275deg) } }
+
+/* Las preguntas se abren y se cierran con suavidad donde el navegador sabe. */
+#proceso details::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout }
+#proceso details:not([open])::details-content { block-size: 0 }
+#proceso summary svg { transition: transform .3s var(--curve) }
+@media (prefers-reduced-motion: no-preference) {
+  #proceso details::details-content { transition: block-size, content-visibility, display; transition-duration: .32s; transition-timing-function: var(--curve); transition-behavior: allow-discrete }
+}
+
+/* ── Menú, avisos y WhatsApp ───────────────────────────────────────────────── */
+@keyframes mz-asoma { from { opacity: 0; translate: 0 -12px } }
+@keyframes mz-sube { from { opacity: 0; translate: 0 12px } }
+@media (prefers-reduced-motion: no-preference) {
+  #cabecera.open nav { animation: mz-asoma .24s var(--curve) }
+  #toast:not(:empty) { animation: mz-sube .24s var(--curve) }
+}
+/* La cabecera es opaca: el desenfoque se recalculaba en cada fotograma del scroll y casi no se veía. */
+#cabecera { background: var(--paper); backdrop-filter: none }
+dialog::backdrop, #zoom::backdrop { backdrop-filter: none }
+
+/* ── De una página a otra ──────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto }
+}
