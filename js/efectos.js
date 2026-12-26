@@ -266,13 +266,14 @@
       async carga() {
         if (datos || !window.createImageBitmap || (navigator.connection && navigator.connection.saveData)) return;
         datos = [];
+        const de = serie(); // la misma medida para todas: mezcladas, el giro daba saltos
         // Primero una de cada cuatro: con mala cobertura ya hay giro, y se va afinando.
         for (const salto of [4, 2, 1]) {
           await Promise.all(Array.from({ length: Math.ceil(cuantas / salto) }, async (_, k) => {
             const i = k * salto;
             if (datos[i]) return;
             try {
-              const r = await fetch(serie() + String(i).padStart(2, '0') + '.webp', { priority: 'low' });
+              const r = await fetch(de + String(i).padStart(2, '0') + '.webp', { priority: 'low' });
               if (r.ok) datos[i] = await r.blob();
             } catch { /* Sin esa foto se enseña la más cercana. */ }
           }));
@@ -300,9 +301,10 @@
               marco.append(lienzo);
             }
             dibujada = x; una = a; otra = b;
+            const lado = tela.canvas.width;
             tela.globalAlpha = 1;
-            tela.drawImage(a, 0, 0);
-            if (b && b !== a) { tela.globalAlpha = mezcla; tela.drawImage(b, 0, 0); }
+            tela.drawImage(a, 0, 0, lado, lado);
+            if (b && b !== a) { tela.globalAlpha = mezcla; tela.drawImage(b, 0, 0, lado, lado); }
           }
         }
         return va !== meta;
@@ -445,7 +447,13 @@
     // La capa que la imprime recorta la foto, y el navegador, creyendo que no se ve, no la pediría a tiempo.
     new IntersectionObserver(([e]) => { if (e.isIntersecting) foto.loading = 'eager'; }, { rootMargin: '200% 0px' }).observe(giro);
     foto.addEventListener('load', () => { hay = true; pideCuadro(); });
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) pase.carga(); }, { rootMargin: '60% 0px' }).observe(giro);
+    // Chrome no dice qué medida ha elegido hasta que pide la foto: primero ella y después las demás, de la misma medida.
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      foto.loading = 'eager';
+      const ya = () => pase.carga();
+      foto.decode().then(ya, ya);
+    }, { rootMargin: '60% 0px' }).observe(giro);
     new IntersectionObserver(([e]) => {
       giro.classList.toggle('cerca', e.isIntersecting);
       sitio = null;

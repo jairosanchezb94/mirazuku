@@ -287,17 +287,21 @@ dialog .close:hover { background: var(--cream) }
 #models.swatches button[aria-pressed="true"] { outline: 2px solid var(--teal); outline-offset: 2px }
 #models.swatches img { display: block; width: 100%; height: 100% }
 #datos { margin: 24px 0 0; display: grid; gap: 9px; font-size: .97rem }
-#datos div { display: grid; grid-template-columns: 6.6em 1fr; gap: 12px }
-#datos dt { color: var(--muted) }
-#datos dd { margin: 0; font-weight: 520 }
+/* Con la letra del navegador muy grande, cada dato baja a su propio renglón en vez de cortarse. */
+#datos div { display: flex; flex-wrap: wrap; gap: 0 12px }
+#datos dt { flex: 0 0 6.6em; color: var(--muted) }
+#datos dd { flex: 1 1 8em; min-width: 0; margin: 0; font-weight: 520 }
 .product-cta { display: flex; gap: 8px; align-items: center; margin-top: 28px }
 #ask { flex: 1; padding-inline: 14px; gap: 9px }
+@media (min-width: 1031px) { .product-cta { flex-wrap: wrap } #ask { flex: 1 0 auto } }
+/* En los móviles más estrechos o tumbados, al bajar la ficha, la X quedaba encima de un diseño y al tocarlo se cerraba. */
+@media (max-width: 340px), (max-height: 500px) { #product[open] #models.swatches { margin-right: 14px } }
 /* Donde hay sitio, el presupuesto queda a la vista aunque la pieza tenga muchos diseños. Con el móvil tumbado taparía media ficha. */
 @media (min-width: 1031px), (min-width: 721px) and (min-height: 560px) {
   #product[open] .product-cta { position: sticky; bottom: 0; z-index: 1; margin-top: 14px; padding-block: 14px; background: var(--paper); box-shadow: 0 -10px 12px -4px var(--paper) }
   #product[open] .product-links { margin-top: 10px }
   /* Que al pasar con el tabulador nada se quede escondido debajo. */
-  #product[open] .product-layout { scroll-padding-bottom: 145px }
+  #product[open] .product-layout { scroll-padding-bottom: calc(113px + 2rem) }
 }
 .bookmark { width: 52px; height: 52px; border: 1px solid #cecec7 }
 .product-links { border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 26px; padding-top: 14px }

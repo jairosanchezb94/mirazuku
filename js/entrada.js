@@ -155,8 +155,8 @@
     vivas.forEach(an => { an.startTime = cero; });
     fin = setTimeout(recoge, FIN + 40);
   };
-  new PerformanceObserver(arranca).observe({ type: 'paint', buffered: true });
   setTimeout(arranca, 700);
+  try { new PerformanceObserver(arranca).observe({ type: 'paint', buffered: true }); } catch { /* Apagado a mano en algún navegador: arranca el reloj de arriba. */ }
 };
 // En una pestaña abierta en segundo plano, espera a que haya alguien mirando.
 document.hidden ? document.addEventListener('visibilitychange', funcion, { once: true }) : funcion(); }
