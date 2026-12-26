@@ -62,11 +62,11 @@
     let panel = false, ultimo = -1e4, sobre = null, ajena = false;
     const para = () => { cancelAnimationFrame(rueda); rueda = 0; };
     const fondo = () => raiz.scrollHeight - innerHeight;
-    // Una ventana abierta o una caja con scroll propio se mueven como siempre.
+    // Una ventana abierta o una caja con scroll propio se mueven como siempre. Firefox no declara el del cuadro de texto.
     const esAjena = el => {
       if (document.querySelector('dialog[open]')) return true;
       for (; el instanceof Element && el !== document.body; el = el.parentElement) {
-        if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return true;
+        if (el.scrollHeight > el.clientHeight + 1 && (el.tagName === 'TEXTAREA' || /auto|scroll/.test(getComputedStyle(el).overflowY))) return true;
       }
       return false;
     };
@@ -86,6 +86,8 @@
     };
     addEventListener('wheel', e => {
       if (e.defaultPrevented || !e.cancelable || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      // Ampliada con un pellizco, solo el navegador sabe mover la ventana dentro de la página.
+      if (window.visualViewport?.scale > 1.01) return para();
       // El panel táctil da el recorrido exacto, sin redondear a pasos de rueda. Se decide al empezar cada gesto.
       const exacto = e.deltaMode === 0 && (e.wheelDeltaY === -3 * e.deltaY || e.wheelDeltaY === -e.deltaY);
       const empieza = e.timeStamp - ultimo > 300;

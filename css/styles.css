@@ -292,10 +292,12 @@ dialog .close:hover { background: var(--cream) }
 #datos dd { margin: 0; font-weight: 520 }
 .product-cta { display: flex; gap: 8px; align-items: center; margin-top: 28px }
 #ask { flex: 1; padding-inline: 14px; gap: 9px }
-/* En pantallas anchas, el presupuesto queda a la vista aunque la pieza tenga muchos diseños. */
-@media (min-width: 721px) {
+/* Donde hay sitio, el presupuesto queda a la vista aunque la pieza tenga muchos diseños. Con el móvil tumbado taparía media ficha. */
+@media (min-width: 1031px), (min-width: 721px) and (min-height: 560px) {
   #product[open] .product-cta { position: sticky; bottom: 0; z-index: 1; margin-top: 14px; padding-block: 14px; background: var(--paper); box-shadow: 0 -10px 12px -4px var(--paper) }
   #product[open] .product-links { margin-top: 10px }
+  /* Que al pasar con el tabulador nada se quede escondido debajo. */
+  #product[open] .product-layout { scroll-padding-bottom: 145px }
 }
 .bookmark { width: 52px; height: 52px; border: 1px solid #cecec7 }
 .product-links { border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 26px; padding-top: 14px }
