@@ -25,11 +25,11 @@
   <link rel="manifest" href="../../site.webmanifest">
   <link rel="preload" href="../../assets/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../css/styles.css?v=a47965fe44">
+  <link rel="stylesheet" href="../../css/styles.css?v=2d1aa01e18">
   <link rel="stylesheet" href="../../css/efectos.css?v=7bb1535d06">
   <script src="../../js/catalogo.js?v=f697a4fb53" defer></script>
-  <script src="../../js/main.js?v=4d1075712b" defer></script>
-  <script src="../../js/efectos.js?v=b61c867c42" defer></script>
+  <script src="../../js/main.js?v=d52fd5eec4" defer></script>
+  <script src="../../js/efectos.js?v=2ee25987c9" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"Mirazuku","url":"https://mirazuku.es/","logo":"https://mirazuku.es/assets/icons/icon-512.png","email":"ventas@mirazuku.es","description":"Estudio de diseño e impresión 3D por encargo en Málaga.","sameAs":["https://www.instagram.com/mirazuku.es/"]}
   </script>
@@ -87,14 +87,14 @@
           <button type="button" id="compare" aria-controls="detail" hidden></button>
           <label id="rotation" hidden><svg><use href="#i-spin"/></svg><input type="range" min="0" max="31" value="0" aria-label="Girar la pieza"><span>360°</span></label>
         </div>
-        <div id="thumbs" role="group" aria-label="Imágenes del producto"></div>
+        <div id="thumbs" role="group" aria-label="Imágenes del producto" inert><button class="escena" aria-pressed="true"><img src="../../assets/reales/ig-pareja.webp" alt="" loading="lazy"></button><button class="escena" aria-pressed="false"><img src="../../assets/piezas/pareja-patitos.webp" alt="" loading="lazy"></button><button class="escena" aria-pressed="false"><img src="../../assets/piezas/pareja-caja.webp" alt="" loading="lazy"></button></div>
       </div>
       <div class="product-info">
         <p id="category" class="eyebrow">Regalos</p>
         <h1 id="productTitle">Llaveros a juego</h1>
         <p id="description">Uno para ti y otro para quien tú elijas. Tenemos doce parejas de diseños que encajan entre sí y los entregamos juntos en una caja de regalo.</p>
-        <p id="chosen"></p>
-        <div id="models" role="group" aria-label="Selecciona modelo"></div>
+        <p id="chosen" data-count="1 de 12">Patitos</p>
+        <div id="models" class="swatches" role="group" aria-label="Selecciona modelo" inert><button aria-pressed="true"><img src="../../assets/muestra/pareja-patitos.webp" alt="Patitos" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/pareja-helados.webp" alt="Helados" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/pareja-fantasmas.webp" alt="Fantasmas" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/pareja-corazones.webp" alt="Corazones" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/pareja-palomitas.webp" alt="Palomitas" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/pareja-cohete.webp" alt="Planeta" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/pareja-nube.webp" alt="Nube" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/pareja-hilo.webp" alt="Hilo rojo" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/pareja-manta.webp" alt="Manta" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/pareja-patatas.webp" alt="Patatas" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/pareja-camara.webp" alt="Cámara" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/pareja-zapatillas.webp" alt="Zapatillas" width="58" height="58" decoding="async"></button></div>
         <dl id="datos">
           <div><dt>Medidas</dt><dd id="model-note"></dd></div>
           <div><dt>A tu gusto</dt><dd id="personaliza">Doce parejas de diseños</dd></div>

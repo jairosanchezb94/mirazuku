@@ -179,8 +179,12 @@
     for (const e of entradas) {
       // También cuenta lo que ya quedó por encima al llegar con un enlace a media página.
       if (!e.isIntersecting && e.boundingClientRect.bottom > 0) continue;
-      e.target.classList.add('visto');
       vistos.unobserve(e.target);
+      // Espera a su foto: con datos móviles llegaba tarde y se imprimía el hueco.
+      const foto = e.target.querySelector('.capa img'), ya = () => e.target.classList.add('visto');
+      if (!foto || foto.complete && foto.naturalWidth) { ya(); continue; }
+      foto.loading = 'eager';
+      foto.decode().then(ya, ya);
     }
   }, { threshold: .3 });
   for (const el of document.querySelectorAll('.imprime')) {
@@ -337,7 +341,7 @@
     // La escena persigue al scroll unos milisegundos por detrás: así se come los tirones de la mano.
     const SUAVE = 60;
 
-    let vivo = false;
+    let vivo = false, hay = foto.complete && foto.naturalWidth > 0; // «hay»: la foto ya ha llegado
     let origen = 0, largo = 1, tope = 0, centro = 0, sitio = null;
     let trazado = -1, impreso = -1, paso = -1, rotulo = ''; // lo último que se pintó
 
@@ -364,8 +368,8 @@
       const a = limita(p / AJUSTA);
       boceto.style.transform = a < 1 ? 'scale(' + (MENOR + (1 - MENOR) * a).toFixed(4) + ')' : '';
 
-      // 3. Se imprime de la peana hacia arriba.
-      const f = limita((p - AJUSTA) / (ACABA - AJUSTA)), imprimiendo = f > 0 && f < 1;
+      // 3. Se imprime de la peana hacia arriba. Sin la foto todavía, se queda en el boceto.
+      const f = hay ? limita((p - AJUSTA) / (ACABA - AJUSTA)) : 0, imprimiendo = f > 0 && f < 1;
       if (f !== impreso) {
         impreso = f;
         const y = f === 1 ? 0 : f ? SUELO - (SUELO - CIMA) * f : 100;
@@ -436,6 +440,9 @@
     document.fonts.ready.then(mide);
     // Si algo de arriba crece (el catálogo completo, un filtro), la escena se ha movido de sitio.
     if (window.ResizeObserver) new ResizeObserver(() => { situa(); pideCuadro(); }).observe(document.body);
+    // La capa que la imprime recorta la foto, y el navegador, creyendo que no se ve, no la pediría a tiempo.
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) foto.loading = 'eager'; }, { rootMargin: '200% 0px' }).observe(giro);
+    foto.addEventListener('load', () => { hay = true; pideCuadro(); });
     new IntersectionObserver(([e]) => { if (e.isIntersecting) pase.carga(); }, { rootMargin: '60% 0px' }).observe(giro);
     new IntersectionObserver(([e]) => {
       giro.classList.toggle('cerca', e.isIntersecting);
@@ -468,7 +475,7 @@
     if (window.ResizeObserver) new ResizeObserver(mide).observe(document.body);
     alCambiarAncho(mide);
     mide();
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) pase.carga(); }, { rootMargin: '90% 0px' }).observe(figura);
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { foto.loading = 'eager'; pase.carga(); } }, { rootMargin: '90% 0px' }).observe(figura);
     new IntersectionObserver(([e]) => { if (e.isIntersecting) { pase.activo = true; pase.prepara(0); pideCuadro(); } else pase.apaga(); }, { rootMargin: '10% 0px' }).observe(figura);
   }
 

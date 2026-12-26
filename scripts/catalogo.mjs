@@ -92,6 +92,13 @@ for (const p of products) {
   const fallbackLinks = wp.length > 1 ? '<noscript><p>Modelos en Wallapop</p>' +
     wp.map(m => '<a class="text-link" href="https://es.wallapop.com/item/' + m.wall + '">' + esc(m.name) + '</a>').join(' · ') + '</noscript>' :
     p.models ? '<noscript><p>Diseños: ' + p.models.map(m => esc(m.name)).join(', ') + '.</p></noscript>' : '';
+  // Los mismos diseños y fotos que pinta js/main.js, sin responder hasta que él los sustituya.
+  const elegido = p.defaultModel || 0, muchos = p.models?.length > 4;
+  const foto = m => (m.images.find(([f]) => !f.startsWith('~')) || m.images[0])[0].replace('~', '');
+  const disenos = (p.models || []).map((m, i) => '<button aria-pressed="' + (i === elegido) + '">' + (muchos ? '<img src="assets/muestra/' + foto(m) + '.webp" alt="' + esc(m.name) + '" width="58" height="58" decoding="async">' : esc(m.name)) + '</button>').join('');
+  const fotos = [...(p.models ? selected.images : []), ...(p.images || [])].map(([f]) => f);
+  if (selected.giro || p.giro) fotos.splice(fotos[1]?.startsWith('~') ? 2 : 1, 0, '360');
+  const tira = fotos.length > 1 ? fotos.map((f, i) => '<button class="escena" aria-pressed="' + !i + '">' + (f === '360' ? '<svg aria-hidden="true"><use href="#i-spin"/></svg>360°' : '<img src="' + asset(f) + '" alt="" loading="lazy">') + '</button>').join('') : '';
   const panel = dialog
     .replace(/<dialog id="product"[^>]*>\s*<button[^]*?<\/button>/, '<article id="product" aria-labelledby="productTitle">')
     .replace('</dialog>', '</article>')
@@ -101,6 +108,9 @@ for (const p of products) {
     .replace('<dd id="model-note"></dd>', '<dd id="model-note">' + esc(selected.note || p.note || '') + '</dd>')
     .replace('<dd id="personaliza"></dd>', '<dd id="personaliza">' + esc(p.personaliza) + '</dd>')
     .replace('</dl>', '</dl>' + fallbackLinks)
+    .replace(/<div id="models"([^>]*)><\/div>/, (_, a) => '<div id="models"' + (muchos ? ' class="swatches"' : '') + a + ' inert>' + disenos + '</div>')
+    .replace(/<div id="thumbs"([^>]*)><\/div>/, (_, a) => '<div id="thumbs"' + a + (tira ? ' inert>' : ' hidden>') + tira + '</div>')
+    .replace('<p id="chosen"></p>', muchos ? '<p id="chosen" data-count="' + (elegido + 1) + ' de ' + p.models.length + '">' + esc(selected.name) + '</p>' : '<p id="chosen"></p>')
     .replace('<img alt="" id="detail"', '<img alt="' + esc(alt) + '" src="' + asset(file) + '" id="detail" fetchpriority="high"')
     .replace('<a id="wallapop"', '<a id="wallapop" ' + (wall ? 'href="https://es.wallapop.com/item/' + wall + '"' : 'hidden'))
     .replace('<a id="instagram"', '<a id="instagram" ' + (p.reel ? 'href="https://www.instagram.com/mirazuku.es/reel/' + p.reel + '/"' : 'hidden'));

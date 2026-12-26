@@ -25,11 +25,11 @@
   <link rel="manifest" href="../../site.webmanifest">
   <link rel="preload" href="../../assets/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../css/styles.css?v=a47965fe44">
+  <link rel="stylesheet" href="../../css/styles.css?v=2d1aa01e18">
   <link rel="stylesheet" href="../../css/efectos.css?v=7bb1535d06">
   <script src="../../js/catalogo.js?v=f697a4fb53" defer></script>
-  <script src="../../js/main.js?v=4d1075712b" defer></script>
-  <script src="../../js/efectos.js?v=b61c867c42" defer></script>
+  <script src="../../js/main.js?v=d52fd5eec4" defer></script>
+  <script src="../../js/efectos.js?v=2ee25987c9" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Organization","name":"Mirazuku","url":"https://mirazuku.es/","logo":"https://mirazuku.es/assets/icons/icon-512.png","email":"ventas@mirazuku.es","description":"Estudio de diseño e impresión 3D por encargo en Málaga.","sameAs":["https://www.instagram.com/mirazuku.es/"]}
   </script>
@@ -87,14 +87,14 @@
           <button type="button" id="compare" aria-controls="detail" hidden></button>
           <label id="rotation" hidden><svg><use href="#i-spin"/></svg><input type="range" min="0" max="31" value="0" aria-label="Girar la pieza"><span>360°</span></label>
         </div>
-        <div id="thumbs" role="group" aria-label="Imágenes del producto"></div>
+        <div id="thumbs" role="group" aria-label="Imágenes del producto" inert><button class="escena" aria-pressed="true"><img src="../../assets/reales/ig-robot.webp" alt="" loading="lazy"></button><button class="escena" aria-pressed="false"><img src="../../assets/reales/lapicero-robot.webp" alt="" loading="lazy"></button><button class="escena" aria-pressed="false"><img src="../../assets/reales/trio-lapiceros.webp" alt="" loading="lazy"></button></div>
       </div>
       <div class="product-info">
         <p id="category" class="eyebrow">Escritorio</p>
         <h1 id="productTitle">Lapiceros de escritorio</h1>
         <p id="description">Un pequeño compañero para guardar lápices, rotuladores y bolígrafos. Elige la figura y cuéntanos qué colores te gustaría combinar.</p>
-        <p id="chosen"></p>
-        <div id="models" role="group" aria-label="Selecciona modelo"></div>
+        <p id="chosen" data-count="1 de 5">Robot</p>
+        <div id="models" class="swatches" role="group" aria-label="Selecciona modelo" inert><button aria-pressed="true"><img src="../../assets/muestra/ig-robot.webp" alt="Robot" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/ig-cactus.webp" alt="Cactus" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/ig-monstruo.webp" alt="Monstruo" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/lapicero-margarita.webp" alt="Margarita" width="58" height="58" decoding="async"></button><button aria-pressed="false"><img src="../../assets/muestra/lapicero-cerezo.webp" alt="Cerezo" width="58" height="58" decoding="async"></button></div>
         <dl id="datos">
           <div><dt>Medidas</dt><dd id="model-note"></dd></div>
           <div><dt>A tu gusto</dt><dd id="personaliza">Figura y colores</dd></div>

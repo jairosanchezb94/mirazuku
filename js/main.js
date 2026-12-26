@@ -351,6 +351,7 @@ function setModel(index, updateURL = true) {
   const hasMore = gallery.length > 1;
   thumbs.replaceChildren();
   thumbs.hidden = !hasMore;
+  thumbs.inert = false;
   $('.photo .left').hidden = $('.photo .right').hidden = !hasMore;
   if (hasMore) for (const [i, [file, alt]] of gallery.entries()) {
     const button = document.createElement('button');
@@ -376,6 +377,7 @@ function openProduct(item, index) {
   if (item.reel) $('#instagram').href = instagramURL(item.reel);
   else $('#instagram').removeAttribute('href');
   $('#models').replaceChildren();
+  $('#models').inert = false;
   $('#models').classList.toggle('swatches', Boolean(wide(item)));
   for (const [i, model] of (item.models || []).entries()) {
     const button = document.createElement('button');
