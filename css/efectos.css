@@ -226,6 +226,11 @@ html.mov .giro.vivo .giro-pasos li.ahora::after { transform: none }
   html.mov .giro.vivo .giro-marcas i { width: 22px; height: 3px; border-radius: 3px; background: var(--line); transition: background .3s }
   html.mov .giro.vivo .giro-marcas i.ahora { background: var(--teal) }
 }
+/* En una tableta de pie sobra alto: la escena va centrada. */
+@media (min-width: 600px) and (max-width: 840px) {
+  html.mov .giro.vivo .giro-fija { align-items: center; padding-top: 0 }
+  html.mov .giro.vivo .giro-caja { gap: 30px }
+}
 @media (max-width: 840px) and (max-height: 700px) {
   html.mov .giro.vivo .giro-pieza { max-width: min(100%, 36svh) }
   html.mov .giro.vivo .giro-texto .eyebrow { display: none }
