@@ -217,11 +217,11 @@ html.mov .giro.vivo .giro-pasos li.ahora::after { transform: none }
   html.mov .giro.vivo .giro-pieza { max-width: min(100%, 43vh); max-width: min(100%, 43svh) }
   html.mov .giro.vivo .giro-texto .eyebrow { margin-bottom: 8px }
   html.mov .giro.vivo .giro-texto h2 { margin-bottom: 12px }
-  /* En el móvil cabe un paso cada vez: se relevan en el mismo hueco. */
+  /* En el móvil cabe un paso cada vez: se relevan en el mismo hueco. Sin «visibility», para que un lector de pantalla lea los tres. */
   html.mov .giro.vivo .giro-pasos { display: grid; margin-bottom: 14px }
-  html.mov .giro.vivo .giro-pasos li { grid-area: 1 / 1; padding: 13px 0 4px 44px; border-bottom: 0; opacity: 0; visibility: hidden; transition: opacity .35s var(--curve), visibility 0s .35s }
+  html.mov .giro.vivo .giro-pasos li { grid-area: 1 / 1; padding: 13px 0 4px 44px; border-bottom: 0; opacity: 0; transition: opacity .35s var(--curve) }
   html.mov .giro.vivo .giro-pasos li::before { top: 14px }
-  html.mov .giro.vivo .giro-pasos li.ahora { opacity: 1; visibility: visible; transition: opacity .35s var(--curve) }
+  html.mov .giro.vivo .giro-pasos li.ahora { opacity: 1 }
   html.mov .giro.vivo .giro-marcas { display: flex; gap: 6px; margin: 0 0 14px 44px }
   html.mov .giro.vivo .giro-marcas i { width: 22px; height: 3px; border-radius: 3px; background: var(--line); transition: background .3s }
   html.mov .giro.vivo .giro-marcas i.ahora { background: var(--teal) }
@@ -275,6 +275,15 @@ html.mov .giro.vivo .giro-pasos li.ahora::after { transform: none }
 /* La cabecera es opaca: el desenfoque se recalculaba en cada fotograma del scroll y casi no se veía. */
 #cabecera { background: var(--paper); backdrop-filter: none }
 dialog::backdrop, #zoom::backdrop { backdrop-filter: none }
+
+/* ── En papel: todo quieto, entero y a la vista ─────────────────────────────── */
+@media print {
+  main .fx, .capa, .capa > * { animation: none !important; transform: none !important }
+  html.mov .giro.vivo, html.mov .giro.vivo .giro-fija { position: static; height: auto }
+  html.mov .giro.vivo .giro-pasos { display: block }
+  html.mov .giro.vivo .giro-pasos li { opacity: 1; transition: none }
+  .boquilla, .giro-estado, .giro-marcas, #chat, #toast { display: none !important }
+}
 
 /* ── De una página a otra ──────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: no-preference) {

@@ -63,57 +63,65 @@
     return [ms, valor(g, Math.cos(r), Math.sin(r), ms)];
   });
 
-  // Asoma tras la peana, mira, brinca al ver el destello y se planta encima.
-  mueve(pose, t, [[0, en(-76, 160, .6), sale], [370, en(-76, 26, 1.02), va], [490, en(-76, 34, 1), va], [640, en(-80, 32, 1), va], [710, en(-74, 44, .98), 'cubic-bezier(.2,.6,.4,1)'], [890, en(-36, -9, .7), va],
-    [1110, en(0, 6, .625), sale], [1220, en(0, 0, .625), va], [1400, en(0, 0, .625), va], [SALTA - 30, en(0, 18, .665, .565), cae], [SALTA + 20, en(0, -4, .6, .68)]]);
-  corte(pose, SALTA + 20, 1);
-  corte(delante, 890, 1);
-  mueve(cabeza, t, [[30, gira(9), va], [410, gira(-2), va], [550, gira(-7), va], [660, gira(-7), va], ...sigue(110, (g, c) => gira(1 + 8 * c * limita((450 - g) / 90)), 760, SALTA)]);
+  try {
+    // Asoma tras la peana, mira, brinca al ver el destello y se planta encima.
+    mueve(pose, t, [[0, en(-76, 160, .6), sale], [370, en(-76, 26, 1.02), va], [490, en(-76, 34, 1), va], [640, en(-80, 32, 1), va], [710, en(-74, 44, .98), 'cubic-bezier(.2,.6,.4,1)'], [890, en(-36, -9, .7), va],
+      [1110, en(0, 6, .625), sale], [1220, en(0, 0, .625), va], [1400, en(0, 0, .625), va], [SALTA - 30, en(0, 18, .665, .565), cae], [SALTA + 20, en(0, -4, .6, .68)]]);
+    corte(pose, SALTA + 20, 1);
+    corte(delante, 890, 1);
+    mueve(cabeza, t, [[30, gira(9), va], [410, gira(-2), va], [550, gira(-7), va], [660, gira(-7), va], ...sigue(110, (g, c) => gira(1 + 8 * c * limita((450 - g) / 90)), 760, SALTA)]);
 
-  // Los ojos se encienden, parpadean, leen el titular y siguen al destello.
-  mueve(parpado, o, [[210, 0], [270, 1]]);
-  mueve(parpado, t, [[210, ojo(.06, 1.2), sale], [330, ojo(1.12), va], [400, ojo(1), va], [445, ojo(.08, 1.1), va], [520, ojo(1), va], [660, ojo(.92), sale], [750, ojo(1.24, 1.06), va], [950, ojo(1), va], [1400, ojo(1), va], [1445, ojo(.08, 1.1), va], [SALTA, ojo(1)]]);
-  mueve(mirada, t, [[430, mira(-4, 1), va], [560, mira(-25, -4), va], [670, mira(-25, -2), sale], [770, mira(-.5, -8.3)], ...sigue(50, (g, c, s) => mira(-11 + 14 * c, -1 + 11 * s), 790, 1450)]);
+    // Los ojos se encienden, parpadean, leen el titular y siguen al destello.
+    mueve(parpado, o, [[210, 0], [270, 1]]);
+    mueve(parpado, t, [[210, ojo(.06, 1.2), sale], [330, ojo(1.12), va], [400, ojo(1), va], [445, ojo(.08, 1.1), va], [520, ojo(1), va], [660, ojo(.92), sale], [750, ojo(1.24, 1.06), va], [950, ojo(1), va], [1400, ojo(1), va], [1445, ojo(.08, 1.1), va], [SALTA, ojo(1)]]);
+    mueve(mirada, t, [[430, mira(-4, 1), va], [560, mira(-25, -4), va], [670, mira(-25, -2), sale], [770, mira(-.5, -8.3)], ...sigue(50, (g, c, s) => mira(-11 + 14 * c, -1 + 11 * s), 790, 1450)]);
 
-  // El destello da la vuelta y deja el anillo detrás: dos medias ventanas que giran.
-  corte(chispa, 630, 0);
-  mueve(chispa, t, sigue(0, (g, c, s, ms) => `${gira(g)} scale(${1.7 * (1 - (1 - limita((ms - 630) / 150)) ** 3) - .7 * limita((ms - 1340) / 90)})`, 630, 1450));
-  mueve(orbita, t, sigue(0, g => gira(-g)));
-  medias.forEach(([media, ventana, fijo, grados], i) => {
-    const tramo = g => 180 * limita(g / 180 - i);
-    corte(media, VUELTA + DURA / 2 * i, 0);
-    mueve(ventana, t, sigue(0, g => gira(180 - tramo(g))));
-    mueve(fijo, t, sigue(0, g => gira(tramo(g) - 180 - grados)));
-  });
+    // El destello da la vuelta y deja el anillo detrás: dos medias ventanas que giran.
+    corte(chispa, 630, 0);
+    mueve(chispa, t, sigue(0, (g, c, s, ms) => `${gira(g)} scale(${1.7 * (1 - (1 - limita((ms - 630) / 150)) ** 3) - .7 * limita((ms - 1340) / 90)})`, 630, 1450));
+    mueve(orbita, t, sigue(0, g => gira(-g)));
+    medias.forEach(([media, ventana, fijo, grados], i) => {
+      const tramo = g => 180 * limita(g / 180 - i);
+      corte(media, VUELTA + DURA / 2 * i, 0);
+      mueve(ventana, t, sigue(0, g => gira(180 - tramo(g))));
+      mueve(fijo, t, sigue(0, g => gira(tramo(g) - 180 - grados)));
+    });
 
-  // Casco y cuerpo encajan.
-  corte(casco, 1060, 0);
-  mueve(casco, t, [[1060, 'translate(-16%,-9%) rotate(-24deg)', sale], [1210, 'translate(1.2%,.6%) rotate(3deg)', va], [1310, 'none']]);
-  corte(cuerpo, 1150, 0);
-  mueve(cuerpo, t, [[1150, 'translateY(13%)', sale], [1290, 'translateY(-1.6%)', va], [1380, 'none']]);
-  mueve(sombra, o, [[940, 0, va], [1140, 1], [SALTA, 1, sale], [SALTA + 160, 0]]);
+    // Casco y cuerpo encajan.
+    corte(casco, 1060, 0);
+    mueve(casco, t, [[1060, 'translate(-16%,-9%) rotate(-24deg)', sale], [1210, 'translate(1.2%,.6%) rotate(3deg)', va], [1310, 'none']]);
+    corte(cuerpo, 1150, 0);
+    mueve(cuerpo, t, [[1150, 'translateY(13%)', sale], [1290, 'translateY(-1.6%)', va], [1380, 'none']]);
+    mueve(sombra, o, [[940, 0, va], [1140, 1], [SALTA, 1, sale], [SALTA + 160, 0]]);
 
-  // El salto: x, y y el gesto van cada uno a su ritmo, y juntos hacen el arco.
-  corte(vuelo, SALTA + 20, 0);
-  mueve(vuelo, t, [[SALTA + 20, 'none', 'cubic-bezier(.5,.05,.55,.95)'], [LLEGA, `translateX(${dx}px)`]]);
-  mueve(alto, t, [[SALTA + 20, en(0, -4, 1), 'cubic-bezier(.35,.35,.5,1)'], [LLEGA - 90, `translateY(${dy - 13}px)`, cae], [LLEGA, `translateY(${dy}px)`]]);
-  mueve(gesto, t, [[SALTA + 20, 'rotate(0deg) scale(.96,1.088)', sale], [SALTA + 170, 'rotate(-13deg) scale(.72,.76)', 'cubic-bezier(.3,.3,.4,1)'], [LLEGA, `rotate(0deg) scale(${mini})`]]);
-  mueve(ojosVuelo, t, [[SALTA + 20, mira(-.5, -8.3), va], [SALTA + 220, mira(-22, -9)]]);
+    // El salto: x, y y el gesto van cada uno a su ritmo, y juntos hacen el arco.
+    corte(vuelo, SALTA + 20, 0);
+    mueve(vuelo, t, [[SALTA + 20, 'none', 'cubic-bezier(.5,.05,.55,.95)'], [LLEGA, `translateX(${dx}px)`]]);
+    mueve(alto, t, [[SALTA + 20, en(0, -4, 1), 'cubic-bezier(.35,.35,.5,1)'], [LLEGA - 90, `translateY(${dy - 13}px)`, cae], [LLEGA, `translateY(${dy}px)`]]);
+    mueve(gesto, t, [[SALTA + 20, 'rotate(0deg) scale(.96,1.088)', sale], [SALTA + 170, 'rotate(-13deg) scale(.72,.76)', 'cubic-bezier(.3,.3,.4,1)'], [LLEGA, `rotate(0deg) scale(${mini})`]]);
+    mueve(ojosVuelo, t, [[SALTA + 20, mira(-.5, -8.3), va], [SALTA + 220, mira(-22, -9)]]);
 
-  // Aterriza el logo de verdad, que ya estaba en su sitio, aún mirando alrededor.
-  corte(alto, LLEGA, 1);
-  corte(logo, LLEGA, 0);
-  mueve(logo, t, [[LLEGA, 'none', sale], [LLEGA + 50, 'translateY(3px) scale(1.09,.88)', va], [LLEGA + 120, 'translateY(-3px) scale(.97,1.05)', va], [FIN, 'none']], { fill: 'none' });
-  mueve(logo.querySelector('.mz-ojos'), t, [[LLEGA, 'translate(-22px,-9px)', va], [LLEGA + 90, 'translate(-20px,8px)', va], [FIN, 'none']], { fill: 'none' });
+    // Aterriza el logo de verdad, que ya estaba en su sitio, aún mirando alrededor.
+    corte(alto, LLEGA, 1);
+    corte(logo, LLEGA, 0);
+    mueve(logo, t, [[LLEGA, 'none', sale], [LLEGA + 50, 'translateY(3px) scale(1.09,.88)', va], [LLEGA + 120, 'translateY(-3px) scale(.97,1.05)', va], [FIN, 'none']], { fill: 'none' });
+    mueve(logo.querySelector('.mz-ojos'), t, [[LLEGA, 'translate(-22px,-9px)', va], [LLEGA + 90, 'translate(-20px,8px)', va], [FIN, 'none']], { fill: 'none' });
 
-  // La peana se hunde con el impulso y los jarrones brotan del suelo.
-  mueve(atras, t, [[SALTA - 60, 'none', va], [SALTA + 50, 'scale(1.03,.9)', cae], [SALTA + 210, 'scale(.9,0)']]);
-  jarrones.forEach((j, n) => {
-    const i = SALTA + 140 - 65 * n;
-    mueve(j, t, [[i, 'scale(.5,0)', sale], [i + 220, 'scale(.95,1.06)', va], [i + 310, 'scale(1.02,.98)', va], [i + 390, 'none']]);
-  });
-  mueve(foto.parentNode, o, [[LLEGA - 50, 1], [FIN - 10, 0]], { pseudoElement: '::before' });
-  raiz.classList.add('e-va');
+    // La peana se hunde con el impulso y los jarrones brotan del suelo.
+    mueve(atras, t, [[SALTA - 60, 'none', va], [SALTA + 50, 'scale(1.03,.9)', cae], [SALTA + 210, 'scale(.9,0)']]);
+    jarrones.forEach((j, n) => {
+      const i = SALTA + 140 - 65 * n;
+      mueve(j, t, [[i, 'scale(.5,0)', sale], [i + 220, 'scale(.95,1.06)', va], [i + 310, 'scale(1.02,.98)', va], [i + 390, 'none']]);
+    });
+    mueve(foto.parentNode, o, [[LLEGA - 50, 1], [FIN - 10, 0]], { pseudoElement: '::before' });
+    raiz.classList.add('e-va');
+  } catch {
+    // Si a este navegador le falta algo, no hay función y la portada queda como siempre.
+    vivas.forEach(an => an.cancel());
+    escena.remove();
+    vuelo.remove();
+    return raiz.classList.remove('entra');
+  }
 
   /* Final, o salida rápida si alguien toca algo */
   let fin = 0;
@@ -132,7 +140,11 @@
     clearTimeout(fin);
     const ya = vivas[0].currentTime;
     if (ya > SALTA) vivas.forEach(an => an.updatePlaybackRate(Math.max(1, (FIN - ya) / 230)));
-    else [[escena, 0], [logo, 1], [foto.parentNode, 0, '::before']].forEach(([el, opacity, pseudoElement]) => vivas.push(el.animate({ opacity }, { duration: 220, fill: 'forwards', pseudoElement })));
+    else {
+      // El robot se queda quieto mientras se funde.
+      vivas.forEach(an => an.pause());
+      [[escena, 0], [logo, 1], [foto.parentNode, 0, '::before']].forEach(([el, opacity, pseudoElement]) => vivas.push(el.animate({ opacity }, { duration: 220, fill: 'forwards', pseudoElement })));
+    }
     fin = setTimeout(recoge, 240);
   };
   avisos.forEach(n => addEventListener(n, prisa, { passive: true }));

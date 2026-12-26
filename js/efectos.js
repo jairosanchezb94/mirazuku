@@ -401,7 +401,7 @@
     const mide = () => {
       // Solo se queda fija si todo su contenido cabe en la pantalla (letra muy grande, móvil tumbado...).
       giro.classList.add('vivo');
-      vivo = caja.offsetHeight <= fija.clientHeight + 1;
+      vivo = caja.offsetHeight + (parseFloat(getComputedStyle(fija).paddingTop) || 0) <= fija.clientHeight + 1;
       if (!vivo) {
         giro.classList.remove('vivo');
         capa.style.transform = dentro.style.transform = '';
@@ -416,7 +416,22 @@
       situa();
       if (vivo) { pinta(origen - scrollY); pideCuadro(); }
     };
-    alCambiarAncho(mide);
+    // Al girar el móvil, la escena cambia de alto: lo que se estaba leyendo más abajo vuelve a su altura.
+    const lineas = [...document.querySelectorAll('main > section')].filter(s => giro.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING)
+      .flatMap(s => [...s.querySelectorAll('h2, h3, p, li, summary, label, .clip')]);
+    const cabecera = $('#cabecera');
+    let leyendo = null, reposo = 0;
+    addEventListener('scroll', () => {
+      clearTimeout(reposo);
+      reposo = setTimeout(() => {
+        const linea = giro.getBoundingClientRect().bottom < innerHeight / 2 && lineas.find(e => e.getBoundingClientRect().top > cabecera.offsetHeight);
+        leyendo = linea ? [linea, linea.getBoundingClientRect().top] : null;
+      }, 160);
+    }, { passive: true });
+    alCambiarAncho(() => {
+      mide();
+      if (leyendo) scrollBy({ top: leyendo[0].getBoundingClientRect().top - Math.min(leyendo[1], innerHeight / 2), behavior: 'instant' });
+    });
     addEventListener('load', mide);
     document.fonts.ready.then(mide);
     // Si algo de arriba crece (el catálogo completo, un filtro), la escena se ha movido de sitio.

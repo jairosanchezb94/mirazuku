@@ -340,6 +340,8 @@ dialog .close:hover { background: var(--cream) }
   .product-links { margin-top: 17px; padding-top: 8px; gap: 0 13px }
   #ask { font-size: .94rem }
 }
+/* Tableta: los dos botones en una fila; en dos, el texto se salía de la portada por arriba. */
+@media (min-width: 721px) and (max-width: 890px) { .intro-cta { gap: 10px; flex-wrap: nowrap } .intro-cta .btn { min-width: 0; padding-inline: 15px } }
 /* Móvil apaisado: el menú deja aire al logo. */
 @media (min-width: 841px) and (max-width: 890px) { nav { gap: 14px } nav a { font-size: .9rem } }
 @media (max-width: 840px) {
